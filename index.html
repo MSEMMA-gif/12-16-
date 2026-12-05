@@ -52,7 +52,7 @@
           🏆
         </div>
         <div>
-          <h1 class="font-extrabold text-sm text-amber-400 uppercase tracking-wider">Vocab Arena 4</h1>
+          <h1 class="font-extrabold text-sm text-amber-400 uppercase tracking-wider">Vocab Arena 4 · Flyers</h1>
           <div id="userBadge" class="text-xs text-slate-300 font-semibold flex items-center gap-1">
             <span id="displayStudentName">Khách</span>
             <span class="text-slate-500">•</span>
@@ -68,7 +68,7 @@
       <div class="flex items-center space-x-2">
         <div class="bg-slate-800/80 border border-slate-700/50 rounded-lg px-2.5 py-1 text-center">
           <div class="text-[10px] text-slate-400 uppercase font-bold">Đã thuộc</div>
-          <div id="headerMasteredCount" class="text-xs font-black text-emerald-400">0/250</div>
+          <div id="headerMasteredCount" class="text-xs font-black text-emerald-400">0/257</div>
         </div>
         <button onclick="openTeacherAdmin()" class="bg-amber-500/10 border border-amber-500/30 text-amber-400 p-2 rounded-lg hover:bg-amber-500/20 active:scale-95 transition" title="Góc Giáo Viên">
           <i class="fa-solid fa-user-gear text-sm"></i>
@@ -99,13 +99,13 @@
       </div>
     </div>
 
-    <!-- CATEGORY FILTER SELECTOR (5 CHỦ ĐỀ MỚI) -->
+    <!-- CATEGORY FILTER SELECTOR (5 CHỦ ĐỀ: 12 → 16) -->
     <div class="flex gap-1.5 overflow-x-auto pb-3 custom-scrollbar text-xs font-bold">
-      <button onclick="selectMainCategory('all')" id="catbtn-all" class="cat-filter-btn active bg-amber-500 text-slate-950 px-3 py-1.5 rounded-xl whitespace-nowrap shadow-sm">Tất cả (250)</button>
+      <button onclick="selectMainCategory('all')" id="catbtn-all" class="cat-filter-btn active bg-amber-500 text-slate-950 px-3 py-1.5 rounded-xl whitespace-nowrap shadow-sm">Tất cả (257)</button>
       <button onclick="selectMainCategory('Thể thao & Giải trí')" id="catbtn-sport" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">⚽ Thể thao & Giải trí</button>
       <button onclick="selectMainCategory('Thời gian')" id="catbtn-time" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">⏰ Thời gian</button>
       <button onclick="selectMainCategory('Đồ chơi')" id="catbtn-toys" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">🧸 Đồ chơi</button>
-      <button onclick="selectMainCategory('Phương tiện')" id="catbtn-transport" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">🚀 Phương tiện</button>
+      <button onclick="selectMainCategory('Phương tiện')" id="catbtn-transport" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">🚌 Phương tiện</button>
       <button onclick="selectMainCategory('Thời tiết')" id="catbtn-weather" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">🌦️ Thời tiết</button>
     </div>
 
@@ -128,7 +128,7 @@
           <div class="absolute inset-0 bg-gradient-to-b from-slate-900 to-slate-800 border-2 border-slate-700/80 rounded-3xl p-6 flex flex-col justify-between items-center backface-hidden">
             <div class="w-full flex justify-between items-center text-xs font-bold text-slate-400">
               <span id="fcCategory" class="bg-slate-800 px-3 py-1 rounded-full border border-slate-700">Chủ đề</span>
-              <span id="fcNumber">1/250</span>
+              <span id="fcNumber">1/257</span>
             </div>
             <div class="text-center my-auto px-2">
               <div class="text-xs font-bold text-amber-400 uppercase tracking-widest mb-1">Tiếng Việt</div>
@@ -198,7 +198,7 @@
       <div class="bg-gradient-to-b from-slate-900 to-slate-800 border-2 border-slate-700/80 rounded-3xl p-6 text-center shadow-xl">
         <span id="quizCategory" class="bg-slate-800 text-slate-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase border border-slate-700">Trắc nghiệm</span>
         <div class="text-xs font-bold text-amber-400 uppercase tracking-widest mt-4">Từ này tiếng Anh là gì?</div>
-        <div id="quizQuestion" class="text-2xl sm:text-3xl font-black text-white my-4">Thể thao</div>
+        <div id="quizQuestion" class="text-2xl sm:text-3xl font-black text-white my-4">Thức ăn</div>
       </div>
 
       <div id="quizOptions" class="grid grid-cols-1 gap-2.5"></div>
@@ -230,8 +230,8 @@
         </div>
         
         <div class="text-xs font-bold text-amber-400 uppercase tracking-widest pt-2">Hãy gõ chính xác từ tiếng Anh:</div>
-        <div id="typingQuestion" class="text-2xl sm:text-3xl font-black text-white">Thể thao</div>
-        <div id="typingLengthHint" class="text-xs text-slate-400 font-semibold">Gợi ý: 5 chữ cái</div>
+        <div id="typingQuestion" class="text-2xl sm:text-3xl font-black text-white">Thức ăn</div>
+        <div id="typingLengthHint" class="text-xs text-slate-400 font-semibold">Gợi ý: 4 chữ cái</div>
 
         <div class="pt-3">
           <input type="text" id="typingInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Nhập từ tiếng Anh vào đây..." class="w-full px-4 py-3.5 bg-slate-950 border-2 border-amber-500/50 rounded-2xl text-center text-lg font-black text-amber-400 focus:outline-none focus:border-amber-400 placeholder-slate-600 transition">
@@ -283,11 +283,46 @@
       </div>
     </section>
 
+    <!-- TAB 6: THI ĐUA 2 ĐỘI (chiếu trên lớp) -->
+    <section id="tab-team" class="tab-content hidden flex flex-col gap-4">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-sky-500/15 border-2 border-sky-400/50 rounded-2xl p-3 text-center">
+          <div class="text-sm font-black text-sky-300 uppercase">Team A</div>
+          <div id="teamScoreA" class="text-5xl font-black text-white">0</div>
+          <button onclick="addTeamPoint('A')" class="mt-2 w-full py-2.5 rounded-xl bg-sky-500 text-slate-950 font-black text-base active:scale-95 transition">+1 Team A</button>
+        </div>
+        <div class="bg-rose-500/15 border-2 border-rose-400/50 rounded-2xl p-3 text-center">
+          <div class="text-sm font-black text-rose-300 uppercase">Team B</div>
+          <div id="teamScoreB" class="text-5xl font-black text-white">0</div>
+          <button onclick="addTeamPoint('B')" class="mt-2 w-full py-2.5 rounded-xl bg-rose-500 text-slate-950 font-black text-base active:scale-95 transition">+1 Team B</button>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-b from-slate-900 to-slate-800 border-2 border-amber-500/50 rounded-3xl p-6 text-center shadow-xl">
+        <div class="flex justify-between items-center text-xs font-bold text-slate-400">
+          <span id="teamCategory" class="bg-slate-800 px-3 py-1 rounded-full border border-slate-700">Chủ đề</span>
+          <span id="teamCounter">Từ 1</span>
+        </div>
+        <div class="text-sm font-bold text-amber-400 uppercase tracking-widest mt-4">Nói từ tiếng Anh!</div>
+        <div id="teamQuestion" class="text-4xl sm:text-5xl font-black text-white my-4 leading-tight">...</div>
+        <div id="teamAnswer" class="text-4xl sm:text-5xl font-black text-amber-400 min-h-[3.5rem] invisible">...</div>
+        <div id="teamSpellHint" class="text-base font-bold text-slate-400 mt-2 tracking-[0.3em]"></div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="showTeamHint()" class="py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm active:scale-95 transition"><i class="fa-solid fa-lightbulb text-amber-400"></i> Gợi ý</button>
+        <button onclick="revealTeamAnswer()" class="py-3 rounded-xl bg-amber-500 text-slate-950 font-black text-sm active:scale-95 transition"><i class="fa-solid fa-eye"></i> Đáp án</button>
+        <button onclick="nextTeamWord()" class="py-3 rounded-xl bg-emerald-500 text-slate-950 font-black text-sm active:scale-95 transition">Từ tiếp <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <button onclick="resetTeamScores()" class="text-xs font-bold text-slate-500 hover:text-rose-400 self-center">↺ Đặt lại điểm 2 đội</button>
+      <p class="text-[11px] text-slate-500 text-center">Cách chơi: GV đọc nghĩa tiếng Việt → đội giơ tay trước được trả lời → đúng (nói + đánh vần) thì bấm +1. Gợi ý hiện chữ cái đầu và số chữ.</p>
+    </section>
+
   </main>
 
   <!-- NAVIGATION BAR -->
   <nav class="fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-lg border-t border-slate-800 z-40 pb-safe">
-    <div class="max-w-md mx-auto grid grid-cols-5 h-16">
+    <div class="max-w-md mx-auto grid grid-cols-6 h-16">
       <button onclick="switchTab('flashcards')" id="nav-flashcards" class="nav-btn active text-amber-400 flex flex-col items-center justify-center gap-1">
         <i class="fa-solid fa-clone text-base"></i>
         <span class="text-[9px] font-bold">Thẻ học</span>
@@ -307,6 +342,10 @@
       <button onclick="switchTab('leaderboard')" id="nav-leaderboard" class="nav-btn text-slate-400 flex flex-col items-center justify-center gap-1">
         <i class="fa-solid fa-trophy text-base"></i>
         <span class="text-[9px] font-bold">Đua top</span>
+      </button>
+      <button onclick="switchTab('team')" id="nav-team" class="nav-btn text-slate-400 flex flex-col items-center justify-center gap-1">
+        <i class="fa-solid fa-people-group text-base"></i>
+        <span class="text-[9px] font-bold">2 Đội</span>
       </button>
     </div>
   </nav>
@@ -384,37 +423,890 @@
     // 2. LINK FILE GOOGLE SHEET GỐC (Giáo viên mở xem bảng điểm)
     const GOOGLE_SHEET_VIEW_LINK = "https://docs.google.com/spreadsheets/d/11qD0PBgEgXQAMYKytACQI5nHUAIBxz7x_Fksoh5wSUE/edit";
 
-    // BỘ TỪ VỰNG 250 TỪ (CHỦ ĐỀ 12 -> 16)
+    // BỘ TỪ VỰNG 257 TỪ (CHỦ ĐỀ 12 -> 16)
     const vocabData = [
       // --- 12. THỂ THAO & GIẢI TRÍ (SPORT & LEISURE) ---
-      { id: 1, vi: "thể thao", en: "sport", cat: "Thể thao & Giải trí" },
-      { id: 2, vi: "sở thích", en: "hobby", cat: "Thể thao & Giải trí" },
-      { id: 3, vi: "cầu lông", en: "badminton", cat: "Thể thao & Giải trí" },
-      { id: 4, vi: "bóng chày", en: "baseball", cat: "Thể thao & Giải trí" },
-      { id: 5, vi: "bóng rổ", en: "basketball", cat: "Thể thao & Giải trí" },
-      { id: 6, vi: "đi câu cá", en: "go fishing", cat: "Thể thao & Giải trí" },
-      { id: 7, vi: "đi bơi", en: "go swimming", cat: "Thể thao & Giải trí" },
-      { id: 8, vi: "chơi bóng đá", en: "play soccer", alt: ["play football"], cat: "Thể thao & Giải trí" },
-      { id: 9, vi: "chơi cầu lông", en: "play badminton", cat: "Thể thao & Giải trí" },
-      { id: 10, vi: "chơi quần vợt", en: "play tennis", cat: "Thể thao & Giải trí" },
-      { id: 11, vi: "chơi khúc côn cầu", en: "play hockey", cat: "Thể thao & Giải trí" },
-      { id: 12, vi: "ngày nghỉ / kỳ nghỉ", en: "holiday", cat: "Thể thao & Giải trí" },
-      { id: 13, vi: "nhóm nhạc", en: "band", cat: "Thể thao & Giải trí" },
-      { id: 14, vi: "đĩa CD", en: "CD", cat: "Thể thao & Giải trí" },
-      { id: 15, vi: "máy phát CD", en: "CD player", cat: "Thể thao & Giải trí" },
-      { id: 16, vi: "đĩa DVD", en: "DVD", cat: "Thể thao & Giải trí" },
-      { id: 17, vi: "máy phát DVD", en: "DVD player", cat: "Thể thao & Giải trí" },
-      { id: 18, vi: "thư điện tử", en: "email", cat: "Thể thao & Giải trí" },
-      { id: 19, vi: "mạng internet", en: "internet", cat: "Thể thao & Giải trí" },
-      { id: 20, vi: "trang web", en: "website", cat: "Thể thao & Giải trí" },
-      { id: 21, vi: "thông điệp / tin nhắn", en: "message", cat: "Thể thao & Giải trí" },
-      { id: 22, vi: "nhắn tin", en: "text", alt: ["text a message"], cat: "Thể thao & Giải trí" },
-      { id: 23, vi: "kênh (ti vi)", en: "channel", cat: "Thể thao & Giải trí" },
-      { id: 24, vi: "chương trình", en: "programme", alt: ["program"], cat: "Thể thao & Giải trí" },
-      { id: 25, vi: "phim hoạt hình", en: "cartoon", cat: "Thể thao & Giải trí" },
-      { id: 26, vi: "buổi hòa nhạc", en: "concert", cat: "Thể thao & Giải trí" },
-      { id: 27, vi: "trượt tuyết (ski)", en: "ski", cat: "Thể thao & Giải trí" },
-      { id: 28, vi: "nắm tuyết (để ném)", en: "snowball", cat: "Thể thao & Giải trí" },
-      { id: 29, vi: "trượt ván tuyết", en: "snowboarding", cat: "Thể thao & Giải trí" },
-      { id: 30, vi: "người tuyết", en: "snowman", cat: "Thể thao & Giải trí" },
-      { id: 31, vi: "câu cá", en: "fishing", cat: "Thể thao & Giải
+      {"id": 1, "vi": "thể thao", "en": "sport", "cat": "Thể thao & Giải trí"},
+      {"id": 2, "vi": "sở thích", "en": "hobby", "cat": "Thể thao & Giải trí"},
+      {"id": 3, "vi": "cầu lông", "en": "badminton", "cat": "Thể thao & Giải trí"},
+      {"id": 4, "vi": "bóng chày", "en": "baseball", "cat": "Thể thao & Giải trí"},
+      {"id": 5, "vi": "bóng rổ", "en": "basketball", "cat": "Thể thao & Giải trí"},
+      {"id": 6, "vi": "đi câu cá", "en": "go fishing", "cat": "Thể thao & Giải trí"},
+      {"id": 7, "vi": "đi bơi", "en": "go swimming", "cat": "Thể thao & Giải trí"},
+      {"id": 8, "vi": "chơi bóng đá", "en": "play soccer", "alt": ["play football"], "cat": "Thể thao & Giải trí"},
+      {"id": 9, "vi": "chơi cầu lông", "en": "play badminton", "cat": "Thể thao & Giải trí"},
+      {"id": 10, "vi": "chơi quần vợt", "en": "play tennis", "cat": "Thể thao & Giải trí"},
+      {"id": 11, "vi": "chơi khúc côn cầu", "en": "play hockey", "cat": "Thể thao & Giải trí"},
+      {"id": 12, "vi": "ngày nghỉ", "en": "holiday", "cat": "Thể thao & Giải trí"},
+      {"id": 13, "vi": "nhóm nhạc", "en": "band", "cat": "Thể thao & Giải trí"},
+      {"id": 14, "vi": "đĩa CD", "en": "CD", "cat": "Thể thao & Giải trí"},
+      {"id": 15, "vi": "máy phát CD", "en": "CD player", "cat": "Thể thao & Giải trí"},
+      {"id": 16, "vi": "đĩa DVD", "en": "DVD", "cat": "Thể thao & Giải trí"},
+      {"id": 17, "vi": "máy phát DVD", "en": "DVD player", "cat": "Thể thao & Giải trí"},
+      {"id": 18, "vi": "thư điện tử", "en": "email", "cat": "Thể thao & Giải trí"},
+      {"id": 19, "vi": "mạng internet", "en": "internet", "cat": "Thể thao & Giải trí"},
+      {"id": 20, "vi": "trang web", "en": "website", "cat": "Thể thao & Giải trí"},
+      {"id": 21, "vi": "thông điệp / tin nhắn", "en": "message", "cat": "Thể thao & Giải trí"},
+      {"id": 22, "vi": "nhắn tin", "en": "text", "alt": ["text a message"], "cat": "Thể thao & Giải trí"},
+      {"id": 23, "vi": "kênh (ti vi)", "en": "channel", "cat": "Thể thao & Giải trí"},
+      {"id": 24, "vi": "chương trình", "en": "programme", "alt": ["program"], "cat": "Thể thao & Giải trí"},
+      {"id": 25, "vi": "phim hoạt hình", "en": "cartoon", "cat": "Thể thao & Giải trí"},
+      {"id": 26, "vi": "buổi hòa nhạc", "en": "concert", "cat": "Thể thao & Giải trí"},
+      {"id": 27, "vi": "trượt tuyết (danh từ / động từ)", "en": "ski", "cat": "Thể thao & Giải trí"},
+      {"id": 28, "vi": "nắm tuyết (để ném)", "en": "snowball", "cat": "Thể thao & Giải trí"},
+      {"id": 29, "vi": "trượt ván tuyết", "en": "snowboarding", "cat": "Thể thao & Giải trí"},
+      {"id": 30, "vi": "người tuyết", "en": "snowman", "cat": "Thể thao & Giải trí"},
+      {"id": 31, "vi": "xe trượt tuyết", "en": "sledge", "cat": "Thể thao & Giải trí"},
+      {"id": 32, "vi": "câu cá", "en": "fishing", "cat": "Thể thao & Giải trí"},
+      {"id": 33, "vi": "bóng đá", "en": "football", "alt": ["soccer"], "cat": "Thể thao & Giải trí"},
+      {"id": 34, "vi": "môn quần vợt", "en": "tennis", "cat": "Thể thao & Giải trí"},
+      {"id": 35, "vi": "bóng bàn", "en": "table tennis", "cat": "Thể thao & Giải trí"},
+      {"id": 36, "vi": "môn khúc côn cầu", "en": "hockey", "cat": "Thể thao & Giải trí"},
+      {"id": 37, "vi": "bơi lội", "en": "swimming", "alt": ["swim"], "cat": "Thể thao & Giải trí"},
+      {"id": 38, "vi": "trượt ván", "en": "skateboarding", "alt": ["skateboard"], "cat": "Thể thao & Giải trí"},
+      {"id": 39, "vi": "vẽ", "en": "drawing", "alt": ["draw"], "cat": "Thể thao & Giải trí"},
+      {"id": 40, "vi": "sơn / vẽ màu", "en": "painting", "alt": ["paint"], "cat": "Thể thao & Giải trí"},
+      {"id": 41, "vi": "lái xe", "en": "driving", "alt": ["drive"], "cat": "Thể thao & Giải trí"},
+      {"id": 42, "vi": "đàn ghi-ta", "en": "guitar", "cat": "Thể thao & Giải trí"},
+      {"id": 43, "vi": "đàn pi-a-no", "en": "piano", "cat": "Thể thao & Giải trí"},
+      {"id": 44, "vi": "ti vi", "en": "television", "alt": ["tv"], "cat": "Thể thao & Giải trí"},
+      {"id": 45, "vi": "gậy đánh bóng", "en": "bat", "cat": "Thể thao & Giải trí"},
+      {"id": 46, "vi": "quả banh", "en": "ball", "cat": "Thể thao & Giải trí"},
+      {"id": 47, "vi": "con diều", "en": "kite", "cat": "Thể thao & Giải trí"},
+      {"id": 48, "vi": "thích", "en": "enjoy", "cat": "Thể thao & Giải trí"},
+      {"id": 49, "vi": "nhảy", "en": "jump", "cat": "Thể thao & Giải trí"},
+      {"id": 50, "vi": "chạy", "en": "run", "cat": "Thể thao & Giải trí"},
+      {"id": 51, "vi": "đi bộ", "en": "walk", "cat": "Thể thao & Giải trí"},
+      {"id": 52, "vi": "trượt băng", "en": "skate", "cat": "Thể thao & Giải trí"},
+      {"id": 53, "vi": "chơi đàn ghi-ta", "en": "play the guitar", "cat": "Thể thao & Giải trí"},
+      {"id": 54, "vi": "chơi đàn piano", "en": "play the piano", "cat": "Thể thao & Giải trí"},
+      {"id": 55, "vi": "đi xe đạp", "en": "ride a bike", "cat": "Thể thao & Giải trí"},
+      {"id": 56, "vi": "cưỡi ngựa", "en": "ride a horse", "alt": ["horse riding"], "cat": "Thể thao & Giải trí"},
+      {"id": 57, "vi": "đi xe máy", "en": "ride a motorbike", "cat": "Thể thao & Giải trí"},
+      {"id": 58, "vi": "lái xe hơi", "en": "drive a car", "cat": "Thể thao & Giải trí"},
+      {"id": 59, "vi": "lái máy bay", "en": "fly a plane", "cat": "Thể thao & Giải trí"},
+      {"id": 60, "vi": "thả diều", "en": "fly a kite", "cat": "Thể thao & Giải trí"},
+      {"id": 61, "vi": "học bơi", "en": "have a swimming lesson", "cat": "Thể thao & Giải trí"},
+      {"id": 62, "vi": "học nhạc", "en": "have a music lesson", "cat": "Thể thao & Giải trí"},
+      {"id": 63, "vi": "viết nhạc", "en": "write songs", "cat": "Thể thao & Giải trí"},
+      {"id": 64, "vi": "hát 1 bài hát", "en": "sing a song", "cat": "Thể thao & Giải trí"},
+      {"id": 65, "vi": "vẽ tranh", "en": "draw pictures", "cat": "Thể thao & Giải trí"},
+      {"id": 66, "vi": "vẽ đường thẳng", "en": "draw lines", "cat": "Thể thao & Giải trí"},
+      {"id": 67, "vi": "chụp ảnh", "en": "take a photo", "alt": ["take a picture"], "cat": "Thể thao & Giải trí"},
+      {"id": 68, "vi": "xem ti vi", "en": "watch TV", "cat": "Thể thao & Giải trí"},
+      {"id": 69, "vi": "xem 1 đoạn phim", "en": "watch a video", "cat": "Thể thao & Giải trí"},
+      {"id": 70, "vi": "chơi trò chơi", "en": "play games", "cat": "Thể thao & Giải trí"},
+      {"id": 71, "vi": "đọc sách", "en": "read books", "alt": ["read a book"], "cat": "Thể thao & Giải trí"},
+      {"id": 72, "vi": "bắt bóng", "en": "catch a ball", "cat": "Thể thao & Giải trí"},
+      {"id": 73, "vi": "đánh bóng", "en": "hit a ball", "cat": "Thể thao & Giải trí"},
+      {"id": 74, "vi": "đá bóng", "en": "kick a ball", "cat": "Thể thao & Giải trí"},
+      {"id": 75, "vi": "ném bóng", "en": "throw a ball", "cat": "Thể thao & Giải trí"},
+      {"id": 76, "vi": "nẩy bóng", "en": "bounce a ball", "cat": "Thể thao & Giải trí"},
+      {"id": 77, "vi": "truyện tranh", "en": "comic book", "alt": ["comics", "comic"], "cat": "Thể thao & Giải trí"},
+      {"id": 78, "vi": "đi chơi bằng xe đạp", "en": "go for a bike ride", "cat": "Thể thao & Giải trí"},
+      {"id": 79, "vi": "đi chơi bằng thuyền", "en": "go for a boat ride", "cat": "Thể thao & Giải trí"},
+      {"id": 80, "vi": "đi dạo", "en": "go for a walk", "cat": "Thể thao & Giải trí"},
+      {"id": 81, "vi": "cú đá", "en": "kick", "cat": "Thể thao & Giải trí"},
+      {"id": 82, "vi": "khung thành / mục tiêu", "en": "goal", "cat": "Thể thao & Giải trí"},
+      {"id": 83, "vi": "ghi bàn / điểm số", "en": "score", "cat": "Thể thao & Giải trí"},
+      {"id": 84, "vi": "đoạn phim", "en": "video", "cat": "Thể thao & Giải trí"},
+      {"id": 85, "vi": "bộ phim", "en": "film", "alt": ["movie"], "cat": "Thể thao & Giải trí"},
+      {"id": 86, "vi": "người quay phim", "en": "cameraman", "cat": "Thể thao & Giải trí"},
+      {"id": 87, "vi": "sân khấu", "en": "stage", "cat": "Thể thao & Giải trí"},
+      {"id": 88, "vi": "giai điệu", "en": "tune", "cat": "Thể thao & Giải trí"},
+      {"id": 89, "vi": "lễ hội", "en": "festival", "cat": "Thể thao & Giải trí"},
+      {"id": 90, "vi": "lời mời", "en": "invitation", "cat": "Thể thao & Giải trí"},
+      {"id": 91, "vi": "nhạc pop", "en": "pop music", "cat": "Thể thao & Giải trí"},
+      {"id": 92, "vi": "nhạc rock", "en": "rock music", "cat": "Thể thao & Giải trí"},
+      {"id": 93, "vi": "trận thi đấu", "en": "match", "cat": "Thể thao & Giải trí"},
+      {"id": 94, "vi": "cuộc đua", "en": "race", "cat": "Thể thao & Giải trí"},
+      {"id": 95, "vi": "cuộc thi đố", "en": "quiz", "cat": "Thể thao & Giải trí"},
+      {"id": 96, "vi": "thành viên", "en": "member", "cat": "Thể thao & Giải trí"},
+      {"id": 97, "vi": "trực tuyến", "en": "online", "cat": "Thể thao & Giải trí"},
+      {"id": 98, "vi": "người chơi", "en": "player", "cat": "Thể thao & Giải trí"},
+      {"id": 99, "vi": "đội / nhóm", "en": "team", "cat": "Thể thao & Giải trí"},
+      {"id": 100, "vi": "người thắng cuộc", "en": "winner", "cat": "Thể thao & Giải trí"},
+      {"id": 101, "vi": "giải thưởng", "en": "prize", "cat": "Thể thao & Giải trí"},
+      {"id": 102, "vi": "nhật ký", "en": "diary", "cat": "Thể thao & Giải trí"},
+      {"id": 103, "vi": "khách sạn", "en": "hotel", "cat": "Thể thao & Giải trí"},
+      {"id": 104, "vi": "tạp chí", "en": "magazine", "cat": "Thể thao & Giải trí"},
+      {"id": 105, "vi": "kim tự tháp", "en": "pyramid", "cat": "Thể thao & Giải trí"},
+      {"id": 106, "vi": "va li", "en": "suitcase", "cat": "Thể thao & Giải trí"},
+      {"id": 107, "vi": "cái đu / đánh đu", "en": "swing", "cat": "Thể thao & Giải trí"},
+      {"id": 108, "vi": "máy ghi âm", "en": "tape recorder", "cat": "Thể thao & Giải trí"},
+      {"id": 109, "vi": "băng dính (để gói, buộc)", "en": "tape", "cat": "Thể thao & Giải trí"},
+      {"id": 110, "vi": "cái lều", "en": "tent", "cat": "Thể thao & Giải trí"},
+      {"id": 111, "vi": "đèn pin", "en": "torch", "alt": ["flashlight"], "cat": "Thể thao & Giải trí"},
+      {"id": 112, "vi": "cây dù", "en": "umbrella", "cat": "Thể thao & Giải trí"},
+      {"id": 113, "vi": "lốp xe", "en": "tyre", "alt": ["tire"], "cat": "Thể thao & Giải trí"},
+      {"id": 114, "vi": "nhạc cụ / dụng cụ", "en": "instrument", "cat": "Thể thao & Giải trí"},
+      {"id": 115, "vi": "đàn vi-ô-lông", "en": "violin", "cat": "Thể thao & Giải trí"},
+      {"id": 116, "vi": "bóng chuyền", "en": "volleyball", "cat": "Thể thao & Giải trí"},
+      {"id": 117, "vi": "cái trống", "en": "drum", "cat": "Thể thao & Giải trí"},
+      {"id": 118, "vi": "cờ vua", "en": "chess", "cat": "Thể thao & Giải trí"},
+      {"id": 119, "vi": "môn gôn", "en": "golf", "cat": "Thể thao & Giải trí"},
+      {"id": 120, "vi": "sưu tầm", "en": "collect", "cat": "Thể thao & Giải trí"},
+      {"id": 121, "vi": "tham gia câu lạc bộ", "en": "join a club", "alt": ["join"], "cat": "Thể thao & Giải trí"},
+      {"id": 122, "vi": "gặp", "en": "meet", "cat": "Thể thao & Giải trí"},
+
+      // --- 13. THỜI GIAN (TIME) ---
+      {"id": 123, "vi": "buổi chiều", "en": "afternoon", "cat": "Thời gian"},
+      {"id": 124, "vi": "vào buổi chiều", "en": "in the afternoon", "cat": "Thời gian"},
+      {"id": 125, "vi": "buổi tối", "en": "evening", "cat": "Thời gian"},
+      {"id": 126, "vi": "vào buổi tối", "en": "in the evening", "cat": "Thời gian"},
+      {"id": 127, "vi": "ngày", "en": "day", "cat": "Thời gian"},
+      {"id": 128, "vi": "đêm", "en": "night", "cat": "Thời gian"},
+      {"id": 129, "vi": "hôm nay", "en": "today", "cat": "Thời gian"},
+      {"id": 130, "vi": "năm", "en": "year", "cat": "Thời gian"},
+      {"id": 131, "vi": "kết thúc", "en": "end", "cat": "Thời gian"},
+      {"id": 132, "vi": "sinh nhật", "en": "birthday", "cat": "Thời gian"},
+      {"id": 133, "vi": "đồng hồ treo tường", "en": "clock", "cat": "Thời gian"},
+      {"id": 134, "vi": "trước khi", "en": "before", "cat": "Thời gian"},
+      {"id": 135, "vi": "sau khi", "en": "after", "cat": "Thời gian"},
+      {"id": 136, "vi": "luôn luôn", "en": "always", "cat": "Thời gian"},
+      {"id": 137, "vi": "đôi khi", "en": "sometimes", "cat": "Thời gian"},
+      {"id": 138, "vi": "mỗi ngày", "en": "every day", "cat": "Thời gian"},
+      {"id": 139, "vi": "không bao giờ", "en": "never", "cat": "Thời gian"},
+      {"id": 140, "vi": "giờ (đúng)", "en": "o'clock", "alt": ["oclock", "o’clock"], "cat": "Thời gian"},
+      {"id": 141, "vi": "tuần", "en": "week", "cat": "Thời gian"},
+      {"id": 142, "vi": "cuối tuần", "en": "weekend", "cat": "Thời gian"},
+      {"id": 143, "vi": "hôm qua", "en": "yesterday", "cat": "Thời gian"},
+      {"id": 144, "vi": "đồng hồ đeo tay", "en": "watch", "cat": "Thời gian"},
+      {"id": 145, "vi": "thứ Hai", "en": "Monday", "cat": "Thời gian"},
+      {"id": 146, "vi": "thứ Ba", "en": "Tuesday", "cat": "Thời gian"},
+      {"id": 147, "vi": "thứ Tư", "en": "Wednesday", "cat": "Thời gian"},
+      {"id": 148, "vi": "thứ Năm", "en": "Thursday", "cat": "Thời gian"},
+      {"id": 149, "vi": "thứ Sáu", "en": "Friday", "cat": "Thời gian"},
+      {"id": 150, "vi": "thứ Bảy", "en": "Saturday", "cat": "Thời gian"},
+      {"id": 151, "vi": "Chủ nhật", "en": "Sunday", "cat": "Thời gian"},
+      {"id": 152, "vi": "mùa xuân", "en": "spring", "cat": "Thời gian"},
+      {"id": 153, "vi": "mùa hè", "en": "summer", "cat": "Thời gian"},
+      {"id": 154, "vi": "mùa thu", "en": "autumn", "alt": ["fall"], "cat": "Thời gian"},
+      {"id": 155, "vi": "mùa đông", "en": "winter", "cat": "Thời gian"},
+      {"id": 156, "vi": "lịch", "en": "calendar", "cat": "Thời gian"},
+      {"id": 157, "vi": "thế kỷ", "en": "century", "cat": "Thời gian"},
+      {"id": 158, "vi": "Giáng sinh", "en": "Christmas", "cat": "Thời gian"},
+      {"id": 159, "vi": "sớm", "en": "early", "cat": "Thời gian"},
+      {"id": 160, "vi": "muộn", "en": "late", "cat": "Thời gian"},
+      {"id": 161, "vi": "bao lâu", "en": "how long", "cat": "Thời gian"},
+      {"id": 162, "vi": "phút", "en": "minute", "cat": "Thời gian"},
+      {"id": 163, "vi": "giờ / 1 tiếng", "en": "hour", "cat": "Thời gian"},
+      {"id": 164, "vi": "ngày (tháng)", "en": "date", "cat": "Thời gian"},
+      {"id": 165, "vi": "tháng", "en": "month", "cat": "Thời gian"},
+      {"id": 166, "vi": "một nửa", "en": "half", "cat": "Thời gian"},
+      {"id": 167, "vi": "một phần tư", "en": "quarter", "cat": "Thời gian"},
+      {"id": 168, "vi": "giờ buổi sáng", "en": "a.m.", "alt": ["am"], "cat": "Thời gian"},
+      {"id": 169, "vi": "giờ buổi chiều / tối", "en": "p.m.", "alt": ["pm"], "cat": "Thời gian"},
+      {"id": 170, "vi": "thời gian", "en": "time", "cat": "Thời gian"},
+      {"id": 171, "vi": "ngày mai", "en": "tomorrow", "cat": "Thời gian"},
+      {"id": 172, "vi": "tối nay", "en": "tonight", "cat": "Thời gian"},
+      {"id": 173, "vi": "giữa trưa", "en": "midday", "cat": "Thời gian"},
+      {"id": 174, "vi": "nửa đêm", "en": "midnight", "cat": "Thời gian"},
+      {"id": 175, "vi": "cách đây", "en": "ago", "cat": "Thời gian"},
+      {"id": 176, "vi": "quá khứ", "en": "past", "cat": "Thời gian"},
+      {"id": 177, "vi": "sau đó", "en": "later", "cat": "Thời gian"},
+      {"id": 178, "vi": "tương lai", "en": "future", "cat": "Thời gian"},
+      {"id": 179, "vi": "tháng 1", "en": "January", "cat": "Thời gian"},
+      {"id": 180, "vi": "tháng 2", "en": "February", "cat": "Thời gian"},
+      {"id": 181, "vi": "tháng 3", "en": "March", "cat": "Thời gian"},
+      {"id": 182, "vi": "tháng 4", "en": "April", "cat": "Thời gian"},
+      {"id": 183, "vi": "tháng 5", "en": "May", "cat": "Thời gian"},
+      {"id": 184, "vi": "tháng 6", "en": "June", "cat": "Thời gian"},
+      {"id": 185, "vi": "tháng 7", "en": "July", "cat": "Thời gian"},
+      {"id": 186, "vi": "tháng 8", "en": "August", "cat": "Thời gian"},
+      {"id": 187, "vi": "tháng 9", "en": "September", "cat": "Thời gian"},
+      {"id": 188, "vi": "tháng 10", "en": "October", "cat": "Thời gian"},
+      {"id": 189, "vi": "tháng 11", "en": "November", "cat": "Thời gian"},
+      {"id": 190, "vi": "tháng 12", "en": "December", "cat": "Thời gian"},
+
+      // --- 14. ĐỒ CHƠI (TOYS) ---
+      {"id": 191, "vi": "đồ chơi", "en": "toy", "cat": "Đồ chơi"},
+      {"id": 192, "vi": "người ngoài hành tinh", "en": "alien", "cat": "Đồ chơi"},
+      {"id": 193, "vi": "quái vật", "en": "monster", "cat": "Đồ chơi"},
+      {"id": 194, "vi": "quả banh", "en": "ball", "cat": "Đồ chơi"},
+      {"id": 195, "vi": "bong bóng", "en": "balloon", "cat": "Đồ chơi"},
+      {"id": 196, "vi": "búp bê", "en": "doll", "cat": "Đồ chơi"},
+      {"id": 197, "vi": "xe đạp (đồ chơi)", "en": "bike", "cat": "Đồ chơi"},
+      {"id": 198, "vi": "xe máy (đồ chơi)", "en": "motorbike", "cat": "Đồ chơi"},
+      {"id": 199, "vi": "xe hơi (đồ chơi)", "en": "car", "cat": "Đồ chơi"},
+      {"id": 200, "vi": "xe tải (đồ chơi)", "en": "lorry", "alt": ["truck"], "cat": "Đồ chơi"},
+      {"id": 201, "vi": "xe lửa (đồ chơi)", "en": "train", "cat": "Đồ chơi"},
+      {"id": 202, "vi": "máy bay trực thăng (đồ chơi)", "en": "helicopter", "cat": "Đồ chơi"},
+      {"id": 203, "vi": "gấu bông", "en": "teddy bear", "cat": "Đồ chơi"},
+      {"id": 204, "vi": "máy bay (đồ chơi)", "en": "plane", "cat": "Đồ chơi"},
+      {"id": 205, "vi": "rô bốt", "en": "robot", "cat": "Đồ chơi"},
+      {"id": 206, "vi": "con diều", "en": "kite", "cat": "Đồ chơi"},
+      {"id": 207, "vi": "thuyền (đồ chơi)", "en": "boat", "cat": "Đồ chơi"},
+
+      // --- 15. PHƯƠNG TIỆN (TRANSPORT) ---
+      {"id": 208, "vi": "xe đạp", "en": "bike", "alt": ["bicycle"], "cat": "Phương tiện"},
+      {"id": 209, "vi": "xe máy", "en": "motorbike", "cat": "Phương tiện"},
+      {"id": 210, "vi": "xe hơi", "en": "car", "cat": "Phương tiện"},
+      {"id": 211, "vi": "xe buýt", "en": "bus", "cat": "Phương tiện"},
+      {"id": 212, "vi": "xe tải", "en": "lorry", "alt": ["truck"], "cat": "Phương tiện"},
+      {"id": 213, "vi": "xe lửa", "en": "train", "cat": "Phương tiện"},
+      {"id": 214, "vi": "máy bay trực thăng", "en": "helicopter", "cat": "Phương tiện"},
+      {"id": 215, "vi": "thuyền", "en": "boat", "cat": "Phương tiện"},
+      {"id": 216, "vi": "con tàu", "en": "ship", "cat": "Phương tiện"},
+      {"id": 217, "vi": "lái xe buýt", "en": "drive a bus", "cat": "Phương tiện"},
+      {"id": 218, "vi": "máy kéo", "en": "tractor", "cat": "Phương tiện"},
+      {"id": 219, "vi": "trạm xe buýt", "en": "bus stop", "alt": ["bus station"], "cat": "Phương tiện"},
+      {"id": 220, "vi": "nhà ga / trạm", "en": "station", "cat": "Phương tiện"},
+      {"id": 221, "vi": "tài xế", "en": "driver", "cat": "Phương tiện"},
+      {"id": 222, "vi": "tài xế xe buýt", "en": "bus driver", "cat": "Phương tiện"},
+      {"id": 223, "vi": "cuộc đi chơi bằng xe (danh từ)", "en": "drive", "cat": "Phương tiện"},
+      {"id": 224, "vi": "cuộc đi chơi bằng ngựa / xe đạp / xe máy (danh từ)", "en": "ride", "cat": "Phương tiện"},
+      {"id": 225, "vi": "vé", "en": "ticket", "cat": "Phương tiện"},
+      {"id": 226, "vi": "chuyến đi (ngắn)", "en": "trip", "cat": "Phương tiện"},
+      {"id": 227, "vi": "sân bay", "en": "airport", "cat": "Phương tiện"},
+      {"id": 228, "vi": "đường cao tốc", "en": "motorway", "cat": "Phương tiện"},
+      {"id": 229, "vi": "đường ray xe lửa", "en": "railway", "cat": "Phương tiện"},
+      {"id": 230, "vi": "xe cứu thương", "en": "ambulance", "cat": "Phương tiện"},
+      {"id": 231, "vi": "xe cứu hỏa", "en": "fire engine", "alt": ["fire truck"], "cat": "Phương tiện"},
+      {"id": 232, "vi": "xe taxi", "en": "taxi", "cat": "Phương tiện"},
+      {"id": 233, "vi": "tên lửa", "en": "rocket", "cat": "Phương tiện"},
+      {"id": 234, "vi": "tàu không gian", "en": "spaceship", "cat": "Phương tiện"},
+      {"id": 235, "vi": "chuyến đi (xa)", "en": "journey", "cat": "Phương tiện"},
+      {"id": 236, "vi": "chuyến tham quan", "en": "tour", "cat": "Phương tiện"},
+      {"id": 237, "vi": "hành khách", "en": "passenger", "cat": "Phương tiện"},
+      {"id": 238, "vi": "thời gian biểu / lịch chạy xe", "en": "timetable", "cat": "Phương tiện"},
+      {"id": 239, "vi": "giao thông", "en": "traffic", "cat": "Phương tiện"},
+      {"id": 240, "vi": "bánh xe", "en": "wheel", "cat": "Phương tiện"},
+      {"id": 241, "vi": "sân ga", "en": "platform", "cat": "Phương tiện"},
+      {"id": 242, "vi": "chuyến đi nhờ xe hơi", "en": "lift", "alt": ["ride"], "cat": "Phương tiện"},
+
+      // --- 16. THỜI TIẾT (WEATHER) ---
+      {"id": 243, "vi": "mặt trời", "en": "sun", "cat": "Thời tiết"},
+      {"id": 244, "vi": "mây", "en": "cloud", "cat": "Thời tiết"},
+      {"id": 245, "vi": "có mây", "en": "cloudy", "cat": "Thời tiết"},
+      {"id": 246, "vi": "mưa", "en": "rain", "cat": "Thời tiết"},
+      {"id": 247, "vi": "cầu vồng", "en": "rainbow", "cat": "Thời tiết"},
+      {"id": 248, "vi": "tuyết", "en": "snow", "cat": "Thời tiết"},
+      {"id": 249, "vi": "có tuyết (đang rơi)", "en": "snowing", "cat": "Thời tiết"},
+      {"id": 250, "vi": "có nắng", "en": "sunny", "cat": "Thời tiết"},
+      {"id": 251, "vi": "gió", "en": "wind", "cat": "Thời tiết"},
+      {"id": 252, "vi": "nhiều gió", "en": "windy", "cat": "Thời tiết"},
+      {"id": 253, "vi": "băng", "en": "ice", "cat": "Thời tiết"},
+      {"id": 254, "vi": "bầu trời", "en": "sky", "cat": "Thời tiết"},
+      {"id": 255, "vi": "sương mù", "en": "fog", "cat": "Thời tiết"},
+      {"id": 256, "vi": "có sương mù", "en": "foggy", "cat": "Thời tiết"},
+      {"id": 257, "vi": "bão", "en": "storm", "cat": "Thời tiết"}
+    ];
+
+    let currentStudent = null;
+    let masteredSet = new Set();
+    let currentCardIndex = 0;
+    let selectedCategory = "all";
+    let filteredVocabList = [...vocabData];
+    let isFlipped = false;
+    let currentDictCatFilter = "all";
+
+    let quizActive = false, quizScore = 0, quizStreak = 0, quizTimer = null, quizTimeLeft = 12, currentQuizWord = null;
+    let typingActive = false, typingScore = 0, typingStreak = 0, typingTimer = null, typingTimeLeft = 20, currentTypingWord = null;
+
+    let englishVoice = null;
+    const KEY_STUDENT = "vocab_student_info_part4";
+    const KEY_SCORES = "vocab_high_scores_part4";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      if (ua.includes("Zalo") || ua.includes("FBAN") || ua.includes("FBAV")) {
+        document.getElementById("zaloNotice").classList.remove("hidden");
+      }
+
+      initEnglishVoice();
+      loadStudentInfo();
+      applyCategoryFilter();
+      renderDictList();
+      renderLeaderboard();
+
+      document.getElementById("typingInput").addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          checkTypingAnswer();
+        }
+      });
+    });
+
+    function initEnglishVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const loadVoice = () => {
+        const voices = window.speechSynthesis.getVoices();
+        englishVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural') || v.name.includes('US'))) 
+                    || voices.find(v => v.lang.startsWith('en')) 
+                    || null;
+      };
+      loadVoice();
+      if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = loadVoice;
+      }
+    }
+
+    function selectMainCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-filter-btn").forEach(btn => {
+        btn.className = "cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap";
+      });
+      
+      const activeIdMap = {
+        'all': 'catbtn-all',
+        'Thể thao & Giải trí': 'catbtn-sport',
+        'Thời gian': 'catbtn-time',
+        'Đồ chơi': 'catbtn-toys',
+        'Phương tiện': 'catbtn-transport',
+        'Thời tiết': 'catbtn-weather'
+      };
+      const activeBtn = document.getElementById(activeIdMap[cat]);
+      if (activeBtn) activeBtn.className = "cat-filter-btn active bg-amber-500 text-slate-950 px-3 py-1.5 rounded-xl whitespace-nowrap shadow-sm";
+
+      applyCategoryFilter();
+      renderDictList();
+      if (quizActive) nextQuizQuestion();
+      if (typingActive) nextTypingQuestion();
+      if (teamActive) nextTeamWord();
+    }
+
+    function applyCategoryFilter() {
+      let baseList = (selectedCategory === "all") ? [...vocabData] : vocabData.filter(w => w.cat === selectedCategory);
+      
+      const onlyUnmastered = document.getElementById("onlyUnmasteredToggle").checked;
+      if (onlyUnmastered) {
+        filteredVocabList = baseList.filter(w => !masteredSet.has(w.id));
+        if (filteredVocabList.length === 0) {
+          alert("Tuyệt vời! Bạn đã thuộc tất cả các từ trong mục này rồi 🎉");
+          document.getElementById("onlyUnmasteredToggle").checked = false;
+          filteredVocabList = baseList;
+        }
+      } else {
+        filteredVocabList = baseList;
+      }
+
+      currentCardIndex = 0;
+      renderFlashcard();
+    }
+
+    function shuffleCards() {
+      filteredVocabList.sort(() => Math.random() - 0.5);
+      currentCardIndex = 0;
+      renderFlashcard();
+    }
+
+    function loadStudentInfo() {
+      const saved = localStorage.getItem(KEY_STUDENT);
+      if (saved) {
+        currentStudent = JSON.parse(saved);
+        document.getElementById("displayStudentName").textContent = currentStudent.name;
+        document.getElementById("displayStudentClass").textContent = currentStudent.sClass;
+        document.getElementById("loginModal").classList.add("hidden");
+        loadMasteryData();
+      } else {
+        openLoginModal();
+      }
+    }
+
+    function openLoginModal() {
+      if (currentStudent) {
+        document.getElementById("inputStudentName").value = currentStudent.name;
+        document.getElementById("inputStudentClass").value = currentStudent.sClass;
+      }
+      document.getElementById("loginModal").classList.remove("hidden");
+    }
+
+    function saveStudentInfo() {
+      const name = document.getElementById("inputStudentName").value.trim();
+      const sClass = document.getElementById("inputStudentClass").value.trim();
+      if (!name) return alert("Vui lòng nhập tên học sinh!");
+      
+      currentStudent = { name: name, sClass: sClass || "Chưa chọn lớp" };
+      localStorage.setItem(KEY_STUDENT, JSON.stringify(currentStudent));
+      
+      document.getElementById("displayStudentName").textContent = currentStudent.name;
+      document.getElementById("displayStudentClass").textContent = currentStudent.sClass;
+      document.getElementById("loginModal").classList.add("hidden");
+      
+      loadMasteryData();
+      updateMasteryProgress();
+      sendToGoogleSheet("Đăng nhập", 0, "[Link 4] Hệ thống");
+    }
+
+    function sendToGoogleSheet(action, score, mode) {
+      if (!currentStudent || !GOOGLE_SHEET_URL.startsWith("http")) return;
+
+      const payload = {
+        name: currentStudent.name,
+        sClass: currentStudent.sClass,
+        action: action,
+        score: score || 0,
+        masteredCount: masteredSet.size,
+        mode: mode || "[Link 4] Chung"
+      };
+
+      fetch(GOOGLE_SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(e => console.log("Lỗi đồng bộ Sheet:", e));
+    }
+
+    function getMasteryKey() {
+      if (!currentStudent) return "vocab_mastered_p4_default";
+      return `vocab_mastered_p4_${currentStudent.name}_${currentStudent.sClass}`;
+    }
+
+    function loadMasteryData() {
+      const saved = localStorage.getItem(getMasteryKey());
+      masteredSet = saved ? new Set(JSON.parse(saved)) : new Set();
+      updateMasteryProgress();
+    }
+
+    function saveMasteryData() {
+      localStorage.setItem(getMasteryKey(), JSON.stringify(Array.from(masteredSet)));
+      updateMasteryProgress();
+    }
+
+    function updateMasteryProgress() {
+      const count = masteredSet.size;
+      const total = vocabData.length;
+      const percent = Math.round((count / total) * 100);
+
+      document.getElementById("headerMasteredCount").textContent = `${count}/${total}`;
+      document.getElementById("masteryPercentText").textContent = `${percent}%`;
+      document.getElementById("masteryProgressBar").style.width = `${percent}%`;
+
+      const currentWord = filteredVocabList[currentCardIndex];
+      if (currentWord) {
+        const isMastered = masteredSet.has(currentWord.id);
+        const badge = document.getElementById("fcStatusBadge");
+        if (isMastered) {
+          badge.textContent = "Đã thuộc bài ✅";
+          badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
+        } else {
+          badge.textContent = "Chưa thuộc bài ❌";
+          badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30";
+        }
+      }
+    }
+
+    function setMasteryStatus(status) {
+      const currentWord = filteredVocabList[currentCardIndex];
+      if (!currentWord) return;
+      if (status) masteredSet.add(currentWord.id);
+      else masteredSet.delete(currentWord.id);
+      saveMasteryData();
+
+      sendToGoogleSheet("Cập nhật thuộc bài", 0, `[Link 4] Thẻ: ${currentWord.en}`);
+      nextCard();
+    }
+
+    function toggleFilterUnmastered() {
+      applyCategoryFilter();
+    }
+
+    function renderFlashcard() {
+      if (filteredVocabList.length === 0) return;
+      const item = filteredVocabList[currentCardIndex];
+      
+      document.getElementById("fcCategory").textContent = item.cat;
+      document.getElementById("fcNumber").textContent = `${currentCardIndex + 1}/${filteredVocabList.length}`;
+      document.getElementById("fcVietnamese").textContent = item.vi;
+      document.getElementById("fcEnglish").textContent = item.en;
+      document.getElementById("fcAltHint").textContent = (item.alt && item.alt.length > 0) ? `Từ đồng nghĩa: ${item.alt.join(", ")}` : "";
+
+      isFlipped = false;
+      document.getElementById("flashcard").classList.remove("rotate-y-180");
+      updateMasteryProgress();
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById("flashcard").classList.toggle("rotate-y-180", isFlipped);
+      if (isFlipped) speakCurrentWord();
+    }
+
+    function nextCard() {
+      if (filteredVocabList.length === 0) return;
+      currentCardIndex = (currentCardIndex + 1) % filteredVocabList.length;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      if (filteredVocabList.length === 0) return;
+      currentCardIndex = (currentCardIndex - 1 + filteredVocabList.length) % filteredVocabList.length;
+      renderFlashcard();
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = 0.85;
+      if (englishVoice) utterance.voice = englishVoice;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakCurrentWord() {
+      const item = filteredVocabList[currentCardIndex];
+      if (item) speakText(item.en);
+    }
+
+    // MULTIPLE CHOICE QUIZ
+    function startQuizRound() {
+      quizActive = true;
+      quizScore = 0;
+      quizStreak = 0;
+      document.getElementById("quizScore").textContent = "0";
+      document.getElementById("quizStreak").textContent = "🔥 0";
+      nextQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      clearInterval(quizTimer);
+      quizTimeLeft = 12;
+      document.getElementById("quizTimer").textContent = `${quizTimeLeft}s`;
+
+      const currentPool = (selectedCategory === "all") ? vocabData : vocabData.filter(w => w.cat === selectedCategory);
+      currentQuizWord = currentPool[Math.floor(Math.random() * currentPool.length)];
+      document.getElementById("quizQuestion").textContent = currentQuizWord.vi;
+      document.getElementById("quizCategory").textContent = currentQuizWord.cat;
+
+      let options = [currentQuizWord.en];
+      while (options.length < 4) {
+        let randomWord = vocabData[Math.floor(Math.random() * vocabData.length)].en;
+        if (!options.includes(randomWord)) options.push(randomWord);
+      }
+      options.sort(() => Math.random() - 0.5);
+
+      const optionsContainer = document.getElementById("quizOptions");
+      optionsContainer.innerHTML = "";
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "w-full py-3.5 px-4 bg-slate-900 border border-slate-800 rounded-xl text-amber-400 font-extrabold text-sm hover:bg-slate-800 active:scale-95 transition flex items-center justify-between";
+        btn.innerHTML = `<span>${opt}</span> <i class="fa-solid fa-chevron-right text-xs text-slate-600"></i>`;
+        btn.onclick = () => handleQuizAnswer(opt);
+        optionsContainer.appendChild(btn);
+      });
+
+      quizTimer = setInterval(() => {
+        quizTimeLeft--;
+        document.getElementById("quizTimer").textContent = `${quizTimeLeft}s`;
+        if (quizTimeLeft <= 0) {
+          clearInterval(quizTimer);
+          quizStreak = 0;
+          document.getElementById("quizStreak").textContent = "🔥 0";
+          nextQuizQuestion();
+        }
+      }, 1000);
+    }
+
+    function handleQuizAnswer(selected) {
+      clearInterval(quizTimer);
+      if (selected === currentQuizWord.en) {
+        quizStreak++;
+        const points = 100 + (quizStreak * 20);
+        quizScore += points;
+        document.getElementById("quizScore").textContent = quizScore;
+        document.getElementById("quizStreak").textContent = `🔥 ${quizStreak}`;
+        
+        saveHighScore(quizScore);
+        masteredSet.add(currentQuizWord.id);
+        saveMasteryData();
+        confetti({ particleCount: 30, spread: 60, origin: { y: 0.8 } });
+
+        sendToGoogleSheet("Trả lời Trắc nghiệm Đúng", quizScore, "[Link 4] Trắc nghiệm");
+      } else {
+        quizStreak = 0;
+        document.getElementById("quizStreak").textContent = "🔥 0";
+      }
+      nextQuizQuestion();
+    }
+
+    // TYPING CHALLENGE
+    function startTypingRound() {
+      typingActive = true;
+      typingScore = 0;
+      typingStreak = 0;
+      document.getElementById("typingScore").textContent = "0";
+      document.getElementById("typingStreak").textContent = "🔥 0";
+      nextTypingQuestion();
+    }
+
+    function nextTypingQuestion() {
+      clearInterval(typingTimer);
+      typingTimeLeft = 20;
+      document.getElementById("typingTimer").textContent = `${typingTimeLeft}s`;
+      document.getElementById("typingFeedback").textContent = "";
+      
+      const input = document.getElementById("typingInput");
+      input.value = "";
+      input.focus();
+
+      const currentPool = (selectedCategory === "all") ? vocabData : vocabData.filter(w => w.cat === selectedCategory);
+      currentTypingWord = currentPool[Math.floor(Math.random() * currentPool.length)];
+      document.getElementById("typingQuestion").textContent = currentTypingWord.vi;
+      document.getElementById("typingCategory").textContent = currentTypingWord.cat;
+      
+      const cleanLen = currentTypingWord.en.replace(/\s+/g, '').length;
+      document.getElementById("typingLengthHint").textContent = `Gợi ý: ${cleanLen} chữ cái (Bắt đầu bằng "${currentTypingWord.en[0].toUpperCase()}...")`;
+
+      typingTimer = setInterval(() => {
+        typingTimeLeft--;
+        document.getElementById("typingTimer").textContent = `${typingTimeLeft}s`;
+        if (typingTimeLeft <= 0) {
+          clearInterval(typingTimer);
+          typingStreak = 0;
+          document.getElementById("typingStreak").textContent = "🔥 0";
+          document.getElementById("typingFeedback").textContent = `⏰ Hết giờ! Đáp án đúng: ${currentTypingWord.en}`;
+          document.getElementById("typingFeedback").className = "text-xs font-bold text-rose-400 min-h-[20px]";
+          setTimeout(nextTypingQuestion, 2000);
+        }
+      }, 1000);
+    }
+
+    function speakTypingHint() {
+      if (currentTypingWord) speakText(currentTypingWord.en);
+    }
+
+    function checkTypingAnswer() {
+      if (!typingActive || !currentTypingWord) return;
+      clearInterval(typingTimer);
+
+      const userAns = document.getElementById("typingInput").value.trim().toLowerCase();
+      const targetAns = currentTypingWord.en.trim().toLowerCase();
+      const altList = (currentTypingWord.alt || []).map(a => a.trim().toLowerCase());
+
+      const feedback = document.getElementById("typingFeedback");
+      const card = document.getElementById("typingCardContainer");
+
+      if (userAns === targetAns || altList.includes(userAns)) {
+        typingStreak++;
+        const points = 150 + (typingStreak * 30);
+        typingScore += points;
+        document.getElementById("typingScore").textContent = typingScore;
+        document.getElementById("typingStreak").textContent = `🔥 ${typingStreak}`;
+
+        feedback.textContent = `🎉 Chính xác! (+${points} điểm)`;
+        feedback.className = "text-xs font-bold text-emerald-400 min-h-[20px]";
+        
+        speakText(currentTypingWord.en);
+        saveHighScore(typingScore);
+        masteredSet.add(currentTypingWord.id);
+        saveMasteryData();
+
+        confetti({ particleCount: 35, spread: 70, origin: { y: 0.8 } });
+        sendToGoogleSheet("Gõ từ Đúng", typingScore, "[Link 4] Viết từ");
+        setTimeout(nextTypingQuestion, 1500);
+      } else {
+        typingStreak = 0;
+        document.getElementById("typingStreak").textContent = "🔥 0";
+        feedback.textContent = `❌ Sai rồi! Đáp án đúng là: "${currentTypingWord.en}"`;
+        feedback.className = "text-xs font-bold text-rose-400 min-h-[20px]";
+
+        card.classList.add("shake");
+        setTimeout(() => card.classList.remove("shake"), 400);
+        setTimeout(nextTypingQuestion, 2500);
+      }
+    }
+
+    function skipTypingQuestion() {
+      clearInterval(typingTimer);
+      typingStreak = 0;
+      document.getElementById("typingStreak").textContent = "🔥 0";
+      document.getElementById("typingFeedback").textContent = `Đã bỏ qua! Đáp án: ${currentTypingWord.en}`;
+      document.getElementById("typingFeedback").className = "text-xs font-bold text-amber-400 min-h-[20px]";
+      setTimeout(nextTypingQuestion, 1500);
+    }
+
+    function saveHighScore(score) {
+      if (!currentStudent) return;
+      let scores = JSON.parse(localStorage.getItem(KEY_SCORES) || "[]");
+      const existing = scores.find(s => s.name === currentStudent.name && s.sClass === currentStudent.sClass);
+      
+      if (existing) {
+        if (score > existing.score) existing.score = score;
+      } else {
+        scores.push({ name: currentStudent.name, sClass: currentStudent.sClass, score: score });
+      }
+      
+      localStorage.setItem(KEY_SCORES, JSON.stringify(scores));
+      renderLeaderboard(scores);
+    }
+
+    function filterDictCategory(cat) {
+      currentDictCatFilter = cat;
+      document.querySelectorAll(".dict-cat-btn").forEach(btn => {
+        btn.className = "dict-cat-btn bg-slate-900 text-slate-300 font-bold px-3 py-1.5 rounded-lg border border-slate-800 whitespace-nowrap";
+      });
+      event.target.className = "dict-cat-btn active bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg whitespace-nowrap";
+      renderDictList();
+    }
+
+    function renderDictList() {
+      const search = document.getElementById("dictSearch").value.toLowerCase();
+      const container = document.getElementById("dictListContainer");
+      container.innerHTML = "";
+
+      let pool = (selectedCategory === "all") ? vocabData : vocabData.filter(w => w.cat === selectedCategory);
+
+      pool.forEach(item => {
+        const isMastered = masteredSet.has(item.id);
+        if (currentDictCatFilter === "mastered" && !isMastered) return;
+        if (currentDictCatFilter === "unmastered" && isMastered) return;
+        const altStr = (item.alt || []).join(" ").toLowerCase();
+        if (search && !item.vi.toLowerCase().includes(search) && !item.en.toLowerCase().includes(search) && !altStr.includes(search)) return;
+
+        const card = document.createElement("div");
+        card.className = "bg-slate-900 border border-slate-800/80 rounded-xl p-3 flex items-center justify-between gap-2";
+        card.innerHTML = `
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-extrabold text-white text-sm">${item.vi}</span>
+              <span class="text-[11px] font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">${item.en}</span>
+              <button onclick="speakText('${item.en.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-amber-400 text-xs px-1" title="Nghe phát âm">
+                <i class="fa-solid fa-volume-high"></i>
+              </button>
+            </div>
+            <div class="text-[10px] text-slate-500 mt-0.5">${item.cat}</div>
+          </div>
+          <button onclick="toggleDictMastery(${item.id})" class="px-3 py-1.5 rounded-lg font-bold text-xs whitespace-nowrap transition flex items-center gap-1 ${
+            isMastered 
+              ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' 
+              : 'bg-slate-800 text-slate-400 border border-slate-700'
+          }">
+            ${isMastered ? '<i class="fa-solid fa-check"></i> Đã thuộc' : '+ Đánh dấu'}
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleDictMastery(id) {
+      if (masteredSet.has(id)) masteredSet.delete(id);
+      else masteredSet.add(id);
+      saveMasteryData();
+      renderDictList();
+    }
+
+    function renderLeaderboard(scoresData) {
+      const scores = scoresData || JSON.parse(localStorage.getItem(KEY_SCORES) || "[]");
+      scores.sort((a, b) => b.score - a.score);
+
+      const container = document.getElementById("leaderboardList");
+      container.innerHTML = "";
+
+      if (scores.length === 0) {
+        container.innerHTML = `<div class="text-center text-xs text-slate-500 py-4">Chưa có điểm thi đấu. Hãy thử sức ngay!</div>`;
+        return;
+      }
+
+      scores.forEach((s, idx) => {
+        let badge = `<span class="w-6 h-6 rounded-full bg-slate-800 text-slate-400 text-xs font-bold flex items-center justify-center">${idx + 1}</span>`;
+        if (idx === 0) badge = `<span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 text-xs font-black flex items-center justify-center">🥇</span>`;
+        if (idx === 1) badge = `<span class="w-6 h-6 rounded-full bg-slate-300 text-slate-950 text-xs font-black flex items-center justify-center">🥈</span>`;
+        if (idx === 2) badge = `<span class="w-6 h-6 rounded-full bg-orange-600 text-white text-xs font-black flex items-center justify-center">🥉</span>`;
+
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between p-2.5 bg-slate-800/50 rounded-xl border border-slate-700/50";
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            ${badge}
+            <div>
+              <div class="text-xs font-bold text-white">${s.name}</div>
+              <div class="text-[10px] text-slate-400">${s.sClass}</div>
+            </div>
+          </div>
+          <div class="text-sm font-black text-amber-400">${s.score} pt</div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // TEACHER ADMIN FUNCTIONS (PIN: 9999)
+    function openTeacherAdmin() {
+      document.getElementById("teacherModal").classList.remove("hidden");
+    }
+
+    function closeTeacherAdmin() {
+      document.getElementById("teacherModal").classList.add("hidden");
+    }
+
+    function verifyTeacherPin() {
+      const pin = document.getElementById("teacherPinInput").value.trim();
+      if (pin === "9999") {
+        document.getElementById("teacherPinContainer").classList.add("hidden");
+        document.getElementById("teacherContent").classList.remove("hidden");
+        
+        const scores = JSON.parse(localStorage.getItem(KEY_SCORES) || "[]");
+        document.getElementById("teacherTotalStudents").textContent = `${scores.length} học sinh`;
+        
+        const sheetBtn = document.getElementById("btnOpenGoogleSheet");
+        sheetBtn.href = GOOGLE_SHEET_VIEW_LINK;
+      } else {
+        alert("Mã PIN không chính xác!");
+      }
+    }
+
+    function clearAllDataPrompt() {
+      if (confirm("Bạn có chắc chắn muốn xóa bộ nhớ đệm trên máy này không?")) {
+        localStorage.clear();
+        alert("Đã xóa xong!");
+        location.reload();
+      }
+    }
+
+    // THI ĐUA 2 ĐỘI (dùng trên lớp, chiếu máy chiếu)
+    let teamActive = false, teamScores = { A: 0, B: 0 }, currentTeamWord = null, teamCount = 0, teamDeck = [];
+    function nextTeamWord() {
+      teamActive = true;
+      const pool = (selectedCategory === "all") ? vocabData : vocabData.filter(w => w.cat === selectedCategory);
+      if (teamDeck.length === 0 || teamDeck.some(w => !pool.includes(w))) teamDeck = [...pool].sort(() => Math.random() - 0.5);
+      currentTeamWord = teamDeck.pop();
+      teamCount++;
+      document.getElementById("teamQuestion").textContent = currentTeamWord.vi;
+      document.getElementById("teamCategory").textContent = currentTeamWord.cat;
+      document.getElementById("teamCounter").textContent = `Từ ${teamCount}`;
+      const ans = document.getElementById("teamAnswer");
+      ans.textContent = currentTeamWord.en + ((currentTeamWord.alt && currentTeamWord.alt.length) ? ` / ${currentTeamWord.alt[0]}` : "");
+      ans.classList.add("invisible");
+      document.getElementById("teamSpellHint").textContent = "";
+    }
+    function showTeamHint() {
+      if (!currentTeamWord) return;
+      const w = currentTeamWord.en;
+      document.getElementById("teamSpellHint").textContent = w.split("").map((c, i) => (i === 0 || c === " " || c === "'" || c === ".") ? c : "_").join("");
+    }
+    function revealTeamAnswer() {
+      if (!currentTeamWord) return;
+      document.getElementById("teamAnswer").classList.remove("invisible");
+      speakText(currentTeamWord.en);
+    }
+    function addTeamPoint(team) {
+      teamScores[team]++;
+      document.getElementById(`teamScore${team}`).textContent = teamScores[team];
+      if (window.confetti) confetti({ particleCount: 40, spread: 70, origin: { x: team === "A" ? 0.25 : 0.75, y: 0.3 } });
+    }
+    function resetTeamScores() {
+      teamScores = { A: 0, B: 0 };
+      document.getElementById("teamScoreA").textContent = "0";
+      document.getElementById("teamScoreB").textContent = "0";
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".nav-btn").forEach(el => {
+        el.classList.remove("text-amber-400");
+        el.classList.add("text-slate-400");
+      });
+
+      document.getElementById(`tab-${tab}`).classList.remove("hidden");
+      document.getElementById(`nav-${tab}`).classList.remove("text-slate-400");
+      document.getElementById(`nav-${tab}`).classList.add("text-amber-400");
+
+      if (tab === "quiz" && !quizActive) startQuizRound();
+      if (tab === "typing" && !typingActive) startTypingRound();
+      if (tab === "team" && !teamActive) nextTeamWord();
+    }
+  </script>
+</body>
+</html>
