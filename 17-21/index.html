@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Đua Top Từ Vựng Tiếng Anh - Jobs, The World Around Us, Grammar Words & Adjectives</title>
+  
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f172a">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake { animation: shake 0.4s ease-in-out; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- TOP HEADER -->
+  <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40 px-4 py-3">
+    <div class="max-w-md mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center font-black text-slate-950 text-lg shadow-lg shadow-orange-500/20">
+          🏆
+        </div>
+        <div>
+          <h1 class="font-extrabold text-sm text-amber-400 uppercase tracking-wider">Vocab Arena 5 · Flyers</h1>
+          <div id="userBadge" class="text-xs text-slate-300 font-semibold flex items-center gap-1">
+            <span id="displayStudentName">Khách</span>
+            <span class="text-slate-500">•</span>
+            <span id="displayStudentClass" class="text-slate-400">Chưa nhập</span>
+            <button onclick="openLoginModal()" class="ml-1 text-amber-400 hover:text-amber-300 underline text-[10px]">
+              (Đổi)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats & Teacher Portal Toggle -->
+      <div class="flex items-center space-x-2">
+        <div class="bg-slate-800/80 border border-slate-700/50 rounded-lg px-2.5 py-1 text-center">
+          <div class="text-[10px] text-slate-400 uppercase font-bold">Đã thuộc</div>
+          <div id="headerMasteredCount" class="text-xs font-black text-emerald-400">0/278</div>
+        </div>
+        <button onclick="openTeacherAdmin()" class="bg-amber-500/10 border border-amber-500/30 text-amber-400 p-2 rounded-lg hover:bg-amber-500/20 active:scale-95 transition" title="Góc Giáo Viên">
+          <i class="fa-solid fa-user-gear text-sm"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-md w-full mx-auto p-4 pb-24 flex flex-col justify-start">
+
+    <!-- ZALO NOTICE -->
+    <div id="zaloNotice" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-xl p-2.5 mb-3 text-xs text-amber-300 flex items-center justify-between">
+      <span>💡 Bấm <b>⋮</b> chọn <b>"Mở bằng Chrome/Safari"</b> để lưu tiến độ tốt nhất!</span>
+      <button onclick="document.getElementById('zaloNotice').remove()" class="text-amber-400 font-bold ml-2">✕</button>
+    </div>
+
+    <!-- MASTERY PROGRESS BAR -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 mb-4">
+      <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+        <span class="text-slate-300 flex items-center gap-1.5">
+          <i class="fa-solid fa-circle-check text-emerald-400"></i> Tiến độ thuộc bài (Tự động lưu)
+        </span>
+        <span id="masteryPercentText" class="text-emerald-400">0%</span>
+      </div>
+      <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+        <div id="masteryProgressBar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- CATEGORY FILTER SELECTOR (4 CHỦ ĐỀ: 17, 18, 19, 21) -->
+    <div class="flex gap-1.5 overflow-x-auto pb-3 custom-scrollbar text-xs font-bold">
+      <button onclick="selectMainCategory('all')" id="catbtn-all" class="cat-filter-btn active bg-amber-500 text-slate-950 px-3 py-1.5 rounded-xl whitespace-nowrap shadow-sm">Tất cả (278)</button>
+      <button onclick="selectMainCategory('Công việc')" id="catbtn-job" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">👩‍🚒 Công việc</button>
+      <button onclick="selectMainCategory('Thế giới quanh ta')" id="catbtn-world" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">🌍 Thế giới quanh ta</button>
+      <button onclick="selectMainCategory('Từ vựng ngữ pháp')" id="catbtn-grammar" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">🔺 Từ vựng ngữ pháp</button>
+      <button onclick="selectMainCategory('Tính từ')" id="catbtn-adj" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">✨ Tính từ</button>
+    </div>
+
+    <!-- TAB 1: FLASHCARDS -->
+    <section id="tab-flashcards" class="tab-content flex flex-col gap-4">
+      <div class="flex justify-between items-center bg-slate-900 p-2.5 rounded-xl border border-slate-800 gap-2">
+        <button onclick="shuffleCards()" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20">
+          <i class="fa-solid fa-shuffle"></i> Trộn thẻ
+        </button>
+        <label class="inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="onlyUnmasteredToggle" onchange="toggleFilterUnmastered()" class="sr-only peer">
+          <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500 relative"></div>
+          <span class="ml-2 text-xs font-bold text-slate-300">Chỉ từ chưa thuộc</span>
+        </label>
+      </div>
+
+      <div class="perspective-1000 w-full h-72">
+        <div id="flashcard" onclick="flipCard()" class="w-full h-full relative transform-style-3d transition-transform duration-500 cursor-pointer shadow-2xl rounded-3xl">
+          <!-- Front Side -->
+          <div class="absolute inset-0 bg-gradient-to-b from-slate-900 to-slate-800 border-2 border-slate-700/80 rounded-3xl p-6 flex flex-col justify-between items-center backface-hidden">
+            <div class="w-full flex justify-between items-center text-xs font-bold text-slate-400">
+              <span id="fcCategory" class="bg-slate-800 px-3 py-1 rounded-full border border-slate-700">Chủ đề</span>
+              <span id="fcNumber">1/278</span>
+            </div>
+            <div class="text-center my-auto px-2">
+              <div class="text-xs font-bold text-amber-400 uppercase tracking-widest mb-1">Tiếng Việt</div>
+              <div id="fcVietnamese" class="text-2xl sm:text-3xl font-black text-white drop-shadow-md">Nghĩa tiếng Việt</div>
+              <div class="text-xs text-slate-400 mt-3 flex items-center justify-center gap-1">
+                <i class="fa-solid fa-rotate text-amber-400"></i> Chạm để xem Tiếng Anh
+              </div>
+            </div>
+            <div class="w-full flex justify-center">
+              <span id="fcStatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-400">Chưa thuộc</span>
+            </div>
+          </div>
+
+          <!-- Back Side -->
+          <div class="absolute inset-0 bg-gradient-to-b from-amber-950/40 via-slate-900 to-slate-900 border-2 border-amber-500/50 rounded-3xl p-6 flex flex-col justify-between items-center backface-hidden rotate-y-180">
+            <div class="w-full flex justify-between items-center">
+              <span class="text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full">Tiếng Anh</span>
+              <button onclick="event.stopPropagation(); speakCurrentWord();" class="w-9 h-9 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center hover:scale-110 active:scale-95 transition shadow-lg shadow-amber-500/30">
+                <i class="fa-solid fa-volume-high"></i>
+              </button>
+            </div>
+            <div class="text-center my-auto px-2">
+              <div id="fcEnglish" class="text-2xl sm:text-3xl font-black text-amber-400 tracking-wide">English Word</div>
+              <div id="fcAltHint" class="text-xs font-semibold text-slate-400 mt-1.5"></div>
+            </div>
+            <div class="text-xs text-slate-400">Chạm để lật lại</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mt-1">
+        <button id="btnMarkUnmastered" onclick="setMasteryStatus(false)" class="py-3 px-4 rounded-xl font-bold text-sm bg-slate-800 border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 active:scale-95 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-xmark text-lg"></i> Ôn lại (Chưa thuộc)
+        </button>
+        <button id="btnMarkMastered" onclick="setMasteryStatus(true)" class="py-3 px-4 rounded-xl font-bold text-sm bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 active:scale-95 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-check text-lg"></i> Đã thuộc bài ✅
+        </button>
+      </div>
+
+      <div class="flex justify-between items-center gap-3">
+        <button onclick="prevCard()" class="flex-1 py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm hover:bg-slate-700 active:scale-95 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i> Câu trước
+        </button>
+        <button onclick="nextCard()" class="flex-1 py-3 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 hover:bg-amber-400 active:scale-95 transition flex items-center justify-center gap-2">
+          Câu tiếp <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: MULTIPLE CHOICE QUIZ -->
+    <section id="tab-quiz" class="tab-content hidden flex flex-col gap-4">
+      <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl flex items-center justify-between">
+        <div>
+          <div class="text-[10px] uppercase font-bold text-slate-400">Thời gian</div>
+          <div id="quizTimer" class="text-xl font-black text-amber-400">12s</div>
+        </div>
+        <div class="text-center">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Chuỗi Combo</div>
+          <div id="quizStreak" class="text-xl font-black text-orange-500">🔥 0</div>
+        </div>
+        <div class="text-right">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Điểm trận</div>
+          <div id="quizScore" class="text-xl font-black text-emerald-400">0</div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-b from-slate-900 to-slate-800 border-2 border-slate-700/80 rounded-3xl p-6 text-center shadow-xl">
+        <span id="quizCategory" class="bg-slate-800 text-slate-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase border border-slate-700">Trắc nghiệm</span>
+        <div class="text-xs font-bold text-amber-400 uppercase tracking-widest mt-4">Từ này tiếng Anh là gì?</div>
+        <div id="quizQuestion" class="text-2xl sm:text-3xl font-black text-white my-4">Thức ăn</div>
+      </div>
+
+      <div id="quizOptions" class="grid grid-cols-1 gap-2.5"></div>
+    </section>
+
+    <!-- TAB 3: TYPING CHALLENGE -->
+    <section id="tab-typing" class="tab-content hidden flex flex-col gap-4">
+      <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl flex items-center justify-between">
+        <div>
+          <div class="text-[10px] uppercase font-bold text-slate-400">Thời gian</div>
+          <div id="typingTimer" class="text-xl font-black text-amber-400">20s</div>
+        </div>
+        <div class="text-center">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Chuỗi Combo</div>
+          <div id="typingStreak" class="text-xl font-black text-orange-500">🔥 0</div>
+        </div>
+        <div class="text-right">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Điểm Viết</div>
+          <div id="typingScore" class="text-xl font-black text-emerald-400">0</div>
+        </div>
+      </div>
+
+      <div id="typingCardContainer" class="bg-gradient-to-b from-slate-900 to-slate-800 border-2 border-slate-700/80 rounded-3xl p-6 text-center shadow-xl space-y-3">
+        <div class="flex justify-between items-center">
+          <span id="typingCategory" class="bg-slate-800 text-slate-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase border border-slate-700">Kiểm tra viết từ</span>
+          <button onclick="speakTypingHint()" class="text-amber-400 hover:text-amber-300 text-xs font-bold flex items-center gap-1">
+            <i class="fa-solid fa-volume-high"></i> Nghe gợi ý
+          </button>
+        </div>
+        
+        <div class="text-xs font-bold text-amber-400 uppercase tracking-widest pt-2">Hãy gõ chính xác từ tiếng Anh:</div>
+        <div id="typingQuestion" class="text-2xl sm:text-3xl font-black text-white">Thức ăn</div>
+        <div id="typingLengthHint" class="text-xs text-slate-400 font-semibold">Gợi ý: 4 chữ cái</div>
+
+        <div class="pt-3">
+          <input type="text" id="typingInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Nhập từ tiếng Anh vào đây..." class="w-full px-4 py-3.5 bg-slate-950 border-2 border-amber-500/50 rounded-2xl text-center text-lg font-black text-amber-400 focus:outline-none focus:border-amber-400 placeholder-slate-600 transition">
+        </div>
+
+        <div id="typingFeedback" class="text-xs font-bold min-h-[20px] transition"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="skipTypingQuestion()" class="py-3.5 px-4 rounded-xl font-bold text-sm bg-slate-800 text-slate-400 hover:bg-slate-700 active:scale-95 transition">
+          Bỏ qua (-10pt)
+        </button>
+        <button onclick="checkTypingAnswer()" class="py-3.5 px-4 rounded-xl font-black text-sm bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20 hover:bg-amber-400 active:scale-95 transition flex items-center justify-center gap-2">
+          Gửi đáp án <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 4: DICTIONARY -->
+    <section id="tab-dict" class="tab-content hidden flex flex-col gap-3">
+      <div class="sticky top-16 bg-slate-950 pt-1 pb-2 z-20 space-y-2">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-500 text-sm"></i>
+          <input type="text" id="dictSearch" oninput="renderDictList()" placeholder="Tìm kiếm từ tiếng Việt hoặc Anh..." class="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-sm focus:outline-none focus:border-amber-500 text-white placeholder-slate-500">
+        </div>
+        <div class="flex gap-2 overflow-x-auto pb-1 text-xs no-scrollbar">
+          <button onclick="filterDictCategory('all')" class="dict-cat-btn active bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg whitespace-nowrap">Tất cả</button>
+          <button onclick="filterDictCategory('unmastered')" class="dict-cat-btn bg-slate-900 text-slate-300 font-bold px-3 py-1.5 rounded-lg border border-slate-800 whitespace-nowrap">Chưa thuộc</button>
+          <button onclick="filterDictCategory('mastered')" class="dict-cat-btn bg-slate-900 text-slate-300 font-bold px-3 py-1.5 rounded-lg border border-slate-800 whitespace-nowrap">Đã thuộc</button>
+        </div>
+      </div>
+
+      <div id="dictListContainer" class="flex flex-col gap-2"></div>
+    </section>
+
+    <!-- TAB 5: LEADERBOARD -->
+    <section id="tab-leaderboard" class="tab-content hidden flex flex-col gap-4">
+      <div class="bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-amber-500/20 border border-amber-500/30 rounded-2xl p-4 text-center">
+        <h2 class="text-base font-extrabold text-amber-400 uppercase tracking-wider">🏆 Bảng Xếp Hạng Lớp Học</h2>
+        <p class="text-xs text-slate-300 mt-1">Hệ thống đồng bộ tự động dữ liệu thi đấu!</p>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3">
+        <div class="flex justify-between items-center text-xs font-bold text-slate-400 pb-2 border-b border-slate-800 px-2">
+          <span>Hạng & Thí sinh</span>
+          <span>Điểm cao nhất</span>
+        </div>
+        <div id="leaderboardList" class="flex flex-col gap-2 mt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: THI ĐUA 2 ĐỘI (chiếu trên lớp) -->
+    <section id="tab-team" class="tab-content hidden flex flex-col gap-4">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-sky-500/15 border-2 border-sky-400/50 rounded-2xl p-3 text-center">
+          <div class="text-sm font-black text-sky-300 uppercase">Team A</div>
+          <div id="teamScoreA" class="text-5xl font-black text-white">0</div>
+          <button onclick="addTeamPoint('A')" class="mt-2 w-full py-2.5 rounded-xl bg-sky-500 text-slate-950 font-black text-base active:scale-95 transition">+1 Team A</button>
+        </div>
+        <div class="bg-rose-500/15 border-2 border-rose-400/50 rounded-2xl p-3 text-center">
+          <div class="text-sm font-black text-rose-300 uppercase">Team B</div>
+          <div id="teamScoreB" class="text-5xl font-black text-white">0</div>
+          <button onclick="addTeamPoint('B')" class="mt-2 w-full py-2.5 rounded-xl bg-rose-500 text-slate-950 font-black text-base active:scale-95 transition">+1 Team B</button>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-b from-slate-900 to-slate-800 border-2 border-amber-500/50 rounded-3xl p-6 text-center shadow-xl">
+        <div class="flex justify-between items-center text-xs font-bold text-slate-400">
+          <span id="teamCategory" class="bg-slate-800 px-3 py-1 rounded-full border border-slate-700">Chủ đề</span>
+          <span id="teamCounter">Từ 1</span>
+        </div>
+        <div class="text-sm font-bold text-amber-400 uppercase tracking-widest mt-4">Nói từ tiếng Anh!</div>
+        <div id="teamQuestion" class="text-4xl sm:text-5xl font-black text-white my-4 leading-tight">...</div>
+        <div id="teamAnswer" class="text-4xl sm:text-5xl font-black text-amber-400 min-h-[3.5rem] invisible">...</div>
+        <div id="teamSpellHint" class="text-base font-bold text-slate-400 mt-2 tracking-[0.3em]"></div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="showTeamHint()" class="py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm active:scale-95 transition"><i class="fa-solid fa-lightbulb text-amber-400"></i> Gợi ý</button>
+        <button onclick="revealTeamAnswer()" class="py-3 rounded-xl bg-amber-500 text-slate-950 font-black text-sm active:scale-95 transition"><i class="fa-solid fa-eye"></i> Đáp án</button>
+        <button onclick="nextTeamWord()" class="py-3 rounded-xl bg-emerald-500 text-slate-950 font-black text-sm active:scale-95 transition">Từ tiếp <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <button onclick="resetTeamScores()" class="text-xs font-bold text-slate-500 hover:text-rose-400 self-center">↺ Đặt lại điểm 2 đội</button>
+      <p class="text-[11px] text-slate-500 text-center">Cách chơi: GV đọc nghĩa tiếng Việt → đội giơ tay trước được trả lời → đúng (nói + đánh vần) thì bấm +1. Gợi ý hiện chữ cái đầu và số chữ.</p>
+    </section>
+
+  </main>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-lg border-t border-slate-800 z-40 pb-safe">
+    <div class="max-w-md mx-auto grid grid-cols-6 h-16">
+      <button onclick="switchTab('flashcards')" id="nav-flashcards" class="nav-btn active text-amber-400 flex flex-col items-center justify-center gap-1">
+        <i class="fa-solid fa-clone text-base"></i>
+        <span class="text-[9px] font-bold">Thẻ học</span>
+      </button>
+      <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-btn text-slate-400 flex flex-col items-center justify-center gap-1">
+        <i class="fa-solid fa-gamepad text-base"></i>
+        <span class="text-[9px] font-bold">Trắc nghiệm</span>
+      </button>
+      <button onclick="switchTab('typing')" id="nav-typing" class="nav-btn text-slate-400 flex flex-col items-center justify-center gap-1">
+        <i class="fa-solid fa-keyboard text-base"></i>
+        <span class="text-[9px] font-bold">Viết từ</span>
+      </button>
+      <button onclick="switchTab('dict')" id="nav-dict" class="nav-btn text-slate-400 flex flex-col items-center justify-center gap-1">
+        <i class="fa-solid fa-book-bookmark text-base"></i>
+        <span class="text-[9px] font-bold">Sổ từ</span>
+      </button>
+      <button onclick="switchTab('leaderboard')" id="nav-leaderboard" class="nav-btn text-slate-400 flex flex-col items-center justify-center gap-1">
+        <i class="fa-solid fa-trophy text-base"></i>
+        <span class="text-[9px] font-bold">Đua top</span>
+      </button>
+      <button onclick="switchTab('team')" id="nav-team" class="nav-btn text-slate-400 flex flex-col items-center justify-center gap-1">
+        <i class="fa-solid fa-people-group text-base"></i>
+        <span class="text-[9px] font-bold">2 Đội</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- STUDENT LOGIN MODAL -->
+  <div id="loginModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 w-full max-w-sm shadow-2xl space-y-4">
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 bg-amber-500 text-slate-950 text-2xl font-black rounded-2xl flex items-center justify-center mx-auto mb-2 shadow-lg shadow-amber-500/20">🎮</div>
+        <h3 class="text-lg font-extrabold text-white">Đăng Nhập Học Sinh</h3>
+        <p class="text-xs text-slate-400">Nhập tên để lưu kết quả học tập & thi đua</p>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs font-bold text-slate-300 block mb-1">Họ và Tên học sinh:</label>
+          <input type="text" id="inputStudentName" placeholder="Ví dụ: Nguyễn Văn An" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-300 block mb-1">Lớp:</label>
+          <input type="text" id="inputStudentClass" placeholder="Ví dụ: Lớp 5A1" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
+        </div>
+      </div>
+
+      <button onclick="saveStudentInfo()" class="w-full py-3.5 bg-amber-500 text-slate-950 font-black rounded-xl text-sm shadow-lg shadow-amber-500/20 hover:bg-amber-400 active:scale-95 transition">
+        Bắt Đầu Học Bài
+      </button>
+    </div>
+  </div>
+
+  <!-- TEACHER ADMIN MODAL (MÃ PIN: 9999) -->
+  <div id="teacherModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-amber-500/40 rounded-3xl p-6 w-full max-w-sm shadow-2xl space-y-4 relative">
+      <button onclick="closeTeacherAdmin()" class="absolute top-4 right-4 text-slate-400 hover:text-white">✕</button>
+      
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 bg-amber-500 text-slate-950 text-2xl font-black rounded-2xl flex items-center justify-center mx-auto mb-2">🎓</div>
+        <h3 class="text-lg font-extrabold text-amber-400">Góc Quản Lý Giáo Viên</h3>
+        <p class="text-xs text-slate-400">Xem danh sách học sinh & kết quả trực tiếp</p>
+      </div>
+
+      <div id="teacherPinContainer" class="space-y-3">
+        <input type="password" id="teacherPinInput" placeholder="Nhập mã PIN Giáo Viên" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white text-center focus:outline-none focus:border-amber-500">
+        <button onclick="verifyTeacherPin()" class="w-full py-3 bg-amber-500 text-slate-950 font-bold rounded-xl text-sm hover:bg-amber-400">Xác Nhận PIN</button>
+      </div>
+
+      <div id="teacherContent" class="hidden space-y-3">
+        <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 text-xs space-y-1">
+          <div class="flex justify-between">
+            <span class="text-slate-400">Học sinh trên máy này:</span>
+            <span id="teacherTotalStudents" class="font-bold text-amber-400">0 em</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Máy chủ Google Sheet:</span>
+            <span id="teacherSheetStatus" class="font-bold text-emerald-400">Đã kết nối ✅</span>
+          </div>
+        </div>
+
+        <a id="btnOpenGoogleSheet" href="#" target="_blank" class="w-full py-3 bg-emerald-500 text-slate-950 font-black rounded-xl text-sm flex items-center justify-center gap-2 hover:bg-emerald-400">
+          <i class="fa-solid fa-file-excel"></i> Mở Bảng Google Sheet Chi Tiết
+        </a>
+
+        <button onclick="clearAllDataPrompt()" class="w-full py-2.5 bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold rounded-xl text-xs hover:bg-rose-500/30">
+          Xóa Bộ Nhớ Đệm Trên Máy Này
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APP CODE -->
+  <script>
+    // 1. LINK WEB APP API (Gửi điểm tự động về Google Sheets)
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbypljDW79mkKMEBKCQQq7jlB5Cud5wbxqMQosS_mcy1SFZyzRESPJna8LIMa-X5cXEL1g/exec";
+
+    // 2. LINK FILE GOOGLE SHEET GỐC (Giáo viên mở xem bảng điểm)
+    const GOOGLE_SHEET_VIEW_LINK = "https://docs.google.com/spreadsheets/d/11qD0PBgEgXQAMYKytACQI5nHUAIBxz7x_Fksoh5wSUE/edit";
+
+    // BỘ TỪ VỰNG 278 TỪ (CHỦ ĐỀ 17, 18, 19, 21)
+    const vocabData = [
+      // --- 17. CÔNG VIỆC (WORK / JOB) ---
+      {"id": 1, "vi": "giáo viên", "en": "teacher", "cat": "Công việc"},
+      {"id": 2, "vi": "bác sĩ", "en": "doctor", "cat": "Công việc"},
+      {"id": 3, "vi": "y tá", "en": "nurse", "cat": "Công việc"},
+      {"id": 4, "vi": "nha sĩ", "en": "dentist", "cat": "Công việc"},
+      {"id": 5, "vi": "đầu bếp", "en": "cook", "cat": "Công việc"},
+      {"id": 6, "vi": "chú hề", "en": "clown", "cat": "Công việc"},
+      {"id": 7, "vi": "tài xế", "en": "driver", "cat": "Công việc"},
+      {"id": 8, "vi": "nông dân", "en": "farmer", "cat": "Công việc"},
+      {"id": 9, "vi": "cướp biển", "en": "pirate", "cat": "Công việc"},
+      {"id": 10, "vi": "ngôi sao nhạc pop", "en": "pop star", "cat": "Công việc"},
+      {"id": 11, "vi": "ngôi sao điện ảnh", "en": "film star", "alt": ["movie star"], "cat": "Công việc"},
+      {"id": 12, "vi": "công việc", "en": "job", "cat": "Công việc"},
+      {"id": 13, "vi": "nam diễn viên", "en": "actor", "cat": "Công việc"},
+      {"id": 14, "vi": "nữ diễn viên", "en": "actress", "cat": "Công việc"},
+      {"id": 15, "vi": "nghệ sĩ", "en": "artist", "cat": "Công việc"},
+      {"id": 16, "vi": "phi hành gia", "en": "astronaut", "cat": "Công việc"},
+      {"id": 17, "vi": "nam doanh nhân", "en": "businessman", "cat": "Công việc"},
+      {"id": 18, "vi": "nữ doanh nhân", "en": "businesswoman", "cat": "Công việc"},
+      {"id": 19, "vi": "phục vụ nam", "en": "waiter", "cat": "Công việc"},
+      {"id": 20, "vi": "phục vụ nữ", "en": "waitress", "cat": "Công việc"},
+      {"id": 21, "vi": "lính cứu hỏa", "en": "firefighter", "cat": "Công việc"},
+      {"id": 22, "vi": "nam cứu hỏa", "en": "fireman", "cat": "Công việc"},
+      {"id": 23, "vi": "nữ cứu hỏa", "en": "firewoman", "cat": "Công việc"},
+      {"id": 24, "vi": "nam cảnh sát", "en": "policeman", "cat": "Công việc"},
+      {"id": 25, "vi": "nữ cảnh sát", "en": "policewoman", "cat": "Công việc"},
+      {"id": 26, "vi": "cảnh sát", "en": "police officer", "cat": "Công việc"},
+      {"id": 27, "vi": "cầu thủ bóng đá", "en": "footballer", "cat": "Công việc"},
+      {"id": 28, "vi": "nhà báo", "en": "journalist", "cat": "Công việc"},
+      {"id": 29, "vi": "kỹ sư", "en": "engineer", "cat": "Công việc"},
+      {"id": 30, "vi": "thợ cơ khí", "en": "mechanic", "cat": "Công việc"},
+      {"id": 31, "vi": "họa sĩ / thợ sơn", "en": "painter", "cat": "Công việc"},
+      {"id": 32, "vi": "nhiếp ảnh gia", "en": "photographer", "cat": "Công việc"},
+      {"id": 33, "vi": "phi công", "en": "pilot", "cat": "Công việc"},
+      {"id": 34, "vi": "nữ hoàng", "en": "queen", "cat": "Công việc"},
+      {"id": 35, "vi": "thư ký", "en": "secretary", "cat": "Công việc"},
+      {"id": 36, "vi": "ca sĩ", "en": "singer", "cat": "Công việc"},
+      {"id": 37, "vi": "nhà thiết kế", "en": "designer", "cat": "Công việc"},
+      {"id": 38, "vi": "quản lý", "en": "manager", "cat": "Công việc"},
+      {"id": 39, "vi": "cuộc họp / cuộc gặp gỡ", "en": "meeting", "cat": "Công việc"},
+      {"id": 40, "vi": "tin tức", "en": "news", "cat": "Công việc"},
+      {"id": 41, "vi": "tờ báo", "en": "newspaper", "cat": "Công việc"},
+      {"id": 42, "vi": "văn phòng", "en": "office", "cat": "Công việc"},
+
+      // --- 18. THẾ GIỚI QUANH TA (THE WORLD AROUND US) ---
+      {"id": 43, "vi": "bãi biển", "en": "beach", "cat": "Thế giới quanh ta"},
+      {"id": 44, "vi": "cát", "en": "sand", "cat": "Thế giới quanh ta"},
+      {"id": 45, "vi": "biển", "en": "sea", "cat": "Thế giới quanh ta"},
+      {"id": 46, "vi": "vỏ (sò, ốc, hến...)", "en": "shell", "cat": "Thế giới quanh ta"},
+      {"id": 47, "vi": "đường phố", "en": "street", "cat": "Thế giới quanh ta"},
+      {"id": 48, "vi": "mặt trời", "en": "sun", "cat": "Thế giới quanh ta"},
+      {"id": 49, "vi": "cây", "en": "tree", "cat": "Thế giới quanh ta"},
+      {"id": 50, "vi": "nước", "en": "water", "cat": "Thế giới quanh ta"},
+      {"id": 51, "vi": "thế giới", "en": "world", "cat": "Thế giới quanh ta"},
+      {"id": 52, "vi": "đất nước", "en": "country", "cat": "Thế giới quanh ta"},
+      {"id": 53, "vi": "thành phố", "en": "city", "cat": "Thế giới quanh ta"},
+      {"id": 54, "vi": "tòa nhà", "en": "building", "cat": "Thế giới quanh ta"},
+      {"id": 55, "vi": "thị trấn", "en": "town", "cat": "Thế giới quanh ta"},
+      {"id": 56, "vi": "ngôi làng", "en": "village", "cat": "Thế giới quanh ta"},
+      {"id": 57, "vi": "nông thôn", "en": "countryside", "cat": "Thế giới quanh ta"},
+      {"id": 58, "vi": "cánh đồng", "en": "field", "cat": "Thế giới quanh ta"},
+      {"id": 59, "vi": "rừng", "en": "forest", "cat": "Thế giới quanh ta"},
+      {"id": 60, "vi": "rừng nhiệt đới", "en": "jungle", "cat": "Thế giới quanh ta"},
+      {"id": 61, "vi": "đảo", "en": "island", "cat": "Thế giới quanh ta"},
+      {"id": 62, "vi": "núi", "en": "mountain", "cat": "Thế giới quanh ta"},
+      {"id": 63, "vi": "sông", "en": "river", "cat": "Thế giới quanh ta"},
+      {"id": 64, "vi": "hồ nước", "en": "lake", "cat": "Thế giới quanh ta"},
+      {"id": 65, "vi": "con đường", "en": "road", "cat": "Thế giới quanh ta"},
+      {"id": 66, "vi": "hòn đá", "en": "rock", "cat": "Thế giới quanh ta"},
+      {"id": 67, "vi": "thác nước", "en": "waterfall", "cat": "Thế giới quanh ta"},
+      {"id": 68, "vi": "sóng", "en": "wave", "cat": "Thế giới quanh ta"},
+      {"id": 69, "vi": "bầu trời", "en": "sky", "cat": "Thế giới quanh ta"},
+      {"id": 70, "vi": "mặt trăng", "en": "moon", "cat": "Thế giới quanh ta"},
+      {"id": 71, "vi": "cây cầu", "en": "bridge", "cat": "Thế giới quanh ta"},
+      {"id": 72, "vi": "lâu đài", "en": "castle", "cat": "Thế giới quanh ta"},
+      {"id": 73, "vi": "hang động", "en": "cave", "cat": "Thế giới quanh ta"},
+      {"id": 74, "vi": "sa mạc", "en": "desert", "cat": "Thế giới quanh ta"},
+      {"id": 75, "vi": "cổng ra vào", "en": "gate", "cat": "Thế giới quanh ta"},
+      {"id": 76, "vi": "lối vào", "en": "entrance", "cat": "Thế giới quanh ta"},
+      {"id": 77, "vi": "lối ra", "en": "exit", "cat": "Thế giới quanh ta"},
+      {"id": 78, "vi": "tương lai", "en": "future", "cat": "Thế giới quanh ta"},
+      {"id": 79, "vi": "kim tự tháp", "en": "pyramid", "cat": "Thế giới quanh ta"},
+      {"id": 80, "vi": "hành tinh", "en": "planet", "cat": "Thế giới quanh ta"},
+      {"id": 81, "vi": "trái đất", "en": "earth", "cat": "Thế giới quanh ta"},
+      {"id": 82, "vi": "môi trường", "en": "environment", "cat": "Thế giới quanh ta"},
+      {"id": 83, "vi": "không khí", "en": "air", "cat": "Thế giới quanh ta"},
+      {"id": 84, "vi": "đất liền", "en": "land", "cat": "Thế giới quanh ta"},
+      {"id": 85, "vi": "đại dương", "en": "ocean", "cat": "Thế giới quanh ta"},
+      {"id": 86, "vi": "không gian / vũ trụ", "en": "space", "cat": "Thế giới quanh ta"},
+      {"id": 87, "vi": "ngọn đồi", "en": "hill", "cat": "Thế giới quanh ta"},
+      {"id": 88, "vi": "cái ao", "en": "pond", "cat": "Thế giới quanh ta"},
+      {"id": 89, "vi": "mặt đất", "en": "ground", "cat": "Thế giới quanh ta"},
+      {"id": 90, "vi": "cây cỏ", "en": "plant", "cat": "Thế giới quanh ta"},
+      {"id": 91, "vi": "cỏ", "en": "grass", "cat": "Thế giới quanh ta"},
+      {"id": 92, "vi": "chiếc lá", "en": "leaf", "cat": "Thế giới quanh ta"},
+      {"id": 93, "vi": "những chiếc lá", "en": "leaves", "cat": "Thế giới quanh ta"},
+      {"id": 94, "vi": "ngôi sao", "en": "star", "cat": "Thế giới quanh ta"},
+      {"id": 95, "vi": "quang cảnh", "en": "view", "cat": "Thế giới quanh ta"},
+      {"id": 96, "vi": "gỗ", "en": "wood", "cat": "Thế giới quanh ta"},
+      {"id": 97, "vi": "cục đá", "en": "stone", "cat": "Thế giới quanh ta"},
+      {"id": 98, "vi": "con suối", "en": "stream", "cat": "Thế giới quanh ta"},
+      {"id": 99, "vi": "ngọn lửa", "en": "fire", "cat": "Thế giới quanh ta"},
+
+      // --- 19. TỪ VỰNG NGỮ PHÁP (GRAMMATICAL VOCABULARY) ---
+      {"id": 100, "vi": "yêu thích", "en": "favourite", "alt": ["favorite"], "cat": "Từ vựng ngữ pháp"},
+      {"id": 101, "vi": "tên", "en": "name", "cat": "Từ vựng ngữ pháp"},
+      {"id": 102, "vi": "niềm vui", "en": "fun", "cat": "Từ vựng ngữ pháp"},
+      {"id": 103, "vi": "đồ vật", "en": "thing", "cat": "Từ vựng ngữ pháp"},
+      {"id": 104, "vi": "thử", "en": "try", "cat": "Từ vựng ngữ pháp"},
+      {"id": 105, "vi": "phía dưới cùng", "en": "bottom", "cat": "Từ vựng ngữ pháp"},
+      {"id": 106, "vi": "phía trên cùng", "en": "top", "cat": "Từ vựng ngữ pháp"},
+      {"id": 107, "vi": "bên trong", "en": "inside", "cat": "Từ vựng ngữ pháp"},
+      {"id": 108, "vi": "bên ngoài", "en": "outside", "cat": "Từ vựng ngữ pháp"},
+      {"id": 109, "vi": "hình dạng", "en": "shape", "cat": "Từ vựng ngữ pháp"},
+      {"id": 110, "vi": "hình tròn", "en": "circle", "cat": "Từ vựng ngữ pháp"},
+      {"id": 111, "vi": "hình vuông", "en": "square", "cat": "Từ vựng ngữ pháp"},
+      {"id": 112, "vi": "hình tam giác", "en": "triangle", "cat": "Từ vựng ngữ pháp"},
+      {"id": 113, "vi": "hình chữ nhật", "en": "rectangle", "cat": "Từ vựng ngữ pháp"},
+      {"id": 114, "vi": "hình ngũ giác", "en": "pentagon", "cat": "Từ vựng ngữ pháp"},
+      {"id": 115, "vi": "tuổi", "en": "age", "cat": "Từ vựng ngữ pháp"},
+      {"id": 116, "vi": "ý tưởng", "en": "idea", "cat": "Từ vựng ngữ pháp"},
+      {"id": 117, "vi": "sự khác nhau", "en": "difference", "cat": "Từ vựng ngữ pháp"},
+      {"id": 118, "vi": "tiếng ồn", "en": "noise", "cat": "Từ vựng ngữ pháp"},
+      {"id": 119, "vi": "cười / tiếng cười", "en": "laugh", "cat": "Từ vựng ngữ pháp"},
+      {"id": 120, "vi": "máy móc", "en": "machine", "cat": "Từ vựng ngữ pháp"},
+      {"id": 121, "vi": "kho báu", "en": "treasure", "cat": "Từ vựng ngữ pháp"},
+
+      // --- 21. TÍNH TỪ (ADJECTIVES) ---
+      {"id": 122, "vi": "dài", "en": "long", "cat": "Tính từ"},
+      {"id": 123, "vi": "cao", "en": "tall", "cat": "Tính từ"},
+      {"id": 124, "vi": "ngắn / thấp", "en": "short", "cat": "Tính từ"},
+      {"id": 125, "vi": "to, lớn", "en": "big", "cat": "Tính từ"},
+      {"id": 126, "vi": "nhỏ", "en": "small", "alt": ["little"], "cat": "Tính từ"},
+      {"id": 127, "vi": "(tóc) xoăn", "en": "curly", "cat": "Tính từ"},
+      {"id": 128, "vi": "(tóc) thẳng", "en": "straight", "cat": "Tính từ"},
+      {"id": 129, "vi": "tốt", "en": "good", "cat": "Tính từ"},
+      {"id": 130, "vi": "xấu, tệ", "en": "bad", "cat": "Tính từ"},
+      {"id": 131, "vi": "buồn cười, khôi hài", "en": "funny", "cat": "Tính từ"},
+      {"id": 132, "vi": "đáng sợ", "en": "scary", "cat": "Tính từ"},
+      {"id": 133, "vi": "ngớ ngẩn", "en": "silly", "cat": "Tính từ"},
+      {"id": 134, "vi": "tức giận", "en": "angry", "cat": "Tính từ"},
+      {"id": 135, "vi": "mập", "en": "fat", "cat": "Tính từ"},
+      {"id": 136, "vi": "ốm, gầy", "en": "thin", "cat": "Tính từ"},
+      {"id": 137, "vi": "đẹp", "en": "beautiful", "cat": "Tính từ"},
+      {"id": 138, "vi": "xấu xí", "en": "ugly", "cat": "Tính từ"},
+      {"id": 139, "vi": "cũ, già", "en": "old", "cat": "Tính từ"},
+      {"id": 140, "vi": "mới", "en": "new", "cat": "Tính từ"},
+      {"id": 141, "vi": "trẻ", "en": "young", "cat": "Tính từ"},
+      {"id": 142, "vi": "vui vẻ", "en": "happy", "cat": "Tính từ"},
+      {"id": 143, "vi": "buồn", "en": "sad", "cat": "Tính từ"},
+      {"id": 144, "vi": "nóng", "en": "hot", "cat": "Tính từ"},
+      {"id": 145, "vi": "lạnh", "en": "cold", "cat": "Tính từ"},
+      {"id": 146, "vi": "đói bụng", "en": "hungry", "cat": "Tính từ"},
+      {"id": 147, "vi": "khát nước", "en": "thirsty", "cat": "Tính từ"},
+      {"id": 148, "vi": "bị ốm, bị bệnh", "en": "sick", "alt": ["ill"], "cat": "Tính từ"},
+      {"id": 149, "vi": "mệt mỏi", "en": "tired", "cat": "Tính từ"},
+      {"id": 150, "vi": "chán", "en": "bored", "cat": "Tính từ"},
+      {"id": 151, "vi": "phấn khích, hào hứng", "en": "excited", "cat": "Tính từ"},
+      {"id": 152, "vi": "sạch sẽ", "en": "clean", "cat": "Tính từ"},
+      {"id": 153, "vi": "dơ bẩn", "en": "dirty", "cat": "Tính từ"},
+      {"id": 154, "vi": "đóng", "en": "closed", "cat": "Tính từ"},
+      {"id": 155, "vi": "mở", "en": "open", "cat": "Tính từ"},
+      {"id": 156, "vi": "gấp đôi", "en": "double", "cat": "Tính từ"},
+      {"id": 157, "vi": "tốt, đẹp", "en": "nice", "cat": "Tính từ"},
+      {"id": 158, "vi": "đúng / bên phải", "en": "right", "cat": "Tính từ"},
+      {"id": 159, "vi": "chính xác", "en": "correct", "cat": "Tính từ"},
+      {"id": 160, "vi": "sai", "en": "wrong", "cat": "Tính từ"},
+      {"id": 161, "vi": "tuyệt vời", "en": "great", "alt": ["cool", "fantastic"], "cat": "Tính từ"},
+      {"id": 162, "vi": "tệ hơn", "en": "worse", "cat": "Tính từ"},
+      {"id": 163, "vi": "tệ nhất", "en": "worst", "cat": "Tính từ"},
+      {"id": 164, "vi": "tốt, giỏi (trạng từ)", "en": "well", "cat": "Tính từ"},
+      {"id": 165, "vi": "tốt hơn", "en": "better", "cat": "Tính từ"},
+      {"id": 166, "vi": "tốt nhất", "en": "best", "cat": "Tính từ"},
+      {"id": 167, "vi": "tệ hại", "en": "terrible", "cat": "Tính từ"},
+      {"id": 168, "vi": "khá", "en": "fair", "cat": "Tính từ"},
+      {"id": 169, "vi": "ổn, tốt", "en": "fine", "cat": "Tính từ"},
+      {"id": 170, "vi": "xuất sắc, tuyệt vời", "en": "brilliant", "cat": "Tính từ"},
+      {"id": 171, "vi": "tóc vàng", "en": "blond", "alt": ["blonde"], "cat": "Tính từ"},
+      {"id": 172, "vi": "mạnh mẽ", "en": "strong", "cat": "Tính từ"},
+      {"id": 173, "vi": "yếu", "en": "weak", "cat": "Tính từ"},
+      {"id": 174, "vi": "nghịch ngợm", "en": "naughty", "cat": "Tính từ"},
+      {"id": 175, "vi": "xinh đẹp", "en": "pretty", "cat": "Tính từ"},
+      {"id": 176, "vi": "thông minh", "en": "clever", "cat": "Tính từ"},
+      {"id": 177, "vi": "nổi tiếng", "en": "famous", "cat": "Tính từ"},
+      {"id": 178, "vi": "ngọt ngào", "en": "sweet", "cat": "Tính từ"},
+      {"id": 179, "vi": "nhàm chán", "en": "boring", "cat": "Tính từ"},
+      {"id": 180, "vi": "thú vị, hấp dẫn", "en": "exciting", "cat": "Tính từ"},
+      {"id": 181, "vi": "ngạc nhiên", "en": "surprised", "cat": "Tính từ"},
+      {"id": 182, "vi": "sợ / e rằng", "en": "afraid", "cat": "Tính từ"},
+      {"id": 183, "vi": "hoảng sợ", "en": "frightened", "cat": "Tính từ"},
+      {"id": 184, "vi": "dũng cảm", "en": "brave", "cat": "Tính từ"},
+      {"id": 185, "vi": "đang ngủ", "en": "asleep", "cat": "Tính từ"},
+      {"id": 186, "vi": "thức, tỉnh", "en": "awake", "cat": "Tính từ"},
+      {"id": 187, "vi": "chậm", "en": "slow", "cat": "Tính từ"},
+      {"id": 188, "vi": "nhanh", "en": "quick", "cat": "Tính từ"},
+      {"id": 189, "vi": "an toàn", "en": "safe", "cat": "Tính từ"},
+      {"id": 190, "vi": "cẩn thận", "en": "careful", "cat": "Tính từ"},
+      {"id": 191, "vi": "nguy hiểm", "en": "dangerous", "cat": "Tính từ"},
+      {"id": 192, "vi": "tròn", "en": "round", "cat": "Tính từ"},
+      {"id": 193, "vi": "có nắng", "en": "sunny", "cat": "Tính từ"},
+      {"id": 194, "vi": "nhiều mây", "en": "cloudy", "cat": "Tính từ"},
+      {"id": 195, "vi": "nhiều gió", "en": "windy", "cat": "Tính từ"},
+      {"id": 196, "vi": "khô", "en": "dry", "cat": "Tính từ"},
+      {"id": 197, "vi": "ướt", "en": "wet", "cat": "Tính từ"},
+      {"id": 198, "vi": "đầu tiên", "en": "first", "cat": "Tính từ"},
+      {"id": 199, "vi": "cuối cùng", "en": "last", "cat": "Tính từ"},
+      {"id": 200, "vi": "thứ hai", "en": "second", "cat": "Tính từ"},
+      {"id": 201, "vi": "thứ ba", "en": "third", "cat": "Tính từ"},
+      {"id": 202, "vi": "tất cả", "en": "all", "cat": "Tính từ"},
+      {"id": 203, "vi": "trở lại", "en": "back", "cat": "Tính từ"},
+      {"id": 204, "vi": "khổng lồ", "en": "huge", "cat": "Tính từ"},
+      {"id": 205, "vi": "yên lặng", "en": "quiet", "cat": "Tính từ"},
+      {"id": 206, "vi": "ồn ào, to (tiếng)", "en": "loud", "cat": "Tính từ"},
+      {"id": 207, "vi": "bận rộn", "en": "busy", "cat": "Tính từ"},
+      {"id": 208, "vi": "khác", "en": "different", "cat": "Tính từ"},
+      {"id": 209, "vi": "dễ", "en": "easy", "cat": "Tính từ"},
+      {"id": 210, "vi": "khó", "en": "difficult", "cat": "Tính từ"},
+      {"id": 211, "vi": "một mình", "en": "alone", "cat": "Tính từ"},
+      {"id": 212, "vi": "kinh ngạc, tuyệt vời", "en": "amazing", "cat": "Tính từ"},
+      {"id": 213, "vi": "xuất sắc", "en": "excellent", "cat": "Tính từ"},
+      {"id": 214, "vi": "quan trọng", "en": "important", "cat": "Tính từ"},
+      {"id": 215, "vi": "quan tâm, thích thú", "en": "interested", "cat": "Tính từ"},
+      {"id": 216, "vi": "kinh khủng", "en": "horrible", "cat": "Tính từ"},
+      {"id": 217, "vi": "thú vị", "en": "interesting", "cat": "Tính từ"},
+      {"id": 218, "vi": "rẻ", "en": "cheap", "cat": "Tính từ"},
+      {"id": 219, "vi": "đắt, mắc", "en": "expensive", "cat": "Tính từ"},
+      {"id": 220, "vi": "nghèo", "en": "poor", "cat": "Tính từ"},
+      {"id": 221, "vi": "giàu", "en": "rich", "cat": "Tính từ"},
+      {"id": 222, "vi": "sáng / nhẹ", "en": "light", "cat": "Tính từ"},
+      {"id": 223, "vi": "tối", "en": "dark", "cat": "Tính từ"},
+      {"id": 224, "vi": "sớm", "en": "early", "cat": "Tính từ"},
+      {"id": 225, "vi": "trễ", "en": "late", "cat": "Tính từ"},
+      {"id": 226, "vi": "trống rỗng", "en": "empty", "cat": "Tính từ"},
+      {"id": 227, "vi": "đầy", "en": "full", "cat": "Tính từ"},
+      {"id": 228, "vi": "đủ", "en": "enough", "cat": "Tính từ"},
+      {"id": 229, "vi": "bị thiếu, bị mất", "en": "missing", "cat": "Tính từ"},
+      {"id": 230, "vi": "cứng", "en": "hard", "cat": "Tính từ"},
+      {"id": 231, "vi": "mềm", "en": "soft", "cat": "Tính từ"},
+      {"id": 232, "vi": "nặng", "en": "heavy", "cat": "Tính từ"},
+      {"id": 233, "vi": "cao (độ cao)", "en": "high", "cat": "Tính từ"},
+      {"id": 234, "vi": "thấp", "en": "low", "cat": "Tính từ"},
+      {"id": 235, "vi": "tử tế", "en": "kind", "cat": "Tính từ"},
+      {"id": 236, "vi": "không tử tế", "en": "unkind", "cat": "Tính từ"},
+      {"id": 237, "vi": "thân thiện", "en": "friendly", "cat": "Tính từ"},
+      {"id": 238, "vi": "không thân thiện", "en": "unfriendly", "cat": "Tính từ"},
+      {"id": 239, "vi": "gọn gàng", "en": "tidy", "cat": "Tính từ"},
+      {"id": 240, "vi": "không gọn gàng", "en": "untidy", "cat": "Tính từ"},
+      {"id": 241, "vi": "bị hỏng", "en": "broken", "cat": "Tính từ"},
+      {"id": 242, "vi": "sâu", "en": "deep", "cat": "Tính từ"},
+      {"id": 243, "vi": "ngon", "en": "delicious", "cat": "Tính từ"},
+      {"id": 244, "vi": "to lớn", "en": "enormous", "cat": "Tính từ"},
+      {"id": 245, "vi": "lớn", "en": "large", "cat": "Tính từ"},
+      {"id": 246, "vi": "tuyệt chủng", "en": "extinct", "cat": "Tính từ"},
+      {"id": 247, "vi": "hoang dã", "en": "wild", "cat": "Tính từ"},
+      {"id": 248, "vi": "xa", "en": "far", "cat": "Tính từ"},
+      {"id": 249, "vi": "nhanh", "en": "fast", "cat": "Tính từ"},
+      {"id": 250, "vi": "phía trước", "en": "front", "cat": "Tính từ"},
+      {"id": 251, "vi": "bên trái", "en": "left", "cat": "Tính từ"},
+      {"id": 252, "vi": "ở giữa", "en": "middle", "cat": "Tính từ"},
+      {"id": 253, "vi": "một nửa", "en": "half", "cat": "Tính từ"},
+      {"id": 254, "vi": "đã kết hôn", "en": "married", "cat": "Tính từ"},
+      {"id": 255, "vi": "tiếp theo", "en": "next", "cat": "Tính từ"},
+      {"id": 256, "vi": "ồn ào", "en": "noisy", "cat": "Tính từ"},
+      {"id": 257, "vi": "trực tuyến", "en": "online", "cat": "Tính từ"},
+      {"id": 258, "vi": "hài lòng, vui", "en": "pleased", "cat": "Tính từ"},
+      {"id": 259, "vi": "phổ biến, được yêu thích", "en": "popular", "cat": "Tính từ"},
+      {"id": 260, "vi": "(xe) đua", "en": "racing", "cat": "Tính từ"},
+      {"id": 261, "vi": "sẵn sàng", "en": "ready", "cat": "Tính từ"},
+      {"id": 262, "vi": "giống nhau", "en": "same", "cat": "Tính từ"},
+      {"id": 263, "vi": "một vài", "en": "several", "cat": "Tính từ"},
+      {"id": 264, "vi": "đau", "en": "sore", "cat": "Tính từ"},
+      {"id": 265, "vi": "đặc biệt", "en": "special", "cat": "Tính từ"},
+      {"id": 266, "vi": "lạ", "en": "strange", "cat": "Tính từ"},
+      {"id": 267, "vi": "chắc chắn", "en": "sure", "cat": "Tính từ"},
+      {"id": 268, "vi": "không vui", "en": "unhappy", "cat": "Tính từ"},
+      {"id": 269, "vi": "bất thường", "en": "unusual", "cat": "Tính từ"},
+      {"id": 270, "vi": "ấm áp", "en": "warm", "cat": "Tính từ"},
+      {"id": 271, "vi": "tuyệt vời", "en": "wonderful", "cat": "Tính từ"},
+      {"id": 272, "vi": "lo lắng", "en": "worried", "cat": "Tính từ"},
+      {"id": 273, "vi": "đáng yêu", "en": "lovely", "cat": "Tính từ"},
+      {"id": 274, "vi": "may mắn", "en": "lucky", "cat": "Tính từ"},
+      {"id": 275, "vi": "bằng nhựa", "en": "plastic", "cat": "Tính từ"},
+      {"id": 276, "vi": "bằng kim loại", "en": "metal", "cat": "Tính từ"},
+      {"id": 277, "vi": "bằng vàng", "en": "gold", "cat": "Tính từ"},
+      {"id": 278, "vi": "bằng bạc", "en": "silver", "cat": "Tính từ"}
+    ];
+
+    let currentStudent = null;
+    let masteredSet = new Set();
+    let currentCardIndex = 0;
+    let selectedCategory = "all";
+    let filteredVocabList = [...vocabData];
+    let isFlipped = false;
+    let currentDictCatFilter = "all";
+
+    let quizActive = false, quizScore = 0, quizStreak = 0, quizTimer = null, quizTimeLeft = 12, currentQuizWord = null;
+    let typingActive = false, typingScore = 0, typingStreak = 0, typingTimer = null, typingTimeLeft = 20, currentTypingWord = null;
+
+    let englishVoice = null;
+    const KEY_STUDENT = "vocab_student_info_part5";
+    const KEY_SCORES = "vocab_high_scores_part5";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      if (ua.includes("Zalo") || ua.includes("FBAN") || ua.includes("FBAV")) {
+        document.getElementById("zaloNotice").classList.remove("hidden");
+      }
+
+      initEnglishVoice();
+      loadStudentInfo();
+      applyCategoryFilter();
+      renderDictList();
+      renderLeaderboard();
+
+      document.getElementById("typingInput").addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          checkTypingAnswer();
+        }
+      });
+    });
+
+    function initEnglishVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const loadVoice = () => {
+        const voices = window.speechSynthesis.getVoices();
+        englishVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural') || v.name.includes('US'))) 
+                    || voices.find(v => v.lang.startsWith('en')) 
+                    || null;
+      };
+      loadVoice();
+      if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = loadVoice;
+      }
+    }
+
+    function selectMainCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-filter-btn").forEach(btn => {
+        btn.className = "cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap";
+      });
+      
+      const activeIdMap = {
+        'all': 'catbtn-all',
+        'Công việc': 'catbtn-job',
+        'Thế giới quanh ta': 'catbtn-world',
+        'Từ vựng ngữ pháp': 'catbtn-grammar',
+        'Tính từ': 'catbtn-adj'
+      };
+      const activeBtn = document.getElementById(activeIdMap[cat]);
+      if (activeBtn) activeBtn.className = "cat-filter-btn active bg-amber-500 text-slate-950 px-3 py-1.5 rounded-xl whitespace-nowrap shadow-sm";
+
+      applyCategoryFilter();
+      renderDictList();
+      if (quizActive) nextQuizQuestion();
+      if (typingActive) nextTypingQuestion();
+      if (teamActive) nextTeamWord();
+    }
+
+    function applyCategoryFilter() {
+      let baseList = (selectedCategory === "all") ? [...vocabData] : vocabData.filter(w => w.cat === selectedCategory);
+      
+      const onlyUnmastered = document.getElementById("onlyUnmasteredToggle").checked;
+      if (onlyUnmastered) {
+        filteredVocabList = baseList.filter(w => !masteredSet.has(w.id));
+        if (filteredVocabList.length === 0) {
+          alert("Tuyệt vời! Bạn đã thuộc tất cả các từ trong mục này rồi 🎉");
+          document.getElementById("onlyUnmasteredToggle").checked = false;
+          filteredVocabList = baseList;
+        }
+      } else {
+        filteredVocabList = baseList;
+      }
+
+      currentCardIndex = 0;
+      renderFlashcard();
+    }
+
+    function shuffleCards() {
+      filteredVocabList.sort(() => Math.random() - 0.5);
+      currentCardIndex = 0;
+      renderFlashcard();
+    }
+
+    function loadStudentInfo() {
+      const saved = localStorage.getItem(KEY_STUDENT);
+      if (saved) {
+        currentStudent = JSON.parse(saved);
+        document.getElementById("displayStudentName").textContent = currentStudent.name;
+        document.getElementById("displayStudentClass").textContent = currentStudent.sClass;
+        document.getElementById("loginModal").classList.add("hidden");
+        loadMasteryData();
+      } else {
+        openLoginModal();
+      }
+    }
+
+    function openLoginModal() {
+      if (currentStudent) {
+        document.getElementById("inputStudentName").value = currentStudent.name;
+        document.getElementById("inputStudentClass").value = currentStudent.sClass;
+      }
+      document.getElementById("loginModal").classList.remove("hidden");
+    }
+
+    function saveStudentInfo() {
+      const name = document.getElementById("inputStudentName").value.trim();
+      const sClass = document.getElementById("inputStudentClass").value.trim();
+      if (!name) return alert("Vui lòng nhập tên học sinh!");
+      
+      currentStudent = { name: name, sClass: sClass || "Chưa chọn lớp" };
+      localStorage.setItem(KEY_STUDENT, JSON.stringify(currentStudent));
+      
+      document.getElementById("displayStudentName").textContent = currentStudent.name;
+      document.getElementById("displayStudentClass").textContent = currentStudent.sClass;
+      document.getElementById("loginModal").classList.add("hidden");
+      
+      loadMasteryData();
+      updateMasteryProgress();
+      sendToGoogleSheet("Đăng nhập", 0, "[Link 5] Hệ thống");
+    }
+
+    function sendToGoogleSheet(action, score, mode) {
+      if (!currentStudent || !GOOGLE_SHEET_URL.startsWith("http")) return;
+
+      const payload = {
+        name: currentStudent.name,
+        sClass: currentStudent.sClass,
+        action: action,
+        score: score || 0,
+        masteredCount: masteredSet.size,
+        mode: mode || "[Link 5] Chung"
+      };
+
+      fetch(GOOGLE_SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(e => console.log("Lỗi đồng bộ Sheet:", e));
+    }
+
+    function getMasteryKey() {
+      if (!currentStudent) return "vocab_mastered_p5_default";
+      return `vocab_mastered_p5_${currentStudent.name}_${currentStudent.sClass}`;
+    }
+
+    function loadMasteryData() {
+      const saved = localStorage.getItem(getMasteryKey());
+      masteredSet = saved ? new Set(JSON.parse(saved)) : new Set();
+      updateMasteryProgress();
+    }
+
+    function saveMasteryData() {
+      localStorage.setItem(getMasteryKey(), JSON.stringify(Array.from(masteredSet)));
+      updateMasteryProgress();
+    }
+
+    function updateMasteryProgress() {
+      const count = masteredSet.size;
+      const total = vocabData.length;
+      const percent = Math.round((count / total) * 100);
+
+      document.getElementById("headerMasteredCount").textContent = `${count}/${total}`;
+      document.getElementById("masteryPercentText").textContent = `${percent}%`;
+      document.getElementById("masteryProgressBar").style.width = `${percent}%`;
+
+      const currentWord = filteredVocabList[currentCardIndex];
+      if (currentWord) {
+        const isMastered = masteredSet.has(currentWord.id);
+        const badge = document.getElementById("fcStatusBadge");
+        if (isMastered) {
+          badge.textContent = "Đã thuộc bài ✅";
+          badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
+        } else {
+          badge.textContent = "Chưa thuộc bài ❌";
+          badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30";
+        }
+      }
+    }
+
+    function setMasteryStatus(status) {
+      const currentWord = filteredVocabList[currentCardIndex];
+      if (!currentWord) return;
+      if (status) masteredSet.add(currentWord.id);
+      else masteredSet.delete(currentWord.id);
+      saveMasteryData();
+
+      sendToGoogleSheet("Cập nhật thuộc bài", 0, `[Link 5] Thẻ: ${currentWord.en}`);
+      nextCard();
+    }
+
+    function toggleFilterUnmastered() {
+      applyCategoryFilter();
+    }
+
+    function renderFlashcard() {
+      if (filteredVocabList.length === 0) return;
+      const item = filteredVocabList[currentCardIndex];
+      
+      document.getElementById("fcCategory").textContent = item.cat;
+      document.getElementById("fcNumber").textContent = `${currentCardIndex + 1}/${filteredVocabList.length}`;
+      document.getElementById("fcVietnamese").textContent = item.vi;
+      document.getElementById("fcEnglish").textContent = item.en;
+      document.getElementById("fcAltHint").textContent = (item.alt && item.alt.length > 0) ? `Từ đồng nghĩa: ${item.alt.join(", ")}` : "";
+
+      isFlipped = false;
+      document.getElementById("flashcard").classList.remove("rotate-y-180");
+      updateMasteryProgress();
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById("flashcard").classList.toggle("rotate-y-180", isFlipped);
+      if (isFlipped) speakCurrentWord();
+    }
+
+    function nextCard() {
+      if (filteredVocabList.length === 0) return;
+      currentCardIndex = (currentCardIndex + 1) % filteredVocabList.length;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      if (filteredVocabList.length === 0) return;
+      currentCardIndex = (currentCardIndex - 1 + filteredVocabList.length) % filteredVocabList.length;
+      renderFlashcard();
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = 0.85;
+      if (englishVoice) utterance.voice = englishVoice;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakCurrentWord() {
+      const item = filteredVocabList[currentCardIndex];
+      if (item) speakText(item.en);
+    }
+
+    // MULTIPLE CHOICE QUIZ
+    function startQuizRound() {
+      quizActive = true;
+      quizScore = 0;
+      quizStreak = 0;
+      document.getElementById("quizScore").textContent = "0";
+      document.getElementById("quizStreak").textContent = "🔥 0";
+      nextQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      clearInterval(quizTimer);
+      quizTimeLeft = 12;
+      document.getElementById("quizTimer").textContent = `${quizTimeLeft}s`;
+
+      const currentPool = (selectedCategory === "all") ? vocabData : vocabData.filter(w => w.cat === selectedCategory);
+      currentQuizWord = currentPool[Math.floor(Math.random() * currentPool.length)];
+      document.getElementById("quizQuestion").textContent = currentQuizWord.vi;
+      document.getElementById("quizCategory").textContent = currentQuizWord.cat;
+
+      let options = [currentQuizWord.en];
+      while (options.length < 4) {
+        const rw = vocabData[Math.floor(Math.random() * vocabData.length)];
+        const randomWord = rw.en;
+        if (rw.vi !== currentQuizWord.vi && !(currentQuizWord.alt || []).includes(randomWord) && !options.includes(randomWord)) options.push(randomWord);
+      }
+      options.sort(() => Math.random() - 0.5);
+
+      const optionsContainer = document.getElementById("quizOptions");
+      optionsContainer.innerHTML = "";
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "w-full py-3.5 px-4 bg-slate-900 border border-slate-800 rounded-xl text-amber-400 font-extrabold text-sm hover:bg-slate-800 active:scale-95 transition flex items-center justify-between";
+        btn.innerHTML = `<span>${opt}</span> <i class="fa-solid fa-chevron-right text-xs text-slate-600"></i>`;
+        btn.onclick = () => handleQuizAnswer(opt);
+        optionsContainer.appendChild(btn);
+      });
+
+      quizTimer = setInterval(() => {
+        quizTimeLeft--;
+        document.getElementById("quizTimer").textContent = `${quizTimeLeft}s`;
+        if (quizTimeLeft <= 0) {
+          clearInterval(quizTimer);
+          quizStreak = 0;
+          document.getElementById("quizStreak").textContent = "🔥 0";
+          nextQuizQuestion();
+        }
+      }, 1000);
+    }
+
+    function handleQuizAnswer(selected) {
+      clearInterval(quizTimer);
+      if (selected === currentQuizWord.en) {
+        quizStreak++;
+        const points = 100 + (quizStreak * 20);
+        quizScore += points;
+        document.getElementById("quizScore").textContent = quizScore;
+        document.getElementById("quizStreak").textContent = `🔥 ${quizStreak}`;
+        
+        saveHighScore(quizScore);
+        masteredSet.add(currentQuizWord.id);
+        saveMasteryData();
+        confetti({ particleCount: 30, spread: 60, origin: { y: 0.8 } });
+
+        sendToGoogleSheet("Trả lời Trắc nghiệm Đúng", quizScore, "[Link 5] Trắc nghiệm");
+      } else {
+        quizStreak = 0;
+        document.getElementById("quizStreak").textContent = "🔥 0";
+      }
+      nextQuizQuestion();
+    }
+
+    // TYPING CHALLENGE
+    function startTypingRound() {
+      typingActive = true;
+      typingScore = 0;
+      typingStreak = 0;
+      document.getElementById("typingScore").textContent = "0";
+      document.getElementById("typingStreak").textContent = "🔥 0";
+      nextTypingQuestion();
+    }
+
+    function nextTypingQuestion() {
+      clearInterval(typingTimer);
+      typingTimeLeft = 20;
+      document.getElementById("typingTimer").textContent = `${typingTimeLeft}s`;
+      document.getElementById("typingFeedback").textContent = "";
+      
+      const input = document.getElementById("typingInput");
+      input.value = "";
+      input.focus();
+
+      const currentPool = (selectedCategory === "all") ? vocabData : vocabData.filter(w => w.cat === selectedCategory);
+      currentTypingWord = currentPool[Math.floor(Math.random() * currentPool.length)];
+      document.getElementById("typingQuestion").textContent = currentTypingWord.vi;
+      document.getElementById("typingCategory").textContent = currentTypingWord.cat;
+      
+      const cleanLen = currentTypingWord.en.replace(/\s+/g, '').length;
+      document.getElementById("typingLengthHint").textContent = `Gợi ý: ${cleanLen} chữ cái (Bắt đầu bằng "${currentTypingWord.en[0].toUpperCase()}...")`;
+
+      typingTimer = setInterval(() => {
+        typingTimeLeft--;
+        document.getElementById("typingTimer").textContent = `${typingTimeLeft}s`;
+        if (typingTimeLeft <= 0) {
+          clearInterval(typingTimer);
+          typingStreak = 0;
+          document.getElementById("typingStreak").textContent = "🔥 0";
+          document.getElementById("typingFeedback").textContent = `⏰ Hết giờ! Đáp án đúng: ${currentTypingWord.en}`;
+          document.getElementById("typingFeedback").className = "text-xs font-bold text-rose-400 min-h-[20px]";
+          setTimeout(nextTypingQuestion, 2000);
+        }
+      }, 1000);
+    }
+
+    function speakTypingHint() {
+      if (currentTypingWord) speakText(currentTypingWord.en);
+    }
+
+    function checkTypingAnswer() {
+      if (!typingActive || !currentTypingWord) return;
+      clearInterval(typingTimer);
+
+      const userAns = document.getElementById("typingInput").value.trim().toLowerCase();
+      const targetAns = currentTypingWord.en.trim().toLowerCase();
+      const altList = (currentTypingWord.alt || []).map(a => a.trim().toLowerCase());
+
+      const feedback = document.getElementById("typingFeedback");
+      const card = document.getElementById("typingCardContainer");
+
+      if (userAns === targetAns || altList.includes(userAns)) {
+        typingStreak++;
+        const points = 150 + (typingStreak * 30);
+        typingScore += points;
+        document.getElementById("typingScore").textContent = typingScore;
+        document.getElementById("typingStreak").textContent = `🔥 ${typingStreak}`;
+
+        feedback.textContent = `🎉 Chính xác! (+${points} điểm)`;
+        feedback.className = "text-xs font-bold text-emerald-400 min-h-[20px]";
+        
+        speakText(currentTypingWord.en);
+        saveHighScore(typingScore);
+        masteredSet.add(currentTypingWord.id);
+        saveMasteryData();
+
+        confetti({ particleCount: 35, spread: 70, origin: { y: 0.8 } });
+        sendToGoogleSheet("Gõ từ Đúng", typingScore, "[Link 5] Viết từ");
+        setTimeout(nextTypingQuestion, 1500);
+      } else {
+        typingStreak = 0;
+        document.getElementById("typingStreak").textContent = "🔥 0";
+        feedback.textContent = `❌ Sai rồi! Đáp án đúng là: "${currentTypingWord.en}"`;
+        feedback.className = "text-xs font-bold text-rose-400 min-h-[20px]";
+
+        card.classList.add("shake");
+        setTimeout(() => card.classList.remove("shake"), 400);
+        setTimeout(nextTypingQuestion, 2500);
+      }
+    }
+
+    function skipTypingQuestion() {
+      clearInterval(typingTimer);
+      typingStreak = 0;
+      document.getElementById("typingStreak").textContent = "🔥 0";
+      document.getElementById("typingFeedback").textContent = `Đã bỏ qua! Đáp án: ${currentTypingWord.en}`;
+      document.getElementById("typingFeedback").className = "text-xs font-bold text-amber-400 min-h-[20px]";
+      setTimeout(nextTypingQuestion, 1500);
+    }
+
+    function saveHighScore(score) {
+      if (!currentStudent) return;
+      let scores = JSON.parse(localStorage.getItem(KEY_SCORES) || "[]");
+      const existing = scores.find(s => s.name === currentStudent.name && s.sClass === currentStudent.sClass);
+      
+      if (existing) {
+        if (score > existing.score) existing.score = score;
+      } else {
+        scores.push({ name: currentStudent.name, sClass: currentStudent.sClass, score: score });
+      }
+      
+      localStorage.setItem(KEY_SCORES, JSON.stringify(scores));
+      renderLeaderboard(scores);
+    }
+
+    function filterDictCategory(cat) {
+      currentDictCatFilter = cat;
+      document.querySelectorAll(".dict-cat-btn").forEach(btn => {
+        btn.className = "dict-cat-btn bg-slate-900 text-slate-300 font-bold px-3 py-1.5 rounded-lg border border-slate-800 whitespace-nowrap";
+      });
+      event.target.className = "dict-cat-btn active bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg whitespace-nowrap";
+      renderDictList();
+    }
+
+    function renderDictList() {
+      const search = document.getElementById("dictSearch").value.toLowerCase();
+      const container = document.getElementById("dictListContainer");
+      container.innerHTML = "";
+
+      let pool = (selectedCategory === "all") ? vocabData : vocabData.filter(w => w.cat === selectedCategory);
+
+      pool.forEach(item => {
+        const isMastered = masteredSet.has(item.id);
+        if (currentDictCatFilter === "mastered" && !isMastered) return;
+        if (currentDictCatFilter === "unmastered" && isMastered) return;
+        const altStr = (item.alt || []).join(" ").toLowerCase();
+        if (search && !item.vi.toLowerCase().includes(search) && !item.en.toLowerCase().includes(search) && !altStr.includes(search)) return;
+
+        const card = document.createElement("div");
+        card.className = "bg-slate-900 border border-slate-800/80 rounded-xl p-3 flex items-center justify-between gap-2";
+        card.innerHTML = `
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-extrabold text-white text-sm">${item.vi}</span>
+              <span class="text-[11px] font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">${item.en}</span>
+              <button onclick="speakText('${item.en.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-amber-400 text-xs px-1" title="Nghe phát âm">
+                <i class="fa-solid fa-volume-high"></i>
+              </button>
+            </div>
+            <div class="text-[10px] text-slate-500 mt-0.5">${item.cat}</div>
+          </div>
+          <button onclick="toggleDictMastery(${item.id})" class="px-3 py-1.5 rounded-lg font-bold text-xs whitespace-nowrap transition flex items-center gap-1 ${
+            isMastered 
+              ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' 
+              : 'bg-slate-800 text-slate-400 border border-slate-700'
+          }">
+            ${isMastered ? '<i class="fa-solid fa-check"></i> Đã thuộc' : '+ Đánh dấu'}
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleDictMastery(id) {
+      if (masteredSet.has(id)) masteredSet.delete(id);
+      else masteredSet.add(id);
+      saveMasteryData();
+      renderDictList();
+    }
+
+    function renderLeaderboard(scoresData) {
+      const scores = scoresData || JSON.parse(localStorage.getItem(KEY_SCORES) || "[]");
+      scores.sort((a, b) => b.score - a.score);
+
+      const container = document.getElementById("leaderboardList");
+      container.innerHTML = "";
+
+      if (scores.length === 0) {
+        container.innerHTML = `<div class="text-center text-xs text-slate-500 py-4">Chưa có điểm thi đấu. Hãy thử sức ngay!</div>`;
+        return;
+      }
+
+      scores.forEach((s, idx) => {
+        let badge = `<span class="w-6 h-6 rounded-full bg-slate-800 text-slate-400 text-xs font-bold flex items-center justify-center">${idx + 1}</span>`;
+        if (idx === 0) badge = `<span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 text-xs font-black flex items-center justify-center">🥇</span>`;
+        if (idx === 1) badge = `<span class="w-6 h-6 rounded-full bg-slate-300 text-slate-950 text-xs font-black flex items-center justify-center">🥈</span>`;
+        if (idx === 2) badge = `<span class="w-6 h-6 rounded-full bg-orange-600 text-white text-xs font-black flex items-center justify-center">🥉</span>`;
+
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between p-2.5 bg-slate-800/50 rounded-xl border border-slate-700/50";
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            ${badge}
+            <div>
+              <div class="text-xs font-bold text-white">${s.name}</div>
+              <div class="text-[10px] text-slate-400">${s.sClass}</div>
+            </div>
+          </div>
+          <div class="text-sm font-black text-amber-400">${s.score} pt</div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // TEACHER ADMIN FUNCTIONS (PIN: 9999)
+    function openTeacherAdmin() {
+      document.getElementById("teacherModal").classList.remove("hidden");
+    }
+
+    function closeTeacherAdmin() {
+      document.getElementById("teacherModal").classList.add("hidden");
+    }
+
+    function verifyTeacherPin() {
+      const pin = document.getElementById("teacherPinInput").value.trim();
+      if (pin === "9999") {
+        document.getElementById("teacherPinContainer").classList.add("hidden");
+        document.getElementById("teacherContent").classList.remove("hidden");
+        
+        const scores = JSON.parse(localStorage.getItem(KEY_SCORES) || "[]");
+        document.getElementById("teacherTotalStudents").textContent = `${scores.length} học sinh`;
+        
+        const sheetBtn = document.getElementById("btnOpenGoogleSheet");
+        sheetBtn.href = GOOGLE_SHEET_VIEW_LINK;
+      } else {
+        alert("Mã PIN không chính xác!");
+      }
+    }
+
+    function clearAllDataPrompt() {
+      if (confirm("Bạn có chắc chắn muốn xóa bộ nhớ đệm trên máy này không?")) {
+        localStorage.clear();
+        alert("Đã xóa xong!");
+        location.reload();
+      }
+    }
+
+    // THI ĐUA 2 ĐỘI (dùng trên lớp, chiếu máy chiếu)
+    let teamActive = false, teamScores = { A: 0, B: 0 }, currentTeamWord = null, teamCount = 0, teamDeck = [];
+    function nextTeamWord() {
+      teamActive = true;
+      const pool = (selectedCategory === "all") ? vocabData : vocabData.filter(w => w.cat === selectedCategory);
+      if (teamDeck.length === 0 || teamDeck.some(w => !pool.includes(w))) teamDeck = [...pool].sort(() => Math.random() - 0.5);
+      currentTeamWord = teamDeck.pop();
+      teamCount++;
+      document.getElementById("teamQuestion").textContent = currentTeamWord.vi;
+      document.getElementById("teamCategory").textContent = currentTeamWord.cat;
+      document.getElementById("teamCounter").textContent = `Từ ${teamCount}`;
+      const ans = document.getElementById("teamAnswer");
+      ans.textContent = currentTeamWord.en + ((currentTeamWord.alt && currentTeamWord.alt.length) ? ` / ${currentTeamWord.alt[0]}` : "");
+      ans.classList.add("invisible");
+      document.getElementById("teamSpellHint").textContent = "";
+    }
+    function showTeamHint() {
+      if (!currentTeamWord) return;
+      const w = currentTeamWord.en;
+      document.getElementById("teamSpellHint").textContent = w.split("").map((c, i) => (i === 0 || c === " " || c === "'" || c === ".") ? c : "_").join("");
+    }
+    function revealTeamAnswer() {
+      if (!currentTeamWord) return;
+      document.getElementById("teamAnswer").classList.remove("invisible");
+      speakText(currentTeamWord.en);
+    }
+    function addTeamPoint(team) {
+      teamScores[team]++;
+      document.getElementById(`teamScore${team}`).textContent = teamScores[team];
+      if (window.confetti) confetti({ particleCount: 40, spread: 70, origin: { x: team === "A" ? 0.25 : 0.75, y: 0.3 } });
+    }
+    function resetTeamScores() {
+      teamScores = { A: 0, B: 0 };
+      document.getElementById("teamScoreA").textContent = "0";
+      document.getElementById("teamScoreB").textContent = "0";
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".nav-btn").forEach(el => {
+        el.classList.remove("text-amber-400");
+        el.classList.add("text-slate-400");
+      });
+
+      document.getElementById(`tab-${tab}`).classList.remove("hidden");
+      document.getElementById(`nav-${tab}`).classList.remove("text-slate-400");
+      document.getElementById(`nav-${tab}`).classList.add("text-amber-400");
+
+      if (tab === "quiz" && !quizActive) startQuizRound();
+      if (tab === "typing" && !typingActive) startTypingRound();
+      if (tab === "team" && !teamActive) nextTeamWord();
+    }
+  </script>
+</body>
+</html>
