@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula Check – Past Simple & Past Continuous</title>
+<meta name="theme-color" content="#0b1120">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1120;--panel:#111a2e;--panel2:#16223a;--line:#22304d;--line2:#2c3c5e;
+  --text:#e8eefc;--sub:#9aa8c7;--mute:#6b7a99;
+  --amber:#fbbf24;--amber2:#f59e0b;--ok:#34d399;--okbg:rgba(52,211,153,.12);--no:#fb7185;--nobg:rgba(251,113,133,.12);--half:#facc15;--halfbg:rgba(250,204,21,.12);
+  --indigo:#818cf8;--pink:#f472b6;--teal:#2dd4bf;--sky:#38bdf8;
+  --r:20px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text);font-size:16.5px;line-height:1.55;
+  background-color:var(--bg);
+  background-image:radial-gradient(900px 500px at 10% -10%,rgba(129,140,248,.18),transparent 60%),radial-gradient(700px 500px at 110% 10%,rgba(251,191,36,.12),transparent 60%),radial-gradient(800px 600px at 50% 120%,rgba(45,212,191,.10),transparent 60%);
+  background-attachment:fixed;min-height:100vh;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:0}
+b,strong{font-weight:700}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 100px}
+main{position:relative;z-index:1;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.card{background:linear-gradient(180deg,rgba(22,34,58,.92),rgba(17,26,46,.92));border:1px solid var(--line);border-radius:24px;padding:20px;margin:14px 0;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+/* hero */
+.hero{text-align:center;padding:22px 4px 6px}
+.logo{width:84px;height:84px;margin:0 auto 14px;border-radius:26px;display:grid;place-items:center;font-size:42px;
+  background:linear-gradient(135deg,#fbbf24,#f472b6 55%,#818cf8);box-shadow:0 16px 40px -10px rgba(244,114,182,.55),inset 0 1px 0 rgba(255,255,255,.4);animation:pop .5s ease}
+.hero h1{font-size:30px}
+.hero h1 .grad{background:linear-gradient(90deg,#fde68a,#fbbf24,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:6px 0 0;color:var(--sub);font-weight:600}
+.chips{margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid var(--line2);color:var(--sub);font-weight:700;border-radius:999px;padding:5px 12px;font-size:13px}
+.label{display:block;font-weight:700;font-size:15px;color:var(--sub);margin-bottom:8px}
+/* buttons */
+.btn{appearance:none;border:1px solid transparent;border-radius:16px;padding:13px 18px;font:700 16px 'Plus Jakarta Sans',sans-serif;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(1px) scale(.99)}
+.btn.big{width:100%;padding:15px}
+.b-primary{background:linear-gradient(180deg,#fcd34d,#f59e0b);color:#1c1300;box-shadow:0 10px 24px -10px rgba(245,158,11,.7)}
+.b-ghost{background:rgba(255,255,255,.04);color:var(--text);border-color:var(--line2)}
+.b-ghost:hover{border-color:#3b4d75;background:rgba(255,255,255,.07)}
+.b-ok{background:linear-gradient(180deg,#6ee7b7,#10b981);color:#022c22;box-shadow:0 10px 24px -10px rgba(16,185,129,.7)}
+/* menu */
+.menu{display:grid;gap:12px}
+.mi{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(180deg,rgba(22,34,58,.95),rgba(17,26,46,.95));border:1px solid var(--line);border-radius:22px;padding:16px;color:var(--text);cursor:pointer;font-family:inherit;transition:transform .15s,border-color .2s,box-shadow .2s}
+.mi:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 14px 30px -16px var(--c)}
+.mi .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.mi .tt{flex:1;font-weight:800;font-size:17px}
+.mi small{display:block;font-weight:500;font-size:13.5px;color:var(--sub);margin-top:2px}
+.mi .chev{color:var(--mute);font-size:22px}
+.steps{display:flex;justify-content:center;gap:6px;align-items:center;color:var(--mute);font-size:13px;font-weight:600;margin-top:18px;flex-wrap:wrap}
+.steps span{background:rgba(255,255,255,.04);border:1px solid var(--line);padding:4px 10px;border-radius:999px;color:var(--sub)}
+/* inputs */
+input[type=text]{width:100%;font:600 16.5px 'Plus Jakarta Sans',sans-serif;padding:13px 15px;border:1.5px solid var(--line2);border-radius:14px;outline:none;color:var(--text);background:#0d1628;transition:border-color .2s,box-shadow .2s}
+input[type=text]::placeholder{color:var(--mute)}
+input[type=text]:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(251,191,36,.15)}
+input.inl{display:inline-block;width:auto;min-width:110px;max-width:100%;padding:6px 11px;font-size:16px;margin:2px;border-radius:11px;vertical-align:middle}
+input.ok{border-color:var(--ok)!important;background:var(--okbg)!important}
+input.bad{border-color:var(--no)!important;background:var(--nobg)!important}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:5;background:rgba(11,17,32,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px}
+.topbar .home{width:40px;height:40px;border-radius:12px;padding:0;font-size:17px}
+.topbar .t{flex:1;font-weight:700;font-size:14px;color:var(--sub)}
+.prog{height:8px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#fbbf24,#f472b6);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#timer{font-weight:700;font-size:14px;color:var(--amber);background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25);padding:6px 10px;border-radius:10px;font-variant-numeric:tabular-nums}
+/* section header */
+.mhead{display:flex;gap:14px;align-items:center;margin:18px 2px 4px}
+.mhead .ic{flex:none;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:25px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.mhead h2{font-size:21px}
+.mhead p{margin:2px 0 0;color:var(--sub);font-size:14px;font-weight:500}
+/* questions */
+.q{padding:16px 0;border-bottom:1px solid var(--line)}
+.q:first-child{padding-top:4px}.q:last-child{border-bottom:0;padding-bottom:4px}
+.qn{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:10px;background:rgba(251,191,36,.12);color:var(--amber);font-weight:800;margin-right:8px;font-size:14px;border:1px solid rgba(251,191,36,.3)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opts.one{grid-template-columns:1fr}
+.opt{border:1.5px solid var(--line2);background:rgba(255,255,255,.03);border-radius:14px;padding:12px 13px;font:600 16px 'Plus Jakarta Sans',sans-serif;color:var(--text);cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center;transition:all .18s}
+.opt:hover{border-color:#41557f;background:rgba(255,255,255,.05)}
+.opt b{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.06);display:grid;place-items:center;color:var(--sub);font-size:13px;transition:all .18s}
+.opt.sel{border-color:var(--amber);background:rgba(251,191,36,.1);box-shadow:0 0 0 3px rgba(251,191,36,.12)}
+.opt.sel b{background:var(--amber);color:#1c1300}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right b{background:var(--ok);color:#022c22}
+.opt.wrong{border-color:var(--no);background:var(--nobg)}.opt.wrong b{background:var(--no);color:#3b0712}
+.errline{font-size:17px;line-height:2.4}
+.seg{border-bottom:2px solid var(--sky);padding:2px 4px;cursor:pointer;border-radius:6px;font-weight:600;transition:background .2s}
+.seg sub{font-weight:800;color:var(--sky);font-size:11px;margin-left:1px}
+.seg.sel{background:rgba(251,191,36,.18);border-color:var(--amber)}.seg.sel sub{color:var(--amber)}
+.letters{display:flex;gap:8px;margin:8px 0 10px}
+.letters button{flex:1;max-width:64px;height:44px;border-radius:12px;border:1.5px solid var(--line2);background:rgba(255,255,255,.03);font:800 16px 'Plus Jakarta Sans';color:var(--sub);cursor:pointer;transition:all .18s}
+.letters button.sel{background:var(--amber);color:#1c1300;border-color:var(--amber)}
+.prefix{font-weight:700;color:var(--amber);margin:10px 0 6px;font-size:15px}
+.story{font-size:17px;line-height:2.35;background:rgba(56,189,248,.05);border:1px solid rgba(56,189,248,.2);border-radius:18px;padding:16px}
+.story h3{text-align:center;margin:0 0 8px;font-size:19px}
+.story .num{font-weight:800;color:var(--sky);font-size:14px}
+.fb{margin-top:10px;border-radius:12px;padding:10px 13px;font-size:14.5px;border:1px solid;color:var(--text)}
+.fb.ok{background:var(--okbg);border-color:rgba(52,211,153,.35)}
+.fb.no{background:var(--nobg);border-color:rgba(251,113,133,.35)}
+.fb.half{background:var(--halfbg);border-color:rgba(250,204,21,.35)}
+.fb.sum{font-size:17px;font-weight:800;text-align:center;padding:12px}
+.nav{display:flex;gap:10px;margin-top:8px}
+.nav .btn{flex:1}
+.tip{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.22);border-radius:14px;padding:11px 13px;margin:12px 0;font-size:15px;color:#fde68a}
+.tip b{color:#fff}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;margin:10px 0;border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+th,td{padding:9px 10px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:rgba(255,255,255,.04);color:var(--sub);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+td b{color:var(--amber)}
+.acc{border-radius:18px;margin:10px 0;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.acc summary{list-style:none;cursor:pointer;padding:15px 16px;font-weight:800;font-size:16.5px;display:flex;align-items:center;gap:12px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .dot{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.acc summary:after{content:'';margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+.acc[open] summary:after{transform:rotate(-135deg)}
+.acc .in{padding:2px 16px 14px;color:#d5def2}
+.acc li{margin:4px 0}.acc i{color:var(--sub)}
+/* result */
+.ring{--p:0;width:180px;height:180px;margin:6px auto 10px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--amber) calc(var(--p)*1%),rgba(255,255,255,.07) 0);transition:--p 1s;position:relative}
+.ring:before{content:'';position:absolute;inset:12px;border-radius:50%;background:var(--panel)}
+.ring .v{position:relative;text-align:center}
+.ring .v b{display:block;font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.ring .v span{color:var(--sub);font-weight:600;font-size:14px}
+.badge{font-size:44px;display:block;animation:pop .6s ease}
+.starsrow{text-align:center;font-size:24px;letter-spacing:4px;margin:4px 0}
+.starsrow .off{opacity:.18;filter:grayscale(1)}
+.sumgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}
+.sumgrid div{border-radius:14px;text-align:center;padding:10px 2px;font-weight:700;font-size:12px;color:var(--sub);background:color-mix(in srgb,var(--c) 10%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.sumgrid div span{display:block;font-size:16px;color:var(--text);font-weight:800;margin-top:2px}
+.rh{display:flex;align-items:center;gap:10px;margin:20px 0 6px;font-size:16px}
+.rh i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.rv{border-radius:16px;padding:13px 14px;margin:10px 0;border:1px solid;background:rgba(255,255,255,.02)}
+.rv.ok{border-color:rgba(52,211,153,.35)}.rv.no{border-color:rgba(251,113,133,.35)}.rv.half{border-color:rgba(250,204,21,.35)}
+.rv .h{font-weight:800;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.rv .h .tag{padding:2px 9px;border-radius:999px;font-size:12px}
+.rv.ok .tag{background:var(--okbg);color:var(--ok)}.rv.no .tag{background:var(--nobg);color:var(--no)}.rv.half .tag{background:var(--halfbg);color:var(--half)}
+.rv .qt{margin-top:6px;color:#d5def2}
+.rv .ans{margin-top:4px;font-size:15px;color:var(--sub)}
+.c-ok{color:var(--ok)}.c-no{color:var(--no)}
+.rv .ex{margin-top:8px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:14.5px;color:#d5def2}
+.rv .ex b{color:var(--amber)}
+.muted{color:var(--mute);font-size:13.5px}
+.hint{color:var(--mute);text-align:center;font-size:13px;margin-top:12px}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1e293b;border:1px solid var(--line2);color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;z-index:50;transition:opacity .3s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+.v2grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.v2grid>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+@media (max-width:480px){
+  body{font-size:16px}.hero h1{font-size:26px}.opts{grid-template-columns:1fr}.card{padding:16px;border-radius:20px}
+  .sumgrid{gap:5px}.sumgrid div{font-size:11px}.v2grid{grid-template-columns:1fr}
+  th,td{font-size:13.5px;padding:7px}
+}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="topbar hidden" id="topbar">
+  <button class="btn b-ghost home" onclick="goHome()" aria-label="Home">🏠</button>
+  <div class="t"><div id="topTitle">Mission</div><div class="prog"><i id="progBar" style="width:0"></i></div></div>
+  <div id="timer">⏱ 0:00</div>
+</div>
+<main class="wrap" id="app"></main>
+
+<script>
+/* ================== DATA ================== */
+const TEST = [
+ {
+  "id": "I",
+  "title": "Mission 1: Pick the formula",
+  "vi": "Chọn công thức đúng A, B, C hoặc D",
+  "pts": 0.25,
+  "color": "#818cf8",
+  "emoji": "🧩",
+  "type": "mcq",
+  "qs": [
+   {
+    "n": 1,
+    "q": "Quá khứ đơn – động từ thường – câu khẳng định (+):",
+    "o": [
+     "S + V2 / V-ed",
+     "S + was / were + V",
+     "S + did + V2",
+     "S + V-ing"
+    ],
+    "a": 0,
+    "ex": "QKĐ khẳng định với động từ thường: <b>S + V2 / V-ed</b>. Ví dụ: I watched TV. She saw a ghost."
+   },
+   {
+    "n": 2,
+    "q": "Quá khứ đơn – động từ thường – câu phủ định (–):",
+    "o": [
+     "S + didn’t + V2",
+     "S + didn’t + V (nguyên mẫu)",
+     "S + wasn’t + V",
+     "S + not + V2"
+    ],
+    "a": 1,
+    "ex": "<b>S + didn’t + V nguyên mẫu</b>. “DID đã mang dấu quá khứ rồi” nên động từ sau trở về nguyên mẫu: He didn’t see it."
+   },
+   {
+    "n": 3,
+    "q": "Quá khứ đơn – động từ thường – câu hỏi (?):",
+    "o": [
+     "Did + S + V2 …?",
+     "Was + S + V …?",
+     "Did + S + V (nguyên mẫu) …?",
+     "Do + S + V2 …?"
+    ],
+    "a": 2,
+    "ex": "<b>Did + S + V nguyên mẫu …?</b> Ví dụ: Did you hear it? – Yes, I did. / No, I didn’t."
+   },
+   {
+    "n": 4,
+    "q": "Quá khứ tiếp diễn – câu khẳng định (+):",
+    "o": [
+     "S + was / were + V2",
+     "S + was / were + V-ing",
+     "S + did + V-ing",
+     "S + V-ing"
+    ],
+    "a": 1,
+    "ex": "QKTD = “quá khứ của to be” + V-ing: <b>S + was / were + V-ing</b>. Ví dụ: I was sleeping."
+   },
+   {
+    "n": 5,
+    "q": "Quá khứ tiếp diễn – câu phủ định (–):",
+    "o": [
+     "S + didn’t + V-ing",
+     "S + wasn’t / weren’t + V",
+     "S + wasn’t / weren’t + V-ing",
+     "S + not + V-ing"
+    ],
+    "a": 2,
+    "ex": "<b>S + wasn’t / weren’t + V-ing</b>. Ví dụ: She wasn’t watching TV."
+   },
+   {
+    "n": 6,
+    "q": "Quá khứ tiếp diễn – câu hỏi (?):",
+    "o": [
+     "Did + S + V-ing …?",
+     "Was / Were + S + V-ing …?",
+     "Was / Were + S + V …?",
+     "Do + S + V-ing …?"
+    ],
+    "a": 1,
+    "ex": "<b>Was / Were + S + V-ing …?</b> Ví dụ: Were you sleeping? – Yes, I was."
+   },
+   {
+    "n": 7,
+    "q": "While + ______ (việc dài), QKĐ (việc ngắn).",
+    "o": [
+     "Quá khứ đơn",
+     "Quá khứ tiếp diễn",
+     "Hiện tại đơn",
+     "Hiện tại tiếp diễn"
+    ],
+    "a": 1,
+    "ex": "WHILE “thích” đi với -ING: <b>While + QKTD</b>, QKĐ. Ví dụ: While I was watching TV, the phone rang."
+   },
+   {
+    "n": 8,
+    "q": "Hai việc CÙNG đang xảy ra song song trong quá khứ:",
+    "o": [
+     "While + QKĐ, QKĐ",
+     "When + QKĐ, QKĐ",
+     "While + QKTD, QKTD",
+     "QKĐ + when + QKTD"
+    ],
+    "a": 2,
+    "ex": "<b>While + QKTD, QKTD</b>. Ví dụ: While Mum was cooking, Dad was reading."
+   }
+  ]
+ },
+ {
+  "id": "II",
+  "title": "Mission 2: Fill the formula",
+  "vi": "Điền MỘT từ còn thiếu vào công thức",
+  "pts": 0.25,
+  "color": "#f472b6",
+  "emoji": "✍️",
+  "type": "fill",
+  "qs": [
+   {
+    "n": 9,
+    "q": "I / He / She / It + {0} (to be, quá khứ)",
+    "a": [
+     [
+      "was"
+     ]
+    ],
+    "ex": "Bốn bạn số ít I, He, She, It đi với <b>was</b>."
+   },
+   {
+    "n": 10,
+    "q": "You / We / They + {0} (to be, quá khứ)",
+    "a": [
+     [
+      "were"
+     ]
+    ],
+    "ex": "Nhóm số nhiều You, We, They đi với <b>were</b>."
+   },
+   {
+    "n": 11,
+    "q": "Phủ định của was là {0}",
+    "a": [
+     [
+      "wasn't",
+      "was not",
+      "wasnt"
+     ]
+    ],
+    "ex": "was → <b>wasn’t</b> (was not)."
+   },
+   {
+    "n": 12,
+    "q": "Phủ định của were là {0}",
+    "a": [
+     [
+      "weren't",
+      "were not",
+      "werent"
+     ]
+    ],
+    "ex": "were → <b>weren’t</b> (were not)."
+   },
+   {
+    "n": 13,
+    "q": "QKĐ phủ định (động từ thường): S + {0} + V nguyên mẫu",
+    "a": [
+     [
+      "didn't",
+      "did not",
+      "didnt"
+     ]
+    ],
+    "ex": "S + <b>didn’t</b> + V nguyên mẫu: She didn’t go out."
+   },
+   {
+    "n": 14,
+    "q": "QKĐ câu hỏi (động từ thường): {0} + S + V nguyên mẫu …?",
+    "a": [
+     [
+      "did"
+     ]
+    ],
+    "ex": "<b>Did</b> + S + V nguyên mẫu …? Did you see the UFO?"
+   },
+   {
+    "n": 15,
+    "q": "QKTD: S + was / were + V-{0}",
+    "a": [
+     [
+      "ing"
+     ]
+    ],
+    "ex": "QKTD luôn có đuôi <b>-ing</b>: was / were + V-ing."
+   },
+   {
+    "n": 16,
+    "q": "Việc ngắn chen ngang việc đang xảy ra: QKTD + {0} + QKĐ",
+    "a": [
+     [
+      "when"
+     ]
+    ],
+    "ex": "QKTD (dài) + <b>when</b> + QKĐ (ngắn): I was reading when the lights went out."
+   }
+  ]
+ },
+ {
+  "id": "III",
+  "title": "Mission 3: Irregular verbs",
+  "vi": "Viết dạng quá khứ (V2) của động từ",
+  "pts": 0.25,
+  "color": "#fbbf24",
+  "emoji": "⚡",
+  "type": "fill",
+  "qs": [
+   {
+    "n": 17,
+    "q": "see → {0}",
+    "a": [
+     [
+      "saw"
+     ]
+    ],
+    "ex": "see → <b>saw</b>"
+   },
+   {
+    "n": 18,
+    "q": "hear → {0}",
+    "a": [
+     [
+      "heard"
+     ]
+    ],
+    "ex": "hear → <b>heard</b>"
+   },
+   {
+    "n": 19,
+    "q": "go → {0}",
+    "a": [
+     [
+      "went"
+     ]
+    ],
+    "ex": "go → <b>went</b>"
+   },
+   {
+    "n": 20,
+    "q": "find → {0}",
+    "a": [
+     [
+      "found"
+     ]
+    ],
+    "ex": "find → <b>found</b>"
+   },
+   {
+    "n": 21,
+    "q": "take → {0}",
+    "a": [
+     [
+      "took"
+     ]
+    ],
+    "ex": "take → <b>took</b>"
+   },
+   {
+    "n": 22,
+    "q": "break → {0}",
+    "a": [
+     [
+      "broke"
+     ]
+    ],
+    "ex": "break → <b>broke</b>"
+   },
+   {
+    "n": 23,
+    "q": "think → {0}",
+    "a": [
+     [
+      "thought"
+     ]
+    ],
+    "ex": "think → <b>thought</b>"
+   },
+   {
+    "n": 24,
+    "q": "study → {0}",
+    "a": [
+     [
+      "studied"
+     ]
+    ],
+    "ex": "study → <b>studied</b> (phụ âm + y → ied)"
+   }
+  ]
+ },
+ {
+  "id": "IV",
+  "title": "Mission 4: Spot the signal",
+  "vi": "Dấu hiệu này thường đi với thì nào?",
+  "pts": 0.25,
+  "color": "#2dd4bf",
+  "emoji": "🚦",
+  "type": "mcq",
+  "qs": [
+   {
+    "n": 25,
+    "q": "yesterday",
+    "o": [
+     "Quá khứ đơn",
+     "Quá khứ tiếp diễn"
+    ],
+    "a": 0,
+    "ex": "<b>yesterday</b> → thời gian rõ ràng, việc đã xong → QKĐ."
+   },
+   {
+    "n": 26,
+    "q": "at 8 p.m. yesterday",
+    "o": [
+     "Quá khứ đơn",
+     "Quá khứ tiếp diễn"
+    ],
+    "a": 1,
+    "ex": "<b>at + giờ + thời gian quá khứ</b> → đang làm gì lúc đó → QKTD."
+   },
+   {
+    "n": 27,
+    "q": "three days ago",
+    "o": [
+     "Quá khứ đơn",
+     "Quá khứ tiếp diễn"
+    ],
+    "a": 0,
+    "ex": "<b>… ago</b> → QKĐ."
+   },
+   {
+    "n": 28,
+    "q": "while",
+    "o": [
+     "Quá khứ đơn",
+     "Quá khứ tiếp diễn"
+    ],
+    "a": 1,
+    "ex": "<b>while</b> = trong lúc đang → QKTD."
+   },
+   {
+    "n": 29,
+    "q": "last summer",
+    "o": [
+     "Quá khứ đơn",
+     "Quá khứ tiếp diễn"
+    ],
+    "a": 0,
+    "ex": "<b>last summer / week / night</b> → QKĐ."
+   },
+   {
+    "n": 30,
+    "q": "at this time last week",
+    "o": [
+     "Quá khứ đơn",
+     "Quá khứ tiếp diễn"
+    ],
+    "a": 1,
+    "ex": "<b>at this time + thời gian quá khứ</b> → QKTD."
+   },
+   {
+    "n": 31,
+    "q": "suddenly",
+    "o": [
+     "Quá khứ đơn",
+     "Quá khứ tiếp diễn"
+    ],
+    "a": 0,
+    "ex": "<b>suddenly</b> → việc ngắn, bất ngờ → QKĐ."
+   },
+   {
+    "n": 32,
+    "q": "all night yesterday",
+    "o": [
+     "Quá khứ đơn",
+     "Quá khứ tiếp diễn"
+    ],
+    "a": 1,
+    "ex": "<b>all night / all day yesterday</b> → kéo dài suốt → QKTD."
+   }
+  ]
+ },
+ {
+  "id": "V",
+  "title": "Mission 5: Fix the formula",
+  "vi": "Bấm vào phần SAI (A, B, C hoặc D) rồi gõ cách sửa",
+  "pts": 0.5,
+  "color": "#38bdf8",
+  "emoji": "🛠️",
+  "type": "err",
+  "qs": [
+   {
+    "n": 33,
+    "s": [
+     "She ",
+     [
+      "didn't",
+      "A"
+     ],
+     " ",
+     [
+      "went",
+      "B"
+     ],
+     " ",
+     [
+      "out",
+      "C"
+     ],
+     " ",
+     [
+      "last night",
+      "D"
+     ],
+     "."
+    ],
+    "a": "B",
+    "fix": [
+     "go"
+    ],
+    "ex": "B → <b>go</b>. Sau didn’t dùng V nguyên mẫu."
+   },
+   {
+    "n": 34,
+    "s": [
+     "They ",
+     [
+      "was",
+      "A"
+     ],
+     " ",
+     [
+      "sleeping",
+      "B"
+     ],
+     " ",
+     [
+      "when",
+      "C"
+     ],
+     " the phone ",
+     [
+      "rang",
+      "D"
+     ],
+     "."
+    ],
+    "a": "A",
+    "fix": [
+     "were"
+    ],
+    "ex": "A → <b>were</b>. They đi với were."
+   },
+   {
+    "n": 35,
+    "s": [
+     "I ",
+     [
+      "was",
+      "A"
+     ],
+     " ",
+     [
+      "watched",
+      "B"
+     ],
+     " TV ",
+     [
+      "when",
+      "C"
+     ],
+     " my friend ",
+     [
+      "called",
+      "D"
+     ],
+     "."
+    ],
+    "a": "B",
+    "fix": [
+     "watching"
+    ],
+    "ex": "B → <b>watching</b>. Đang xảy ra: was + V-ing, không phải was + V2."
+   },
+   {
+    "n": 36,
+    "s": [
+     "",
+     [
+      "Were",
+      "A"
+     ],
+     " you ",
+     [
+      "sleep",
+      "B"
+     ],
+     " ",
+     [
+      "at",
+      "C"
+     ],
+     " 10 p.m. ",
+     [
+      "yesterday",
+      "D"
+     ],
+     "?"
+    ],
+    "a": "B",
+    "fix": [
+     "sleeping"
+    ],
+    "ex": "B → <b>sleeping</b>. Câu hỏi QKTD: Was / Were + S + V-ing?"
+   }
+  ]
+ }
+];
+
+const PRACTICE = [
+ {title:'Bài 1. Viết dạng quá khứ (V2)',color:'#818cf8',emoji:'🔤',type:'v2',qs:[
+  ['see','saw'],['hear','heard'],['go','went'],['run','ran'],['find','found'],['take','took'],['break','broke'],['feel','felt'],['have','had'],['study','studied','phụ âm + y → ied']]},
+ {title:'Bài 2. Chọn WHEN hoặc WHILE',color:'#f472b6',emoji:'⏳',type:'ww',qs:[
+  {q:'{0} I was sleeping, the dog started barking.',a:'While',ex:'Sau while là việc dài “was sleeping”.'},
+  {q:'I was reading {0} the lights went out.',a:'when',ex:'Đèn tắt là việc ngắn → when.'},
+  {q:'{0} the phone rang, I was having a bath.',a:'When',ex:'Điện thoại reo là việc ngắn → When.'},
+  {q:'They were playing football {0} it started to rain.',a:'when',ex:'Trời bắt đầu mưa là việc ngắn → when.'},
+  {q:'{0} Mum was cooking, Dad was reading the newspaper.',a:'While',ex:'Hai việc song song → While.'}]},
+ {title:'Bài 3. Chia động từ trong ngoặc',color:'#fbbf24',emoji:'⚙️',type:'fill',qs:[
+  {q:'Yesterday I (visit) {0} the museum with my class.',a:[['visited']],ex:'“yesterday” → QKĐ <b>visited</b>.'},
+  {q:'At 7 a.m. this morning, I (brush) {0} my teeth.',a:[['was brushing']],ex:'at 7 a.m. + thời điểm quá khứ → <b>was brushing</b>.'},
+  {q:'She (not / go) {0} to school last Monday.',a:[['didn\'t go','did not go']],ex:'didn’t + V nguyên mẫu → <b>didn’t go</b>.'},
+  {q:'What {0} you (do) {1} when the teacher came in?',a:[['were'],['doing']],ex:'Đang làm gì thì bị chen ngang → <b>were … doing</b>.'},
+  {q:'We (see) {0} a rainbow after the rain yesterday.',a:[['saw']],ex:'“yesterday”, see → <b>saw</b>.'}]}
+];
+
+/* ================== HELPERS ================== */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+new MutationObserver(()=>{app.style.animation='none';app.offsetHeight;app.style.animation=''}).observe(app,{childList:true});
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function norm(s){
+  return String(s||'').toLowerCase()
+   .replace(/[’‘`´]/g,"'")
+   .replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not')
+   .replace(/\bwon't\b/g,'will not')
+   .replace(/n't\b/g,' not')
+   .replace(/\btelevision\b/g,'tv').replace(/\bt\.v\.?/g,'tv')
+   .replace(/\bfavorite\b/g,'favourite')
+   .replace(/[^a-z0-9' ]+/g,' ')
+   .replace(/\s+/g,' ').trim();
+}
+function match(v,list){const n=norm(v);return n!=='' && list.some(a=>norm(a)===n)}
+function fmt(x){return (Math.round(x*100)/100).toString().replace('.',',')}
+
+/* sound */
+let AC;function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;
+  const notes=ok?[523,659,784]:[300,220];notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.15,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.18);o.connect(g).connect(AC.destination);o.start(t+i*.09);o.stop(t+i*.09+.2)})}catch(e){}}
+
+/* confetti */
+const cv=$('#confetti'),cx=cv.getContext('2d');let parts=[];
+function confetti(n=160){cv.width=innerWidth;cv.height=innerHeight;const cols=['#fbbf24','#f472b6','#818cf8','#34d399','#38bdf8','#ffffff'];
+  for(let i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,s:6+Math.random()*7,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.3});
+  if(parts.length===n)requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+  parts=parts.filter(p=>p.y<cv.height+30);if(parts.length)requestAnimationFrame(tick);else cx.clearRect(0,0,cv.width,cv.height)}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),300)},1600)}
+
+
+/* ================== STATE ================== */
+let S=JSON.parse(localStorage.getItem('pastFormula')||'null')||{name:'',ans:{},step:0,start:null,done:false};
+function save(){localStorage.setItem('pastFormula',JSON.stringify(S))}
+let timerInt=null;
+function startTimer(){clearInterval(timerInt);timerInt=setInterval(()=>{if(!S.start)return;const s=Math.floor((Date.now()-S.start)/1000);$('#timer').textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},1000)}
+function topbar(show,title,pct){$('#topbar').classList.toggle('hidden',!show);if(show){$('#topTitle').textContent=title;$('#progBar').style.width=pct+'%'}}
+
+/* ================== HOME ================== */
+function goHome(){clearInterval(timerInt);topbar(false);scrollTo(0,0);
+  app.innerHTML=`
+  <div class="hero"><div class="logo">🧪</div><h1><span class="grad">Formula</span> Check</h1>
+  <p>Kiểm tra công thức Quá khứ đơn &amp; Quá khứ tiếp diễn</p>
+  <div class="chips"><span class="pill">📘 Access 7 · Module 4</span><span class="pill">🎓 KET A2 Key</span></div></div>
+  <div class="card">
+    <label class="label" for="nm">👋 What's your name, detective?</label>
+    <input type="text" id="nm" placeholder="Họ và tên của em" value="${esc(S.name)}" maxlength="40">
+  </div>
+  <div class="menu">
+    <button class="mi" style="--c:#2dd4bf" onclick="goTheory()"><span class="ic">📖</span><span class="tt">Detective Notebook<small>Ôn công thức, cách dùng, mẹo nhớ</small></span><span class="chev">›</span></button>
+    <button class="mi" style="--c:#818cf8" onclick="goPractice()"><span class="ic">🎯</span><span class="tt">Training Camp<small>3 bài luyện ngắn, chấm ngay từng bài</small></span><span class="chev">›</span></button>
+    <button class="mi" style="--c:#fbbf24" onclick="startTest()"><span class="ic">🏆</span><span class="tt">Formula Test<small>${S.done?'Xem lại kết quả hoặc làm lại':'5 nhiệm vụ · 36 câu · 10 điểm · ~15 phút'}</small></span><span class="chev">›</span></button>
+  </div>
+  <div class="steps"><span>1 · Ôn</span>→<span>2 · Luyện</span>→<span>3 · Làm bài</span></div>`;
+  $('#nm').addEventListener('input',e=>{S.name=e.target.value;save()});
+}
+function needName(){const n=($('#nm')||{}).value;if(n!==undefined)S.name=n.trim();save();if(!S.name){toast('✍️ Em nhập tên trước nhé!');$('#nm')&&$('#nm').focus();return false}return true}
+
+/* ================== THEORY ================== */
+function goTheory(){topbar(false);scrollTo(0,0);
+  const sec=(t,c,body,open)=>`<details class="acc" ${open?'open':''} style="--c:${c}"><summary><span class="dot"></span>${t}</summary><div class="in">${body}</div></details>`;
+  app.innerHTML=`<div class="hero"><div class="logo" style="background:linear-gradient(135deg,#2dd4bf,#818cf8)">📖</div><h1>Detective Notebook</h1><p>Quá khứ đơn &amp; Quá khứ tiếp diễn</p></div>
+  <div class="card" style="padding:12px">
+  ${sec('1A. Quá khứ đơn (Past Simple)','#818cf8',`
+   <table><tr><th></th><th>TO BE</th><th>Động từ thường</th></tr>
+   <tr><td>(+)</td><td>I / He / She / It + <b>was</b><br>You / We / They + <b>were</b></td><td>S + <b>V2 / V-ed</b><br><i>I watched TV. She saw a ghost.</i></td></tr>
+   <tr><td>(–)</td><td>S + <b>wasn’t / weren’t</b></td><td>S + <b>didn’t + V</b><br><i>He didn’t see it.</i></td></tr>
+   <tr><td>(?)</td><td><b>Was / Were</b> + S …?<br><i>Yes, I was. / No, they weren’t.</i></td><td><b>Did</b> + S + V …?<br><i>Did you hear it? – Yes, I did.</i></td></tr></table>
+   <div class="tip">💡 “DID đã mang dấu quá khứ rồi” → có did / didn’t thì động từ sau trở về nguyên mẫu. <br>Did you <s>saw</s> ✗ → Did you <b>see</b> ✓</div>
+   <p><b>Thêm -ed:</b> play → played; live → lived; study → studied; stop → stopped.</p>
+   <p><b>Bất quy tắc:</b> be – was/were, see – saw, hear – heard, go – went, run – ran, find – found, feel – felt, take – took, break – broke, have – had, come – came, fall – fell, think – thought.</p>`,true)}
+  ${sec('1B. Quá khứ tiếp diễn (Past Continuous)','#f472b6',`
+   <table><tr><th></th><th>Công thức</th><th>Ví dụ</th></tr>
+   <tr><td>(+)</td><td>S + <b>was / were + V-ing</b></td><td>I was sleeping. They were playing.</td></tr>
+   <tr><td>(–)</td><td>S + <b>wasn’t / weren’t + V-ing</b></td><td>She wasn’t watching TV.</td></tr>
+   <tr><td>(?)</td><td><b>Was / Were</b> + S + V-ing …?</td><td>Were you sleeping? – Yes, I was.</td></tr></table>
+   <div class="tip">💡 I, He, She, It – bốn bạn số ít đi với <b>WAS</b>; You, We, They – nhóm số nhiều đi với <b>WERE</b>.</div>`)}
+  ${sec('2. Cách dùng','#fbbf24',`
+   <p><b>Quá khứ đơn:</b></p><ol>
+   <li>Việc đã xảy ra, kết thúc, có thời gian rõ. <i>I saw a strange light last night.</i></li>
+   <li>Chuỗi hành động nối tiếp. <i>He opened the door, looked around and ran away.</i></li>
+   <li>Hành động ngắn xen vào. <i>I was reading when the lights <b>went out</b>.</i></li></ol>
+   <p><b>Quá khứ tiếp diễn:</b></p><ol>
+   <li>Đang xảy ra tại một thời điểm. <i>At 8 p.m. yesterday, I was doing my homework.</i></li>
+   <li>Đang xảy ra thì bị chen ngang. <i>We were walking in the forest when we saw a bear.</i></li>
+   <li>Hai việc song song. <i>While Mum was cooking, Dad was reading.</i></li>
+   <li>Tả khung cảnh mở đầu truyện. <i>It was a dark night. The wind was blowing.</i></li></ol>`)}
+  ${sec('3. Dấu hiệu nhận biết','#14b8a6',`
+   <p><b>Quá khứ đơn:</b> yesterday, last night / week / summer, 3 days ago, in 2020, when I was young, then, suddenly, first … then …</p>
+   <p><b>Quá khứ tiếp diễn:</b> at 8 p.m. yesterday, at this time yesterday / last week, while, all day / all night yesterday, when + một hành động ngắn</p>`)}
+  ${sec('4. Phân biệt hai thì','#38bdf8',`
+   <table><tr><th>Mẫu câu</th><th>Ví dụ</th></tr>
+   <tr><td>When + QKĐ, QKTD</td><td>When the phone rang, I was watching TV.</td></tr>
+   <tr><td>QKTD + when + QKĐ</td><td>I was watching TV when the phone rang.</td></tr>
+   <tr><td>While + QKTD, QKĐ</td><td>While I was watching TV, the phone rang.</td></tr>
+   <tr><td>While + QKTD, QKTD</td><td>While I was watching TV, my sister was sleeping.</td></tr>
+   <tr><td>QKĐ, QKĐ, QKĐ</td><td>I heard a noise, got up and turned on the light.</td></tr></table>
+   <div class="tip">💡 “DÀI – NGẮN”: việc dài, đang làm dở → <b>-ing</b>; việc ngắn, bất ngờ → <b>V2</b>.<br>💡 WHILE thích đi với -ING; WHEN thường đứng trước hành động ngắn.<br>💡 “Lúc đó bạn đang làm gì?” → QKTD. “Bạn đã làm gì?” → QKĐ.</div>`)}
+  ${sec('5. Lỗi sai thường gặp','#fb7185',`
+   <table><tr><th>Sai ✗</th><th>Đúng ✓</th></tr>
+   <tr><td>Did you saw the UFO?</td><td>Did you <b>see</b> the UFO?</td></tr>
+   <tr><td>She didn’t went out.</td><td>She didn’t <b>go</b> out.</td></tr>
+   <tr><td>I was watched TV when …</td><td>I was <b>watching</b> TV when …</td></tr>
+   <tr><td>They was sleeping.</td><td>They <b>were</b> sleeping.</td></tr>
+   <tr><td>While I watched TV, the phone rang.</td><td>While I <b>was watching</b> TV, the phone rang.</td></tr>
+   <tr><td>I was reading when the lights were going out.</td><td>I was reading when the lights <b>went out</b>.</td></tr></table>`)}
+  </div>
+  <div class="nav"><button class="btn b-ghost" onclick="goHome()">← Home</button><button class="btn b-primary" onclick="goPractice()">Training Camp →</button></div>`;
+}
+
+/* ================== PRACTICE ================== */
+function blanksHTML(q,prefix,w){let i=0;return esc(q).replace(/\{(\d)\}/g,(m,k)=>`<input type="text" class="inl" id="${prefix}_${k}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${w||150}px">`)}
+function goPractice(){topbar(false);scrollTo(0,0);
+  let h=`<div class="hero"><div class="logo" style="background:linear-gradient(135deg,#818cf8,#f472b6)">🎯</div><h1>Training Camp</h1><p>Làm xong mỗi bài, bấm “Check” để xem đúng sai</p></div>`;
+  PRACTICE.forEach((ex,ei)=>{
+    h+=`<div class="mhead" style="--c:${ex.color}"><div class="ic">${ex.emoji}</div><div><div class="eyebrow">Bài ${ei+1} / 3</div><h2>${ex.title.replace(/^Bài \d\. /,'')}</h2></div></div><div class="card" id="pc${ei}">`;
+    if(ex.type==='v2'){h+='<div class="v2grid">';
+      ex.qs.forEach((q,i)=>h+=`<div><b>${i+1}. ${q[0]}</b> → <input type="text" class="inl" id="p${ei}_${i}_0" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:110px"></div>`);h+='</div>'}
+    if(ex.type==='ww'){ex.qs.forEach((q,i)=>{h+=`<div class="q"><span class="qn">${i+1}</span>${esc(q.q).replace('{0}','<b style="color:var(--amber)">_____</b>')}
+      <div class="opts"><button class="opt" data-g="p${ei}_${i}" data-v="when" onclick="pickWW(this)">when</button><button class="opt" data-g="p${ei}_${i}" data-v="while" onclick="pickWW(this)">while</button></div><div id="fbp${ei}_${i}"></div></div>`})}
+    if(ex.type==='fill'){ex.qs.forEach((q,i)=>{h+=`<div class="q"><span class="qn">${i+1}</span>${blanksHTML(q.q,'p'+ei+'_'+i)}<div id="fbp${ei}_${i}"></div></div>`})}
+    h+=`<div id="pres${ei}"></div><button class="btn big b-ok" style="margin-top:14px" onclick="checkPractice(${ei})">Check answers</button></div>`;
+  });
+  h+=`<div class="nav"><button class="btn b-ghost" onclick="goHome()">← Home</button><button class="btn b-primary" onclick="startTest()">Formula Test →</button></div>`;
+  app.innerHTML=h;
+}
+function pickWW(b){document.querySelectorAll(`[data-g="${b.dataset.g}"]`).forEach(x=>x.classList.remove('sel','right','wrong'));b.classList.add('sel')}
+function checkPractice(ei){const ex=PRACTICE[ei];let ok=0;
+  ex.qs.forEach((q,i)=>{
+    if(ex.type==='v2'){const el=$(`#p${ei}_${i}_0`);const r=match(el.value,[q[1]]);el.classList.toggle('ok',r);el.classList.toggle('bad',!r);if(r)ok++;else el.title='';
+      if(!r){el.value=el.value;el.placeholder=q[1]}
+      let f=el.nextElementSibling;if(!f||!f.classList.contains('ans')){f=document.createElement('span');f.className='ans';f.style.cssText='font-weight:800;font-size:14px;margin-left:4px';el.after(f)}
+      f.innerHTML=r?'✅':`❌ <span class="c-ok">${q[1]}</span>${q[2]?` <span class="muted">(${q[2]})</span>`:''}`;}
+    if(ex.type==='ww'){const s=document.querySelector(`[data-g="p${ei}_${i}"].sel`);const r=s&&s.dataset.v===q.a.toLowerCase();
+      document.querySelectorAll(`[data-g="p${ei}_${i}"]`).forEach(b=>{b.classList.remove('right','wrong');if(b.dataset.v===q.a.toLowerCase())b.classList.add('right');else if(b.classList.contains('sel'))b.classList.add('wrong')});
+      if(r)ok++;$(`#fbp${ei}_${i}`).innerHTML=`<div class="fb ${r?'ok':'no'}">${r?'✅ Great!':'❌ Đáp án: <b>'+q.a+'</b>'} – ${q.ex}</div>`}
+    if(ex.type==='fill'){let r=true;q.a.forEach((acc,k)=>{const el=$(`#p${ei}_${i}_${k}`);const m=match(el.value,acc);el.classList.toggle('ok',m);el.classList.toggle('bad',!m);if(!m)r=false});
+      if(r)ok++;$(`#fbp${ei}_${i}`).innerHTML=`<div class="fb ${r?'ok':'no'}">${r?'✅ Correct!':'❌ Đáp án: <b>'+q.a.map(a=>a[0]).join(' … ')+'</b>'} – ${q.ex}</div>`}
+  });
+  const all=ex.qs.length;beep(ok===all);if(ok===all)confetti(80);
+  $(`#pres${ei}`).innerHTML=`<div class="fb sum ${ok===all?'ok':ok>=all/2?'half':'no'}">${ok===all?'🌟 Perfect!':ok>=all/2?'👍 Good job!':'💪 Try again!'} ${ok}/${all}</div>`;
+}
+
+/* ================== TEST ================== */
+function startTest(){if(!needName())return;
+  if(S.done){showResult();return}
+  if(!S.start){S.start=Date.now();save()}
+  startTimer();renderMission(S.step||0)}
+function renderMission(k){S.step=k;save();scrollTo(0,0);
+  const m=TEST[k];topbar(true,`${m.emoji} Mission ${k+1}/5`,(k)/5*100);
+  let h=`<div class="mhead" style="--c:${m.color}"><div class="ic">${m.emoji}</div><div><div class="eyebrow">Mission ${k+1} of 5 · ${String(m.pts).replace('.',',')} điểm/câu</div><h2>${m.title.replace(/^Mission \d: /,'')}</h2><p>${m.vi}</p></div></div><div class="card">`;
+  const A=S.ans;
+  if(m.type==='mcq')m.qs.forEach(q=>{h+=`<div class="q"><span class="qn">${q.n}</span>${esc(q.q)}<div class="opts ${q.one?'one':''}">`+
+    q.o.map((o,i)=>`<button class="opt ${A[q.n]===i?'sel':''}" onclick="pickMCQ(${q.n},${i},this)"><b>${'ABCD'[i]}</b>${esc(o)}</button>`).join('')+`</div></div>`});
+  if(m.type==='fill')m.qs.forEach(q=>{h+=`<div class="q"><span class="qn">${q.n}</span>${blanksHTML(q.q,'t'+q.n,170)}</div>`});
+  if(m.type==='err'){h+=`<div class="tip">👉 Bước 1: bấm chọn chữ A, B, C hoặc D bị sai. Bước 2: gõ từ đúng để sửa.</div>`;
+    m.qs.forEach(q=>{const a=A[q.n]||{};h+=`<div class="q"><span class="qn">${q.n}</span><span class="errline">`+q.s.map(p=>Array.isArray(p)?`<span class="seg ${a.l===p[1]?'sel':''}" data-q="${q.n}" data-l="${p[1]}" onclick="pickErr(${q.n},'${p[1]}')">${esc(p[0])}<sub>(${p[1]})</sub></span>`:esc(p)).join('')+`</span>
+      <div class="letters">${'ABCD'.split('').map(l=>`<button class="${a.l===l?'sel':''}" data-q="${q.n}" data-l="${l}" onclick="pickErr(${q.n},'${l}')">${l}</button>`).join('')}</div>
+      <input type="text" id="t${q.n}_fix" placeholder="Sửa thành…" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`})}
+  if(m.type==='rw')m.qs.forEach(q=>{h+=`<div class="q"><span class="qn">${q.n}</span><b>${esc(q.q)}</b><div class="prefix">→ ${esc(q.pre)} …</div><input type="text" id="t${q.n}_0" placeholder="${esc(q.pre)} ..." autocomplete="off" autocapitalize="sentences" spellcheck="false"></div>`});
+  if(m.type==='cloze'){h+=`<div class="story"><h3>🌙 A strange night</h3>`+esc(m.story).replace(/\{(\d+)\}/g,(x,n)=>`<span class="num">(${n})</span><input type="text" class="inl" id="t${n}_0" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:110px">`)+`</div><p class="muted">Mỗi chỗ trống chỉ điền MỘT từ.</p>`}
+  h+=`</div><div class="nav">${k>0?`<button class="btn b-ghost" onclick="collect();renderMission(${k-1})">← Back</button>`:''}
+   ${k<4?`<button class="btn b-primary" onclick="collect();renderMission(${k+1})">Next mission →</button>`:`<button class="btn b-ok" onclick="submitTest()">Nộp bài ✓</button>`}</div>
+   <p class="hint">Bài làm được tự lưu · em có thể quay lại nhiệm vụ trước</p>`;
+  app.innerHTML=h;
+  // restore text values
+  document.querySelectorAll('input[id^="t"]').forEach(el=>{const v=S.ans['in_'+el.id];if(v)el.value=v;el.addEventListener('input',()=>{S.ans['in_'+el.id]=el.value;save()})});
+}
+function pickMCQ(n,i,b){S.ans[n]=i;save();b.parentNode.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')}
+function pickErr(n,l){S.ans[n]=Object.assign(S.ans[n]||{},{l});save();document.querySelectorAll(`[data-q="${n}"]`).forEach(x=>x.classList.toggle('sel',x.dataset.l===l))}
+function collect(){document.querySelectorAll('input[id^="t"]').forEach(el=>{S.ans['in_'+el.id]=el.value});save()}
+const iv=id=>S.ans['in_'+id]||'';
+
+function grade(){const out=[];let total=0;
+  TEST.forEach(m=>m.qs.forEach(q=>{let r={n:q.n,part:m.id,max:m.pts,got:0,your:'',correct:'',ex:q.ex};
+    if(m.type==='mcq'){const a=S.ans[q.n];r.your=a===undefined?'(bỏ trống)':'ABCD'[a]+'. '+q.o[a];r.correct='ABCD'[q.a]+'. '+q.o[q.a];if(a===q.a)r.got=m.pts;r.q=q.q}
+    if(m.type==='fill'){const vals=q.a.map((_,k)=>iv(`t${q.n}_${k}`));const ok=q.a.every((acc,k)=>match(vals[k],acc));if(ok)r.got=m.pts;
+      r.your=vals.map(v=>v.trim()||'___').join(' … ');r.correct=q.a.map(a=>a[0]).join(' … ');r.q=q.q.replace(/\{\d\}/g,'____')}
+    if(m.type==='err'){const a=S.ans[q.n]||{};const fx=iv(`t${q.n}_fix`);const lOk=a.l===q.a,fOk=lOk&&match(fx,q.fix);
+      r.got=(lOk?m.pts/2:0)+(fOk?m.pts/2:0);r.your=(a.l||'?')+' → '+(fx.trim()||'___');r.correct=q.a+' → '+q.fix[0];
+      r.q=q.s.map(p=>Array.isArray(p)?p[0]+'('+p[1]+')':p).join('');r.note='Chọn đúng chỗ sai: 0,25đ · Sửa đúng: 0,25đ'}
+    if(m.type==='rw'){let v=iv(`t${q.n}_0`).trim();let full=v;if(v&&!norm(v).startsWith(norm(q.pre)))full=q.pre+' '+v;
+      if(match(full,q.a))r.got=m.pts;r.your=v?full:'(bỏ trống)';r.correct=q.a[0];r.q=q.q+'  → '+q.pre+' …'}
+    if(m.type==='cloze'){const v=iv(`t${q.n}_0`);if(match(v,q.a))r.got=m.pts;r.your=v.trim()||'___';r.correct=q.a.join(' / ');r.q='Chỗ trống ('+q.n+')'}
+    total+=r.got;out.push(r)}));
+  return {out,total:Math.round(total*100)/100}}
+
+function submitTest(){collect();const {out}=grade();const blank=out.filter(r=>r.your==='(bỏ trống)'||/^(___|\?)/.test(r.your)||r.your.includes('___')).length;
+  if(blank&&!confirm(`Em còn ${blank} câu chưa làm xong. Nộp bài luôn nhé?`))return;
+  S.done=true;S.end=Date.now();save();showResult(true)}
+
+function showResult(fresh){clearInterval(timerInt);const {out,total}=grade();scrollTo(0,0);topbar(true,'🏆 Kết quả',100);
+  const secs=Math.floor(((S.end||Date.now())-(S.start||Date.now()))/1000);$('#timer').textContent='⏱ '+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
+  const stars=total>=9?5:total>=8?4:total>=6.5?3:total>=5?2:1;
+  const badge=total>=9?['🏆','Super Detective!','Xuất sắc! Em đã phá được mọi bí ẩn!']:total>=8?['🥇','Great Detective!','Rất giỏi! Chỉ còn vài manh mối nhỏ.']:total>=6.5?['🥈','Good Detective!','Khá lắm! Xem lại các câu sai nhé.']:total>=5?['🥉','Junior Detective','Cố lên! Ôn lại Notebook rồi làm lại nhé.']:['🔦','Detective in Training','Đừng buồn! Ôn lại Notebook và thử lại nha.'];
+  let h=`<div class="card" style="text-align:center"><span class="badge">${badge[0]}</span>
+   <h2 style="font-size:22px;margin-top:4px">${badge[1]}</h2><p class="muted" style="margin:4px 0 0;font-size:15px;color:var(--sub)">${esc(S.name)}</p>
+   <div class="ring" id="ring"><div class="v"><b>${fmt(total)}</b><span>trên 10 điểm</span></div></div>
+   <div class="starsrow">${'⭐'.repeat(stars)}${'<span class="off">⭐</span>'.repeat(5-stars)}</div>
+   <p style="font-weight:600;margin:8px 0 4px">${badge[2]}</p><p class="muted">⏱ ${Math.floor(secs/60)} phút ${secs%60} giây · ${new Date(S.end||Date.now()).toLocaleString('vi-VN')}</p>
+   <div class="sumgrid">${TEST.map(m=>{const rs=out.filter(r=>r.part===m.id);const g=rs.reduce((a,r)=>a+r.got,0),mx=rs.reduce((a,r)=>a+r.max,0);return `<div style="--c:${m.color}">${m.emoji} Part ${m.id}<span>${fmt(g)}/${fmt(mx)}</span></div>`}).join('')}</div>
+   <p class="muted">📸 Chụp màn hình kết quả gửi cô nhé!</p>
+   <div class="nav"><button class="btn b-ghost" onclick="goTheory()">📖 Ôn lại</button><button class="btn b-primary" onclick="retry()">🔄 Làm lại</button></div></div>
+   <div class="mhead" style="--c:#34d399"><div class="ic">📝</div><div><div class="eyebrow">Review</div><h2>Đáp án &amp; giải thích</h2><p>Xanh: đúng · Vàng: đúng một phần · Đỏ: sai</p></div></div><div class="card">`;
+  TEST.forEach((m,mi)=>{h+=`<div class="rh" style="--c:${m.color};${mi?'':'margin-top:0'}"><i></i><b>Part ${m.id}</b><span class="muted">${m.vi}</span></div>`;
+    if(m.type==='cloze')h+=`<div class="story" style="font-size:15.5px;line-height:1.9">`+esc(m.story).replace(/\{(\d+)\}/g,(x,n)=>{const r=out.find(o=>o.n==n);return `<b class="${r.got?'c-ok':'c-no'}">(${n}) ${esc(r.got?r.your:m.qs.find(q=>q.n==n).a[0])}</b>`})+`</div>`;
+    out.filter(r=>r.part===m.id).forEach(r=>{const c=r.got===r.max?'ok':r.got>0?'half':'no';
+      h+=`<div class="rv ${c}"><div class="h"><span>Câu ${r.n}</span><span class="tag">${c==='ok'?'✓':c==='half'?'½':'✗'} ${fmt(r.got)}/${fmt(r.max)}đ</span></div>
+      ${m.type!=='cloze'?`<div class="qt">${esc(r.q)}</div>`:''}
+      <div class="ans">Em làm: <b class="${c==='ok'?'c-ok':'c-no'}">${esc(r.your)}</b></div>
+      ${c!=='ok'?`<div class="ans">Đáp án: <b class="c-ok">${esc(r.correct)}</b></div>`:''}
+      <div class="ex">💡 ${r.ex}${r.note?`<br><span class="muted">${r.note}</span>`:''}</div></div>`})});
+  h+=`</div><div class="nav"><button class="btn b-ghost" onclick="goHome()">← Home</button><button class="btn b-primary" onclick="retry()">🔄 Làm lại</button></div>`;
+  app.innerHTML=h;
+  const rg=$('#ring');let pv=0;const tgt=total*10;(function an(){pv=Math.min(tgt,pv+2);rg.style.setProperty('--p',pv);if(pv<tgt)requestAnimationFrame(an)})();
+  if(fresh){beep(total>=5);if(total>=5)confetti(total>=8?220:120)}
+}
+function retry(){if(!confirm('Xoá bài làm cũ và làm lại từ đầu?'))return;S={name:S.name,ans:{},step:0,start:null,done:false};save();startTest()}
+
+goHome();
+</script>
+</body>
+</html>
