@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>KF05 Flyers – Game Tuần 6: Mục 21 Adjectives (3) + so sánh good/bad + Ôn 1: 20 từ khó hay ra thi (R&W Part 1)</title>
+  
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f172a">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake { animation: shake 0.4s ease-in-out; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- TOP HEADER -->
+  <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40 px-4 py-3">
+    <div class="max-w-md mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center font-black text-slate-950 text-lg shadow-lg shadow-orange-500/20">
+          🏆
+        </div>
+        <div>
+          <h1 class="font-extrabold text-sm text-amber-400 uppercase tracking-wider">KF05 · Game Tuần 6</h1>
+          <div id="userBadge" class="text-xs text-slate-300 font-semibold flex items-center gap-1">
+            <span id="displayStudentName">Khách</span>
+            <span class="text-slate-500">•</span>
+            <span id="displayStudentClass" class="text-slate-400">Chưa nhập</span>
+            <button onclick="openLoginModal()" class="ml-1 text-amber-400 hover:text-amber-300 underline text-[10px]">
+              (Đổi)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats & Teacher Portal Toggle -->
+      <div class="flex items-center space-x-2">
+        <div class="bg-slate-800/80 border border-slate-700/50 rounded-lg px-2.5 py-1 text-center">
+          <div class="text-[10px] text-slate-400 uppercase font-bold">Đã thuộc</div>
+          <div id="headerMasteredCount" class="text-xs font-black text-emerald-400">0/80</div>
+        </div>
+        <button onclick="openTeacherAdmin()" class="bg-amber-500/10 border border-amber-500/30 text-amber-400 p-2 rounded-lg hover:bg-amber-500/20 active:scale-95 transition" title="Góc Giáo Viên">
+          <i class="fa-solid fa-user-gear text-sm"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-md w-full mx-auto p-4 pb-24 flex flex-col justify-start">
+
+    <!-- ZALO NOTICE -->
+    <div id="zaloNotice" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-xl p-2.5 mb-3 text-xs text-amber-300 flex items-center justify-between">
+      <span>💡 Bấm <b>⋮</b> chọn <b>"Mở bằng Chrome/Safari"</b> để lưu tiến độ tốt nhất!</span>
+      <button onclick="document.getElementById('zaloNotice').remove()" class="text-amber-400 font-bold ml-2">✕</button>
+    </div>
+
+    <!-- MASTERY PROGRESS BAR -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 mb-4">
+      <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+        <span class="text-slate-300 flex items-center gap-1.5">
+          <i class="fa-solid fa-circle-check text-emerald-400"></i> Tiến độ thuộc bài (Tự động lưu)
+        </span>
+        <span id="masteryPercentText" class="text-emerald-400">0%</span>
+      </div>
+      <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+        <div id="masteryProgressBar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- CATEGORY FILTER SELECTOR (TUẦN 6) -->
+    <div class="flex gap-1.5 overflow-x-auto pb-3 custom-scrollbar text-xs font-bold">
+      <button onclick="selectMainCategory('all')" id="catbtn-all" class="cat-filter-btn active bg-amber-500 text-slate-950 px-3 py-1.5 rounded-xl whitespace-nowrap shadow-sm">Tất cả (80)</button>
+      <button onclick="selectMainCategory('Buổi 11')" id="catbtn-0" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">📘 Buổi 11 (27/01)</button>
+      <button onclick="selectMainCategory('Buổi 12')" id="catbtn-1" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">📗 Buổi 12 (01/02)</button>
+      <button onclick="selectMainCategory('Ôn tuần trước')" id="catbtn-2" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">🔁 Ôn tuần trước</button>
+    </div>
+
+    <!-- TAB 1: FLASHCARDS -->
+    <section id="tab-flashcards" class="tab-content flex flex-col gap-4">
+      <div class="flex justify-between items-center bg-slate-900 p-2.5 rounded-xl border border-slate-800 gap-2">
+        <button onclick="shuffleCards()" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20">
+          <i class="fa-solid fa-shuffle"></i> Trộn thẻ
+        </button>
+        <label class="inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="onlyUnmasteredToggle" onchange="toggleFilterUnmastered()" class="sr-only peer">
+          <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500 relative"></div>
+          <span class="ml-2 text-xs font-bold text-slate-300">Chỉ từ chưa thuộc</span>
+        </label>
+      </div>
+
+      <div class="perspective-1000 w-full h-72">
+        <div id="flashcard" onclick="flipCard()" class="w-full h-full relative transform-style-3d transition-transform duration-500 cursor-pointer shadow-2xl rounded-3xl">
+          <!-- Front Side -->
+          <div class="absolute inset-0 bg-gradient-to-b from-slate-900 to-slate-800 border-2 border-slate-700/80 rounded-3xl p-6 flex flex-col justify-between items-center backface-hidden">
+            <div class="w-full flex justify-between items-center text-xs font-bold text-slate-400">
+              <span id="fcCategory" class="bg-slate-800 px-3 py-1 rounded-full border border-slate-700">Chủ đề</span>
+              <span id="fcNumber">1/80</span>
+            </div>
+            <div class="text-center my-auto px-2">
+              <div class="text-xs font-bold text-amber-400 uppercase tracking-widest mb-1">Tiếng Việt</div>
+              <div id="fcVietnamese" class="text-2xl sm:text-3xl font-black text-white drop-shadow-md">Nghĩa tiếng Việt</div>
+              <div class="text-xs text-slate-400 mt-3 flex items-center justify-center gap-1">
+                <i class="fa-solid fa-rotate text-amber-400"></i> Chạm để xem Tiếng Anh
+              </div>
+            </div>
+            <div class="w-full flex justify-center">
+              <span id="fcStatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-400">Chưa thuộc</span>
+            </div>
+          </div>
+
+          <!-- Back Side -->
+          <div class="absolute inset-0 bg-gradient-to-b from-amber-950/40 via-slate-900 to-slate-900 border-2 border-amber-500/50 rounded-3xl p-6 flex flex-col justify-between items-center backface-hidden rotate-y-180">
+            <div class="w-full flex justify-between items-center">
+              <span class="text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full">Tiếng Anh</span>
+              <button onclick="event.stopPropagation(); speakCurrentWord();" class="w-9 h-9 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center hover:scale-110 active:scale-95 transition shadow-lg shadow-amber-500/30">
+                <i class="fa-solid fa-volume-high"></i>
+              </button>
+            </div>
+            <div class="text-center my-auto px-2">
+              <div id="fcEnglish" class="text-2xl sm:text-3xl font-black text-amber-400 tracking-wide">English Word</div>
+              <div id="fcAltHint" class="text-xs font-semibold text-slate-400 mt-1.5"></div>
+            </div>
+            <div class="text-xs text-slate-400">Chạm để lật lại</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mt-1">
+        <button id="btnMarkUnmastered" onclick="setMasteryStatus(false)" class="py-3 px-4 rounded-xl font-bold text-sm bg-slate-800 border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 active:scale-95 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-xmark text-lg"></i> Ôn lại (Chưa thuộc)
+        </button>
+        <button id="btnMarkMastered" onclick="setMasteryStatus(true)" class="py-3 px-4 rounded-xl font-bold text-sm bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 active:scale-95 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-check text-lg"></i> Đã thuộc bài ✅
+        </button>
+      </div>
+
+      <div class="flex justify-between items-center gap-3">
+        <button onclick="prevCard()" class="flex-1 py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm hover:bg-slate-700 active:scale-95 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i> Câu trước
+        </button>
+        <button onclick="nextCard()" class="flex-1 py-3 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 hover:bg-amber-400 active:scale-95 transition flex items-center justify-center gap-2">
+          Câu tiếp <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: MULTIPLE CHOICE QUIZ -->
+    <section id="tab-quiz" class="tab-content hidden flex flex-col gap-4">
+      <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl flex items-center justify-between">
+        <div>
+          <div class="text-[10px] uppercase font-bold text-slate-400">Thời gian</div>
+          <div id="quizTimer" class="text-xl font-black text-amber-400">12s</div>
+        </div>
+        <div class="text-center">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Chuỗi Combo</div>
+          <div id="quizStreak" class="text-xl font-black text-orange-500">🔥 0</div>
+        </div>
+        <div class="text-right">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Điểm trận</div>
+          <div id="quizScore" class="text-xl font-black text-emerald-400">0</div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-b from-slate-900 to-slate-800 border-2 border-slate-700/80 rounded-3xl p-6 text-center shadow-xl">
+        <span id="quizCategory" class="bg-slate-800 text-slate-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase border border-slate-700">Trắc nghiệm</span>
+        <div class="text-xs font-bold text-amber-400 uppercase tracking-widest mt-4">Từ này tiếng Anh là gì?</div>
+        <div id="quizQuestion" class="text-2xl sm:text-3xl font-black text-white my-4">Thức ăn</div>
+      </div>
+
+      <div id="quizOptions" class="grid grid-cols-1 gap-2.5"></div>
+    </section>
+
+    <!-- TAB 3: TYPING CHALLENGE -->
+    <section id="tab-typing" class="tab-content hidden flex flex-col gap-4">
+      <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl flex items-center justify-between">
+        <div>
+          <div class="text-[10px] uppercase font-bold text-slate-400">Thời gian</div>
+          <div id="typingTimer" class="text-xl font-black text-amber-400">20s</div>
+        </div>
+        <div class="text-center">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Chuỗi Combo</div>
+          <div id="typingStreak" class="text-xl font-black text-orange-500">🔥 0</div>
+        </div>
+        <div class="text-right">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Điểm Viết</div>
+          <div id="typingScore" class="text-xl font-black text-emerald-400">0</div>
+        </div>
+      </div>
+
+      <div id="typingCardContainer" class="bg-gradient-to-b from-slate-900 to-slate-800 border-2 border-slate-700/80 rounded-3xl p-6 text-center shadow-xl space-y-3">
+        <div class="flex justify-between items-center">
+          <span id="typingCategory" class="bg-slate-800 text-slate-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase border border-slate-700">Kiểm tra viết từ</span>
+          <button onclick="speakTypingHint()" class="text-amber-400 hover:text-amber-300 text-xs font-bold flex items-center gap-1">
+            <i class="fa-solid fa-volume-high"></i> Nghe gợi ý
+          </button>
+        </div>
+        
+        <div class="text-xs font-bold text-amber-400 uppercase tracking-widest pt-2">Hãy gõ chính xác từ tiếng Anh:</div>
+        <div id="typingQuestion" class="text-2xl sm:text-3xl font-black text-white">Thức ăn</div>
+        <div id="typingLengthHint" class="text-xs text-slate-400 font-semibold">Gợi ý: 4 chữ cái</div>
+
+        <div class="pt-3">
+          <input type="text" id="typingInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Nhập từ tiếng Anh vào đây..." class="w-full px-4 py-3.5 bg-slate-950 border-2 border-amber-500/50 rounded-2xl text-center text-lg font-black text-amber-400 focus:outline-none focus:border-amber-400 placeholder-slate-600 transition">
+        </div>
+
+        <div id="typingFeedback" class="text-xs font-bold min-h-[20px] transition"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="skipTypingQuestion()" class="py-3.5 px-4 rounded-xl font-bold text-sm bg-slate-800 text-slate-400 hover:bg-slate-700 active:scale-95 transition">
+          Bỏ qua (-10pt)
+        </button>
+        <button onclick="checkTypingAnswer()" class="py-3.5 px-4 rounded-xl font-black text-sm bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20 hover:bg-amber-400 active:scale-95 transition flex items-center justify-center gap-2">
+          Gửi đáp án <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 4: DICTIONARY -->
+    <section id="tab-dict" class="tab-content hidden flex flex-col gap-3">
+      <div class="sticky top-16 bg-slate-950 pt-1 pb-2 z-20 space-y-2">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-500 text-sm"></i>
+          <input type="text" id="dictSearch" oninput="renderDictList()" placeholder="Tìm kiếm từ tiếng Việt hoặc Anh..." class="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-sm focus:outline-none focus:border-amber-500 text-white placeholder-slate-500">
+        </div>
+        <div class="flex gap-2 overflow-x-auto pb-1 text-xs no-scrollbar">
+          <button onclick="filterDictCategory('all')" class="dict-cat-btn active bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg whitespace-nowrap">Tất cả</button>
+          <button onclick="filterDictCategory('unmastered')" class="dict-cat-btn bg-slate-900 text-slate-300 font-bold px-3 py-1.5 rounded-lg border border-slate-800 whitespace-nowrap">Chưa thuộc</button>
+          <button onclick="filterDictCategory('mastered')" class="dict-cat-btn bg-slate-900 text-slate-300 font-bold px-3 py-1.5 rounded-lg border border-slate-800 whitespace-nowrap">Đã thuộc</button>
+        </div>
+      </div>
+
+      <div id="dictListContainer" class="flex flex-col gap-2"></div>
+    </section>
+
+    <!-- TAB 5: LEADERBOARD -->
+    <section id="tab-leaderboard" class="tab-content hidden flex flex-col gap-4">
+      <div class="bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-amber-500/20 border border-amber-500/30 rounded-2xl p-4 text-center">
+        <h2 class="text-base font-extrabold text-amber-400 uppercase tracking-wider">🏆 Bảng Xếp Hạng Lớp Học</h2>
+        <p class="text-xs text-slate-300 mt-1">Hệ thống đồng bộ tự động dữ liệu thi đấu!</p>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3">
+        <div class="flex justify-between items-center text-xs font-bold text-slate-400 pb-2 border-b border-slate-800 px-2">
+          <span>Hạng & Thí sinh</span>
+          <span>Điểm cao nhất</span>
+        </div>
+        <div id="leaderboardList" class="flex flex-col gap-2 mt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: THI ĐUA 2 ĐỘI (chiếu trên lớp) -->
+    <section id="tab-team" class="tab-content hidden flex flex-col gap-4">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-sky-500/15 border-2 border-sky-400/50 rounded-2xl p-3 text-center">
+          <div class="text-sm font-black text-sky-300 uppercase">Team A</div>
+          <div id="teamScoreA" class="text-5xl font-black text-white">0</div>
+          <button onclick="addTeamPoint('A')" class="mt-2 w-full py-2.5 rounded-xl bg-sky-500 text-slate-950 font-black text-base active:scale-95 transition">+1 Team A</button>
+        </div>
+        <div class="bg-rose-500/15 border-2 border-rose-400/50 rounded-2xl p-3 text-center">
+          <div class="text-sm font-black text-rose-300 uppercase">Team B</div>
+          <div id="teamScoreB" class="text-5xl font-black text-white">0</div>
+          <button onclick="addTeamPoint('B')" class="mt-2 w-full py-2.5 rounded-xl bg-rose-500 text-slate-950 font-black text-base active:scale-95 transition">+1 Team B</button>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-b from-slate-900 to-slate-800 border-2 border-amber-500/50 rounded-3xl p-6 text-center shadow-xl">
+        <div class="flex justify-between items-center text-xs font-bold text-slate-400">
+          <span id="teamCategory" class="bg-slate-800 px-3 py-1 rounded-full border border-slate-700">Chủ đề</span>
+          <span id="teamCounter">Từ 1</span>
+        </div>
+        <div class="text-sm font-bold text-amber-400 uppercase tracking-widest mt-4">Nói từ tiếng Anh!</div>
+        <div id="teamQuestion" class="text-4xl sm:text-5xl font-black text-white my-4 leading-tight">...</div>
+        <div id="teamAnswer" class="text-4xl sm:text-5xl font-black text-amber-400 min-h-[3.5rem] invisible">...</div>
+        <div id="teamSpellHint" class="text-base font-bold text-slate-400 mt-2 tracking-[0.3em]"></div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="showTeamHint()" class="py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm active:scale-95 transition"><i class="fa-solid fa-lightbulb text-amber-400"></i> Gợi ý</button>
+        <button onclick="revealTeamAnswer()" class="py-3 rounded-xl bg-amber-500 text-slate-950 font-black text-sm active:scale-95 transition"><i class="fa-solid fa-eye"></i> Đáp án</button>
+        <button onclick="nextTeamWord()" class="py-3 rounded-xl bg-emerald-500 text-slate-950 font-black text-sm active:scale-95 transition">Từ tiếp <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <button onclick="resetTeamScores()" class="text-xs font-bold text-slate-500 hover:text-rose-400 self-center">↺ Đặt lại điểm 2 đội</button>
+      <p class="text-[11px] text-slate-500 text-center">Cách chơi: GV đọc nghĩa tiếng Việt → đội giơ tay trước được trả lời → đúng (nói + đánh vần) thì bấm +1. Gợi ý hiện chữ cái đầu và số chữ.</p>
+    </section>
+
+  </main>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-lg border-t border-slate-800 z-40 pb-safe">
+    <div class="max-w-md mx-auto grid grid-cols-6 h-16">
+      <button onclick="switchTab('flashcards')" id="nav-flashcards" class="nav-btn active text-amber-400 flex flex-col items-center justify-center gap-1">
+        <i class="fa-solid fa-clone text-base"></i>
+        <span class="text-[9px] font-bold">Thẻ học</span>
+      </button>
+      <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-btn text-slate-400 flex flex-col items-center justify-center gap-1">
+        <i class="fa-solid fa-gamepad text-base"></i>
+        <span class="text-[9px] font-bold">Trắc nghiệm</span>
+      </button>
+      <button onclick="switchTab('typing')" id="nav-typing" class="nav-btn text-slate-400 flex flex-col items-center justify-center gap-1">
+        <i class="fa-solid fa-keyboard text-base"></i>
+        <span class="text-[9px] font-bold">Viết từ</span>
+      </button>
+      <button onclick="switchTab('dict')" id="nav-dict" class="nav-btn text-slate-400 flex flex-col items-center justify-center gap-1">
+        <i class="fa-solid fa-book-bookmark text-base"></i>
+        <span class="text-[9px] font-bold">Sổ từ</span>
+      </button>
+      <button onclick="switchTab('leaderboard')" id="nav-leaderboard" class="nav-btn text-slate-400 flex flex-col items-center justify-center gap-1">
+        <i class="fa-solid fa-trophy text-base"></i>
+        <span class="text-[9px] font-bold">Đua top</span>
+      </button>
+      <button onclick="switchTab('team')" id="nav-team" class="nav-btn text-slate-400 flex flex-col items-center justify-center gap-1">
+        <i class="fa-solid fa-people-group text-base"></i>
+        <span class="text-[9px] font-bold">2 Đội</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- STUDENT LOGIN MODAL -->
+  <div id="loginModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 w-full max-w-sm shadow-2xl space-y-4">
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 bg-amber-500 text-slate-950 text-2xl font-black rounded-2xl flex items-center justify-center mx-auto mb-2 shadow-lg shadow-amber-500/20">🎮</div>
+        <h3 class="text-lg font-extrabold text-white">Đăng Nhập Học Sinh</h3>
+        <p class="text-xs text-slate-400">Nhập tên để lưu kết quả học tập & thi đua</p>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs font-bold text-slate-300 block mb-1">Họ và Tên học sinh:</label>
+          <input type="text" id="inputStudentName" placeholder="Ví dụ: Nguyễn Văn An" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-300 block mb-1">Lớp:</label>
+          <input type="text" id="inputStudentClass" placeholder="Ví dụ: Lớp 5A1" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-amber-500">
+        </div>
+      </div>
+
+      <button onclick="saveStudentInfo()" class="w-full py-3.5 bg-amber-500 text-slate-950 font-black rounded-xl text-sm shadow-lg shadow-amber-500/20 hover:bg-amber-400 active:scale-95 transition">
+        Bắt Đầu Học Bài
+      </button>
+    </div>
+  </div>
+
+  <!-- TEACHER ADMIN MODAL (MÃ PIN: 9999) -->
+  <div id="teacherModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-amber-500/40 rounded-3xl p-6 w-full max-w-sm shadow-2xl space-y-4 relative">
+      <button onclick="closeTeacherAdmin()" class="absolute top-4 right-4 text-slate-400 hover:text-white">✕</button>
+      
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 bg-amber-500 text-slate-950 text-2xl font-black rounded-2xl flex items-center justify-center mx-auto mb-2">🎓</div>
+        <h3 class="text-lg font-extrabold text-amber-400">Góc Quản Lý Giáo Viên</h3>
+        <p class="text-xs text-slate-400">Xem danh sách học sinh & kết quả trực tiếp</p>
+      </div>
+
+      <div id="teacherPinContainer" class="space-y-3">
+        <input type="password" id="teacherPinInput" placeholder="Nhập mã PIN Giáo Viên" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white text-center focus:outline-none focus:border-amber-500">
+        <button onclick="verifyTeacherPin()" class="w-full py-3 bg-amber-500 text-slate-950 font-bold rounded-xl text-sm hover:bg-amber-400">Xác Nhận PIN</button>
+      </div>
+
+      <div id="teacherContent" class="hidden space-y-3">
+        <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 text-xs space-y-1">
+          <div class="flex justify-between">
+            <span class="text-slate-400">Học sinh trên máy này:</span>
+            <span id="teacherTotalStudents" class="font-bold text-amber-400">0 em</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Máy chủ Google Sheet:</span>
+            <span id="teacherSheetStatus" class="font-bold text-emerald-400">Đã kết nối ✅</span>
+          </div>
+        </div>
+
+        <a id="btnOpenGoogleSheet" href="#" target="_blank" class="w-full py-3 bg-emerald-500 text-slate-950 font-black rounded-xl text-sm flex items-center justify-center gap-2 hover:bg-emerald-400">
+          <i class="fa-solid fa-file-excel"></i> Mở Bảng Google Sheet Chi Tiết
+        </a>
+
+        <button onclick="clearAllDataPrompt()" class="w-full py-2.5 bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold rounded-xl text-xs hover:bg-rose-500/30">
+          Xóa Bộ Nhớ Đệm Trên Máy Này
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APP CODE -->
+  <script>
+    // 1. LINK WEB APP API (Gửi điểm tự động về Google Sheets)
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbypljDW79mkKMEBKCQQq7jlB5Cud5wbxqMQosS_mcy1SFZyzRESPJna8LIMa-X5cXEL1g/exec";
+
+    // 2. LINK FILE GOOGLE SHEET GỐC (Giáo viên mở xem bảng điểm)
+    const GOOGLE_SHEET_VIEW_LINK = "https://docs.google.com/spreadsheets/d/11qD0PBgEgXQAMYKytACQI5nHUAIBxz7x_Fksoh5wSUE/edit";
+
+    // TUẦN 6: 80 TỪ
+    const vocabData = [
+      {"id":1,"vi":"gọn gàng","en":"tidy","cat":"Buổi 11"},
+      {"id":2,"vi":"bừa bộn","en":"untidy","cat":"Buổi 11"},
+      {"id":3,"vi":"ồn ào","en":"noisy","cat":"Buổi 11"},
+      {"id":4,"vi":"yên tĩnh","en":"quiet","cat":"Buổi 11"},
+      {"id":5,"vi":"to, ồn","en":"loud","cat":"Buổi 11"},
+      {"id":6,"vi":"mềm","en":"soft","cat":"Buổi 11"},
+      {"id":7,"vi":"ướt","en":"wet","cat":"Buổi 11"},
+      {"id":8,"vi":"khô","en":"dry","cat":"Buổi 11"},
+      {"id":9,"vi":"sớm","en":"early","cat":"Buổi 11"},
+      {"id":10,"vi":"muộn, trễ","en":"late","cat":"Buổi 11"},
+      {"id":11,"vi":"đau","en":"sore","cat":"Buổi 11"},
+      {"id":12,"vi":"chắc chắn","en":"sure","cat":"Buổi 11"},
+      {"id":13,"vi":"sẵn sàng","en":"ready","cat":"Buổi 11"},
+      {"id":14,"vi":"giống nhau","en":"same","cat":"Buổi 11"},
+      {"id":15,"vi":"một vài","en":"several","cat":"Buổi 11"},
+      {"id":16,"vi":"đủ","en":"enough","cat":"Buổi 11"},
+      {"id":17,"vi":"bị mất, còn thiếu","en":"missing","cat":"Buổi 11"},
+      {"id":18,"vi":"kim loại","en":"metal","cat":"Buổi 11"},
+      {"id":19,"vi":"tốt → tốt hơn → tốt nhất (good → ?)","en":"better","cat":"Buổi 11"},
+      {"id":20,"vi":"tệ → tệ hơn → tệ nhất (bad → ?)","en":"worse","cat":"Buổi 11"},
+      {"id":21,"vi":"xe cứu thương","en":"ambulance","cat":"Buổi 12"},
+      {"id":22,"vi":"từ điển","en":"dictionary","cat":"Buổi 12"},
+      {"id":23,"vi":"phong bì","en":"envelope","cat":"Buổi 12"},
+      {"id":24,"vi":"cái kéo","en":"scissors","cat":"Buổi 12"},
+      {"id":25,"vi":"con tem","en":"stamp","cat":"Buổi 12"},
+      {"id":26,"vi":"đèn pin","en":"torch","cat":"Buổi 12"},
+      {"id":27,"vi":"cái ô","en":"umbrella","cat":"Buổi 12"},
+      {"id":28,"vi":"thuốc","en":"medicine","cat":"Buổi 12"},
+      {"id":29,"vi":"bảo tàng","en":"museum","cat":"Buổi 12"},
+      {"id":30,"vi":"nhà hàng","en":"restaurant","cat":"Buổi 12"},
+      {"id":31,"vi":"nhà hát","en":"theatre","cat":"Buổi 12"},
+      {"id":32,"vi":"trường đại học","en":"university","cat":"Buổi 12"},
+      {"id":33,"vi":"tạp chí","en":"magazine","cat":"Buổi 12"},
+      {"id":34,"vi":"keo dán","en":"glue","cat":"Buổi 12"},
+      {"id":35,"vi":"len","en":"wool","cat":"Buổi 12"},
+      {"id":36,"vi":"xe trượt tuyết","en":"sledge","cat":"Buổi 12"},
+      {"id":37,"vi":"ngũ cốc","en":"cereal","cat":"Buổi 12"},
+      {"id":38,"vi":"đồng phục","en":"uniform","cat":"Buổi 12"},
+      {"id":39,"vi":"thế kỷ","en":"century","cat":"Buổi 12"},
+      {"id":40,"vi":"hiệu thuốc / dược sĩ","en":"chemist","cat":"Buổi 12"},
+      {"id":41,"vi":"tức giận","en":"angry","cat":"Ôn tuần trước"},
+      {"id":42,"vi":"sợ","en":"afraid","cat":"Ôn tuần trước"},
+      {"id":43,"vi":"hoảng sợ","en":"frightened","cat":"Ôn tuần trước"},
+      {"id":44,"vi":"dũng cảm","en":"brave","cat":"Ôn tuần trước"},
+      {"id":45,"vi":"chán","en":"bored","cat":"Ôn tuần trước"},
+      {"id":46,"vi":"hào hứng","en":"excited","cat":"Ôn tuần trước"},
+      {"id":47,"vi":"ngạc nhiên","en":"surprised","cat":"Ôn tuần trước"},
+      {"id":48,"vi":"lo lắng","en":"worried","cat":"Ôn tuần trước"},
+      {"id":49,"vi":"hài lòng, vui","en":"pleased","cat":"Ôn tuần trước"},
+      {"id":50,"vi":"quan tâm, thích thú","en":"interested","cat":"Ôn tuần trước"},
+      {"id":51,"vi":"nghịch ngợm","en":"naughty","cat":"Ôn tuần trước"},
+      {"id":52,"vi":"thông minh","en":"clever","cat":"Ôn tuần trước"},
+      {"id":53,"vi":"nổi tiếng","en":"famous","cat":"Ôn tuần trước"},
+      {"id":54,"vi":"thân thiện","en":"friendly","cat":"Ôn tuần trước"},
+      {"id":55,"vi":"tử tế","en":"kind","cat":"Ôn tuần trước"},
+      {"id":56,"vi":"cẩn thận","en":"careful","cat":"Ôn tuần trước"},
+      {"id":57,"vi":"đã kết hôn","en":"married","cat":"Ôn tuần trước"},
+      {"id":58,"vi":"may mắn","en":"lucky","cat":"Ôn tuần trước"},
+      {"id":59,"vi":"bận rộn","en":"busy","cat":"Ôn tuần trước"},
+      {"id":60,"vi":"ngớ ngẩn","en":"silly","cat":"Ôn tuần trước"},
+      {"id":61,"vi":"nguy hiểm","en":"dangerous","cat":"Ôn tuần trước"},
+      {"id":62,"vi":"ngon","en":"delicious","cat":"Ôn tuần trước"},
+      {"id":63,"vi":"to lớn","en":"enormous","cat":"Ôn tuần trước"},
+      {"id":64,"vi":"khổng lồ","en":"huge","cat":"Ôn tuần trước"},
+      {"id":65,"vi":"đắt","en":"expensive","cat":"Ôn tuần trước"},
+      {"id":66,"vi":"rẻ","en":"cheap","cat":"Ôn tuần trước"},
+      {"id":67,"vi":"trống rỗng","en":"empty","cat":"Ôn tuần trước"},
+      {"id":68,"vi":"đầy; no","en":"full","cat":"Ôn tuần trước"},
+      {"id":69,"vi":"nặng","en":"heavy","cat":"Ôn tuần trước"},
+      {"id":70,"vi":"nhẹ; sáng","en":"light","cat":"Ôn tuần trước"},
+      {"id":71,"vi":"sâu","en":"deep","cat":"Ôn tuần trước"},
+      {"id":72,"vi":"hoang dã","en":"wild","cat":"Ôn tuần trước"},
+      {"id":73,"vi":"tuyệt chủng","en":"extinct","cat":"Ôn tuần trước"},
+      {"id":74,"vi":"bị hỏng, vỡ","en":"broken","cat":"Ôn tuần trước"},
+      {"id":75,"vi":"lạ","en":"strange","cat":"Ôn tuần trước"},
+      {"id":76,"vi":"bất thường, khác lạ","en":"unusual","cat":"Ôn tuần trước"},
+      {"id":77,"vi":"đặc biệt","en":"special","cat":"Ôn tuần trước"},
+      {"id":78,"vi":"phổ biến, được yêu thích","en":"popular","cat":"Ôn tuần trước"},
+      {"id":79,"vi":"kinh khủng","en":"horrible","cat":"Ôn tuần trước"},
+      {"id":80,"vi":"tuyệt vời","en":"wonderful","cat":"Ôn tuần trước"}
+    ];
+
+    let currentStudent = null;
+    let masteredSet = new Set();
+    let currentCardIndex = 0;
+    let selectedCategory = "all";
+    let filteredVocabList = [...vocabData];
+    let isFlipped = false;
+    let currentDictCatFilter = "all";
+
+    let quizActive = false, quizScore = 0, quizStreak = 0, quizTimer = null, quizTimeLeft = 12, currentQuizWord = null;
+    let typingActive = false, typingScore = 0, typingStreak = 0, typingTimer = null, typingTimeLeft = 20, currentTypingWord = null;
+
+    let englishVoice = null;
+    const KEY_STUDENT = "vocab_student_info_kf05w6";
+    const KEY_SCORES = "vocab_high_scores_kf05w6";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      if (ua.includes("Zalo") || ua.includes("FBAN") || ua.includes("FBAV")) {
+        document.getElementById("zaloNotice").classList.remove("hidden");
+      }
+
+      initEnglishVoice();
+      loadStudentInfo();
+      applyCategoryFilter();
+      renderDictList();
+      renderLeaderboard();
+
+      document.getElementById("typingInput").addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          checkTypingAnswer();
+        }
+      });
+    });
+
+    function initEnglishVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const loadVoice = () => {
+        const voices = window.speechSynthesis.getVoices();
+        englishVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural') || v.name.includes('US'))) 
+                    || voices.find(v => v.lang.startsWith('en')) 
+                    || null;
+      };
+      loadVoice();
+      if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = loadVoice;
+      }
+    }
+
+    function selectMainCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-filter-btn").forEach(btn => {
+        btn.className = "cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap";
+      });
+      
+      const activeIdMap = {"all":"catbtn-all","Buổi 11":"catbtn-0","Buổi 12":"catbtn-1","Ôn tuần trước":"catbtn-2"};
+      const activeBtn = document.getElementById(activeIdMap[cat]);
+      if (activeBtn) activeBtn.className = "cat-filter-btn active bg-amber-500 text-slate-950 px-3 py-1.5 rounded-xl whitespace-nowrap shadow-sm";
+
+      applyCategoryFilter();
+      renderDictList();
+      if (quizActive) nextQuizQuestion();
+      if (typingActive) nextTypingQuestion();
+      if (teamActive) nextTeamWord();
+    }
+
+    function applyCategoryFilter() {
+      let baseList = (selectedCategory === "all") ? [...vocabData] : vocabData.filter(w => w.cat === selectedCategory);
+      
+      const onlyUnmastered = document.getElementById("onlyUnmasteredToggle").checked;
+      if (onlyUnmastered) {
+        filteredVocabList = baseList.filter(w => !masteredSet.has(w.id));
+        if (filteredVocabList.length === 0) {
+          alert("Tuyệt vời! Bạn đã thuộc tất cả các từ trong mục này rồi 🎉");
+          document.getElementById("onlyUnmasteredToggle").checked = false;
+          filteredVocabList = baseList;
+        }
+      } else {
+        filteredVocabList = baseList;
+      }
+
+      currentCardIndex = 0;
+      renderFlashcard();
+    }
+
+    function shuffleCards() {
+      filteredVocabList.sort(() => Math.random() - 0.5);
+      currentCardIndex = 0;
+      renderFlashcard();
+    }
+
+    function loadStudentInfo() {
+      const saved = localStorage.getItem(KEY_STUDENT);
+      if (saved) {
+        currentStudent = JSON.parse(saved);
+        document.getElementById("displayStudentName").textContent = currentStudent.name;
+        document.getElementById("displayStudentClass").textContent = currentStudent.sClass;
+        document.getElementById("loginModal").classList.add("hidden");
+        loadMasteryData();
+      } else {
+        openLoginModal();
+      }
+    }
+
+    function openLoginModal() {
+      if (currentStudent) {
+        document.getElementById("inputStudentName").value = currentStudent.name;
+        document.getElementById("inputStudentClass").value = currentStudent.sClass;
+      }
+      document.getElementById("loginModal").classList.remove("hidden");
+    }
+
+    function saveStudentInfo() {
+      const name = document.getElementById("inputStudentName").value.trim();
+      const sClass = document.getElementById("inputStudentClass").value.trim();
+      if (!name) return alert("Vui lòng nhập tên học sinh!");
+      
+      currentStudent = { name: name, sClass: sClass || "Chưa chọn lớp" };
+      localStorage.setItem(KEY_STUDENT, JSON.stringify(currentStudent));
+      
+      document.getElementById("displayStudentName").textContent = currentStudent.name;
+      document.getElementById("displayStudentClass").textContent = currentStudent.sClass;
+      document.getElementById("loginModal").classList.add("hidden");
+      
+      loadMasteryData();
+      updateMasteryProgress();
+      sendToGoogleSheet("Đăng nhập", 0, "[Link 4] Hệ thống");
+    }
+
+    function sendToGoogleSheet(action, score, mode) {
+      if (!currentStudent || !GOOGLE_SHEET_URL.startsWith("http")) return;
+
+      const payload = {
+        name: currentStudent.name,
+        sClass: currentStudent.sClass,
+        action: action,
+        score: score || 0,
+        masteredCount: masteredSet.size,
+        mode: mode || "[Link 4] Chung"
+      };
+
+      fetch(GOOGLE_SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(e => console.log("Lỗi đồng bộ Sheet:", e));
+    }
+
+    function getMasteryKey() {
+      if (!currentStudent) return "vocab_mastered_kf05w6_default";
+      return `vocab_mastered_kf05w6_${currentStudent.name}_${currentStudent.sClass}`;
+    }
+
+    function loadMasteryData() {
+      const saved = localStorage.getItem(getMasteryKey());
+      masteredSet = saved ? new Set(JSON.parse(saved)) : new Set();
+      updateMasteryProgress();
+    }
+
+    function saveMasteryData() {
+      localStorage.setItem(getMasteryKey(), JSON.stringify(Array.from(masteredSet)));
+      updateMasteryProgress();
+    }
+
+    function updateMasteryProgress() {
+      const count = masteredSet.size;
+      const total = vocabData.length;
+      const percent = Math.round((count / total) * 100);
+
+      document.getElementById("headerMasteredCount").textContent = `${count}/${total}`;
+      document.getElementById("masteryPercentText").textContent = `${percent}%`;
+      document.getElementById("masteryProgressBar").style.width = `${percent}%`;
+
+      const currentWord = filteredVocabList[currentCardIndex];
+      if (currentWord) {
+        const isMastered = masteredSet.has(currentWord.id);
+        const badge = document.getElementById("fcStatusBadge");
+        if (isMastered) {
+          badge.textContent = "Đã thuộc bài ✅";
+          badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
+        } else {
+          badge.textContent = "Chưa thuộc bài ❌";
+          badge.className = "text-xs font-bold px-3 py-1 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30";
+        }
+      }
+    }
+
+    function setMasteryStatus(status) {
+      const currentWord = filteredVocabList[currentCardIndex];
+      if (!currentWord) return;
+      if (status) masteredSet.add(currentWord.id);
+      else masteredSet.delete(currentWord.id);
+      saveMasteryData();
+
+      sendToGoogleSheet("Cập nhật thuộc bài", 0, `[Link 4] Thẻ: ${currentWord.en}`);
+      nextCard();
+    }
+
+    function toggleFilterUnmastered() {
+      applyCategoryFilter();
+    }
+
+    function renderFlashcard() {
+      if (filteredVocabList.length === 0) return;
+      const item = filteredVocabList[currentCardIndex];
+      
+      document.getElementById("fcCategory").textContent = item.cat;
+      document.getElementById("fcNumber").textContent = `${currentCardIndex + 1}/${filteredVocabList.length}`;
+      document.getElementById("fcVietnamese").textContent = item.vi;
+      document.getElementById("fcEnglish").textContent = item.en;
+      document.getElementById("fcAltHint").textContent = (item.alt && item.alt.length > 0) ? `Từ đồng nghĩa: ${item.alt.join(", ")}` : "";
+
+      isFlipped = false;
+      document.getElementById("flashcard").classList.remove("rotate-y-180");
+      updateMasteryProgress();
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById("flashcard").classList.toggle("rotate-y-180", isFlipped);
+      if (isFlipped) speakCurrentWord();
+    }
+
+    function nextCard() {
+      if (filteredVocabList.length === 0) return;
+      currentCardIndex = (currentCardIndex + 1) % filteredVocabList.length;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      if (filteredVocabList.length === 0) return;
+      currentCardIndex = (currentCardIndex - 1 + filteredVocabList.length) % filteredVocabList.length;
+      renderFlashcard();
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = 0.85;
+      if (englishVoice) utterance.voice = englishVoice;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakCurrentWord() {
+      const item = filteredVocabList[currentCardIndex];
+      if (item) speakText(item.en);
+    }
+
+    // MULTIPLE CHOICE QUIZ
+    function startQuizRound() {
+      quizActive = true;
+      quizScore = 0;
+      quizStreak = 0;
+      document.getElementById("quizScore").textContent = "0";
+      document.getElementById("quizStreak").textContent = "🔥 0";
+      nextQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      clearInterval(quizTimer);
+      quizTimeLeft = 12;
+      document.getElementById("quizTimer").textContent = `${quizTimeLeft}s`;
+
+      const currentPool = (selectedCategory === "all") ? vocabData : vocabData.filter(w => w.cat === selectedCategory);
+      currentQuizWord = currentPool[Math.floor(Math.random() * currentPool.length)];
+      document.getElementById("quizQuestion").textContent = currentQuizWord.vi;
+      document.getElementById("quizCategory").textContent = currentQuizWord.cat;
+
+      let options = [currentQuizWord.en];
+      while (options.length < 4) {
+        let randomWord = vocabData[Math.floor(Math.random() * vocabData.length)].en;
+        if (!options.includes(randomWord)) options.push(randomWord);
+      }
+      options.sort(() => Math.random() - 0.5);
+
+      const optionsContainer = document.getElementById("quizOptions");
+      optionsContainer.innerHTML = "";
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "w-full py-3.5 px-4 bg-slate-900 border border-slate-800 rounded-xl text-amber-400 font-extrabold text-sm hover:bg-slate-800 active:scale-95 transition flex items-center justify-between";
+        btn.innerHTML = `<span>${opt}</span> <i class="fa-solid fa-chevron-right text-xs text-slate-600"></i>`;
+        btn.onclick = () => handleQuizAnswer(opt);
+        optionsContainer.appendChild(btn);
+      });
+
+      quizTimer = setInterval(() => {
+        quizTimeLeft--;
+        document.getElementById("quizTimer").textContent = `${quizTimeLeft}s`;
+        if (quizTimeLeft <= 0) {
+          clearInterval(quizTimer);
+          quizStreak = 0;
+          document.getElementById("quizStreak").textContent = "🔥 0";
+          nextQuizQuestion();
+        }
+      }, 1000);
+    }
+
+    function handleQuizAnswer(selected) {
+      clearInterval(quizTimer);
+      if (selected === currentQuizWord.en) {
+        quizStreak++;
+        const points = 100 + (quizStreak * 20);
+        quizScore += points;
+        document.getElementById("quizScore").textContent = quizScore;
+        document.getElementById("quizStreak").textContent = `🔥 ${quizStreak}`;
+        
+        saveHighScore(quizScore);
+        masteredSet.add(currentQuizWord.id);
+        saveMasteryData();
+        confetti({ particleCount: 30, spread: 60, origin: { y: 0.8 } });
+
+        sendToGoogleSheet("Trả lời Trắc nghiệm Đúng", quizScore, "[Link 4] Trắc nghiệm");
+      } else {
+        quizStreak = 0;
+        document.getElementById("quizStreak").textContent = "🔥 0";
+      }
+      nextQuizQuestion();
+    }
+
+    // TYPING CHALLENGE
+    function startTypingRound() {
+      typingActive = true;
+      typingScore = 0;
+      typingStreak = 0;
+      document.getElementById("typingScore").textContent = "0";
+      document.getElementById("typingStreak").textContent = "🔥 0";
+      nextTypingQuestion();
+    }
+
+    function nextTypingQuestion() {
+      clearInterval(typingTimer);
+      typingTimeLeft = 20;
+      document.getElementById("typingTimer").textContent = `${typingTimeLeft}s`;
+      document.getElementById("typingFeedback").textContent = "";
+      
+      const input = document.getElementById("typingInput");
+      input.value = "";
+      input.focus();
+
+      const currentPool = (selectedCategory === "all") ? vocabData : vocabData.filter(w => w.cat === selectedCategory);
+      currentTypingWord = currentPool[Math.floor(Math.random() * currentPool.length)];
+      document.getElementById("typingQuestion").textContent = currentTypingWord.vi;
+      document.getElementById("typingCategory").textContent = currentTypingWord.cat;
+      
+      const cleanLen = currentTypingWord.en.replace(/\s+/g, '').length;
+      document.getElementById("typingLengthHint").textContent = `Gợi ý: ${cleanLen} chữ cái (Bắt đầu bằng "${currentTypingWord.en[0].toUpperCase()}...")`;
+
+      typingTimer = setInterval(() => {
+        typingTimeLeft--;
+        document.getElementById("typingTimer").textContent = `${typingTimeLeft}s`;
+        if (typingTimeLeft <= 0) {
+          clearInterval(typingTimer);
+          typingStreak = 0;
+          document.getElementById("typingStreak").textContent = "🔥 0";
+          document.getElementById("typingFeedback").textContent = `⏰ Hết giờ! Đáp án đúng: ${currentTypingWord.en}`;
+          document.getElementById("typingFeedback").className = "text-xs font-bold text-rose-400 min-h-[20px]";
+          setTimeout(nextTypingQuestion, 2000);
+        }
+      }, 1000);
+    }
+
+    function speakTypingHint() {
+      if (currentTypingWord) speakText(currentTypingWord.en);
+    }
+
+    function checkTypingAnswer() {
+      if (!typingActive || !currentTypingWord) return;
+      clearInterval(typingTimer);
+
+      const userAns = document.getElementById("typingInput").value.trim().toLowerCase();
+      const targetAns = currentTypingWord.en.trim().toLowerCase();
+      const altList = (currentTypingWord.alt || []).map(a => a.trim().toLowerCase());
+
+      const feedback = document.getElementById("typingFeedback");
+      const card = document.getElementById("typingCardContainer");
+
+      if (userAns === targetAns || altList.includes(userAns)) {
+        typingStreak++;
+        const points = 150 + (typingStreak * 30);
+        typingScore += points;
+        document.getElementById("typingScore").textContent = typingScore;
+        document.getElementById("typingStreak").textContent = `🔥 ${typingStreak}`;
+
+        feedback.textContent = `🎉 Chính xác! (+${points} điểm)`;
+        feedback.className = "text-xs font-bold text-emerald-400 min-h-[20px]";
+        
+        speakText(currentTypingWord.en);
+        saveHighScore(typingScore);
+        masteredSet.add(currentTypingWord.id);
+        saveMasteryData();
+
+        confetti({ particleCount: 35, spread: 70, origin: { y: 0.8 } });
+        sendToGoogleSheet("Gõ từ Đúng", typingScore, "[Link 4] Viết từ");
+        setTimeout(nextTypingQuestion, 1500);
+      } else {
+        typingStreak = 0;
+        document.getElementById("typingStreak").textContent = "🔥 0";
+        feedback.textContent = `❌ Sai rồi! Đáp án đúng là: "${currentTypingWord.en}"`;
+        feedback.className = "text-xs font-bold text-rose-400 min-h-[20px]";
+
+        card.classList.add("shake");
+        setTimeout(() => card.classList.remove("shake"), 400);
+        setTimeout(nextTypingQuestion, 2500);
+      }
+    }
+
+    function skipTypingQuestion() {
+      clearInterval(typingTimer);
+      typingStreak = 0;
+      document.getElementById("typingStreak").textContent = "🔥 0";
+      document.getElementById("typingFeedback").textContent = `Đã bỏ qua! Đáp án: ${currentTypingWord.en}`;
+      document.getElementById("typingFeedback").className = "text-xs font-bold text-amber-400 min-h-[20px]";
+      setTimeout(nextTypingQuestion, 1500);
+    }
+
+    function saveHighScore(score) {
+      if (!currentStudent) return;
+      let scores = JSON.parse(localStorage.getItem(KEY_SCORES) || "[]");
+      const existing = scores.find(s => s.name === currentStudent.name && s.sClass === currentStudent.sClass);
+      
+      if (existing) {
+        if (score > existing.score) existing.score = score;
+      } else {
+        scores.push({ name: currentStudent.name, sClass: currentStudent.sClass, score: score });
+      }
+      
+      localStorage.setItem(KEY_SCORES, JSON.stringify(scores));
+      renderLeaderboard(scores);
+    }
+
+    function filterDictCategory(cat) {
+      currentDictCatFilter = cat;
+      document.querySelectorAll(".dict-cat-btn").forEach(btn => {
+        btn.className = "dict-cat-btn bg-slate-900 text-slate-300 font-bold px-3 py-1.5 rounded-lg border border-slate-800 whitespace-nowrap";
+      });
+      event.target.className = "dict-cat-btn active bg-amber-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg whitespace-nowrap";
+      renderDictList();
+    }
+
+    function renderDictList() {
+      const search = document.getElementById("dictSearch").value.toLowerCase();
+      const container = document.getElementById("dictListContainer");
+      container.innerHTML = "";
+
+      let pool = (selectedCategory === "all") ? vocabData : vocabData.filter(w => w.cat === selectedCategory);
+
+      pool.forEach(item => {
+        const isMastered = masteredSet.has(item.id);
+        if (currentDictCatFilter === "mastered" && !isMastered) return;
+        if (currentDictCatFilter === "unmastered" && isMastered) return;
+        const altStr = (item.alt || []).join(" ").toLowerCase();
+        if (search && !item.vi.toLowerCase().includes(search) && !item.en.toLowerCase().includes(search) && !altStr.includes(search)) return;
+
+        const card = document.createElement("div");
+        card.className = "bg-slate-900 border border-slate-800/80 rounded-xl p-3 flex items-center justify-between gap-2";
+        card.innerHTML = `
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-extrabold text-white text-sm">${item.vi}</span>
+              <span class="text-[11px] font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">${item.en}</span>
+              <button onclick="speakText('${item.en.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-amber-400 text-xs px-1" title="Nghe phát âm">
+                <i class="fa-solid fa-volume-high"></i>
+              </button>
+            </div>
+            <div class="text-[10px] text-slate-500 mt-0.5">${item.cat}</div>
+          </div>
+          <button onclick="toggleDictMastery(${item.id})" class="px-3 py-1.5 rounded-lg font-bold text-xs whitespace-nowrap transition flex items-center gap-1 ${
+            isMastered 
+              ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' 
+              : 'bg-slate-800 text-slate-400 border border-slate-700'
+          }">
+            ${isMastered ? '<i class="fa-solid fa-check"></i> Đã thuộc' : '+ Đánh dấu'}
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleDictMastery(id) {
+      if (masteredSet.has(id)) masteredSet.delete(id);
+      else masteredSet.add(id);
+      saveMasteryData();
+      renderDictList();
+    }
+
+    function renderLeaderboard(scoresData) {
+      const scores = scoresData || JSON.parse(localStorage.getItem(KEY_SCORES) || "[]");
+      scores.sort((a, b) => b.score - a.score);
+
+      const container = document.getElementById("leaderboardList");
+      container.innerHTML = "";
+
+      if (scores.length === 0) {
+        container.innerHTML = `<div class="text-center text-xs text-slate-500 py-4">Chưa có điểm thi đấu. Hãy thử sức ngay!</div>`;
+        return;
+      }
+
+      scores.forEach((s, idx) => {
+        let badge = `<span class="w-6 h-6 rounded-full bg-slate-800 text-slate-400 text-xs font-bold flex items-center justify-center">${idx + 1}</span>`;
+        if (idx === 0) badge = `<span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 text-xs font-black flex items-center justify-center">🥇</span>`;
+        if (idx === 1) badge = `<span class="w-6 h-6 rounded-full bg-slate-300 text-slate-950 text-xs font-black flex items-center justify-center">🥈</span>`;
+        if (idx === 2) badge = `<span class="w-6 h-6 rounded-full bg-orange-600 text-white text-xs font-black flex items-center justify-center">🥉</span>`;
+
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between p-2.5 bg-slate-800/50 rounded-xl border border-slate-700/50";
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            ${badge}
+            <div>
+              <div class="text-xs font-bold text-white">${s.name}</div>
+              <div class="text-[10px] text-slate-400">${s.sClass}</div>
+            </div>
+          </div>
+          <div class="text-sm font-black text-amber-400">${s.score} pt</div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // TEACHER ADMIN FUNCTIONS (PIN: 9999)
+    function openTeacherAdmin() {
+      document.getElementById("teacherModal").classList.remove("hidden");
+    }
+
+    function closeTeacherAdmin() {
+      document.getElementById("teacherModal").classList.add("hidden");
+    }
+
+    function verifyTeacherPin() {
+      const pin = document.getElementById("teacherPinInput").value.trim();
+      if (pin === "9999") {
+        document.getElementById("teacherPinContainer").classList.add("hidden");
+        document.getElementById("teacherContent").classList.remove("hidden");
+        
+        const scores = JSON.parse(localStorage.getItem(KEY_SCORES) || "[]");
+        document.getElementById("teacherTotalStudents").textContent = `${scores.length} học sinh`;
+        
+        const sheetBtn = document.getElementById("btnOpenGoogleSheet");
+        sheetBtn.href = GOOGLE_SHEET_VIEW_LINK;
+      } else {
+        alert("Mã PIN không chính xác!");
+      }
+    }
+
+    function clearAllDataPrompt() {
+      if (confirm("Bạn có chắc chắn muốn xóa bộ nhớ đệm trên máy này không?")) {
+        localStorage.clear();
+        alert("Đã xóa xong!");
+        location.reload();
+      }
+    }
+
+    // THI ĐUA 2 ĐỘI (dùng trên lớp, chiếu máy chiếu)
+    let teamActive = false, teamScores = { A: 0, B: 0 }, currentTeamWord = null, teamCount = 0, teamDeck = [];
+    function nextTeamWord() {
+      teamActive = true;
+      const pool = (selectedCategory === "all") ? vocabData : vocabData.filter(w => w.cat === selectedCategory);
+      if (teamDeck.length === 0 || teamDeck.some(w => !pool.includes(w))) teamDeck = [...pool].sort(() => Math.random() - 0.5);
+      currentTeamWord = teamDeck.pop();
+      teamCount++;
+      document.getElementById("teamQuestion").textContent = currentTeamWord.vi;
+      document.getElementById("teamCategory").textContent = currentTeamWord.cat;
+      document.getElementById("teamCounter").textContent = `Từ ${teamCount}`;
+      const ans = document.getElementById("teamAnswer");
+      ans.textContent = currentTeamWord.en + ((currentTeamWord.alt && currentTeamWord.alt.length) ? ` / ${currentTeamWord.alt[0]}` : "");
+      ans.classList.add("invisible");
+      document.getElementById("teamSpellHint").textContent = "";
+    }
+    function showTeamHint() {
+      if (!currentTeamWord) return;
+      const w = currentTeamWord.en;
+      document.getElementById("teamSpellHint").textContent = w.split("").map((c, i) => (i === 0 || c === " " || c === "'" || c === ".") ? c : "_").join("");
+    }
+    function revealTeamAnswer() {
+      if (!currentTeamWord) return;
+      document.getElementById("teamAnswer").classList.remove("invisible");
+      speakText(currentTeamWord.en);
+    }
+    function addTeamPoint(team) {
+      teamScores[team]++;
+      document.getElementById(`teamScore${team}`).textContent = teamScores[team];
+      if (window.confetti) confetti({ particleCount: 40, spread: 70, origin: { x: team === "A" ? 0.25 : 0.75, y: 0.3 } });
+    }
+    function resetTeamScores() {
+      teamScores = { A: 0, B: 0 };
+      document.getElementById("teamScoreA").textContent = "0";
+      document.getElementById("teamScoreB").textContent = "0";
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll(".nav-btn").forEach(el => {
+        el.classList.remove("text-amber-400");
+        el.classList.add("text-slate-400");
+      });
+
+      document.getElementById(`tab-${tab}`).classList.remove("hidden");
+      document.getElementById(`nav-${tab}`).classList.remove("text-slate-400");
+      document.getElementById(`nav-${tab}`).classList.add("text-amber-400");
+
+      if (tab === "quiz" && !quizActive) startQuizRound();
+      if (tab === "typing" && !typingActive) startTypingRound();
+      if (tab === "team" && !teamActive) nextTeamWord();
+    }
+  </script>
+</body>
+</html>
