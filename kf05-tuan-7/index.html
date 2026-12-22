@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>KF05 Flyers – Game Tuần 7: Ôn 2: 15 từ hay viết sai nhất cả khóa + Ôn 3: 15 từ khó đọc nhất cả khóa</title>
+  <title>KF05 Flyers – Game Tuần 7: Ôn 2: 15 từ hay viết sai nhất cả khóa + Ôn lại: Mục 17 Work/Job (2)</title>
   
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -68,7 +68,7 @@
       <div class="flex items-center space-x-2">
         <div class="bg-slate-800/80 border border-slate-700/50 rounded-lg px-2.5 py-1 text-center">
           <div class="text-[10px] text-slate-400 uppercase font-bold">Đã thuộc</div>
-          <div id="headerMasteredCount" class="text-xs font-black text-emerald-400">0/70</div>
+          <div id="headerMasteredCount" class="text-xs font-black text-emerald-400">0/75</div>
         </div>
         <button onclick="openTeacherAdmin()" class="bg-amber-500/10 border border-amber-500/30 text-amber-400 p-2 rounded-lg hover:bg-amber-500/20 active:scale-95 transition" title="Góc Giáo Viên">
           <i class="fa-solid fa-user-gear text-sm"></i>
@@ -101,9 +101,9 @@
 
     <!-- CATEGORY FILTER SELECTOR (TUẦN 7) -->
     <div class="flex gap-1.5 overflow-x-auto pb-3 custom-scrollbar text-xs font-bold">
-      <button onclick="selectMainCategory('all')" id="catbtn-all" class="cat-filter-btn active bg-amber-500 text-slate-950 px-3 py-1.5 rounded-xl whitespace-nowrap shadow-sm">Tất cả (70)</button>
+      <button onclick="selectMainCategory('all')" id="catbtn-all" class="cat-filter-btn active bg-amber-500 text-slate-950 px-3 py-1.5 rounded-xl whitespace-nowrap shadow-sm">Tất cả (75)</button>
       <button onclick="selectMainCategory('Buổi 13')" id="catbtn-0" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">📘 Buổi 13 (03/02)</button>
-      <button onclick="selectMainCategory('Buổi 14')" id="catbtn-1" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">📗 Buổi 14 (08/02)</button>
+      <button onclick="selectMainCategory('Buổi 14')" id="catbtn-1" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">📗 Buổi 14 (15/02)</button>
       <button onclick="selectMainCategory('Ôn tuần trước')" id="catbtn-2" class="cat-filter-btn bg-slate-900 text-slate-300 border border-slate-800 px-3 py-1.5 rounded-xl whitespace-nowrap">🔁 Ôn tuần trước</button>
     </div>
 
@@ -126,7 +126,7 @@
           <div class="absolute inset-0 bg-gradient-to-b from-slate-900 to-slate-800 border-2 border-slate-700/80 rounded-3xl p-6 flex flex-col justify-between items-center backface-hidden">
             <div class="w-full flex justify-between items-center text-xs font-bold text-slate-400">
               <span id="fcCategory" class="bg-slate-800 px-3 py-1 rounded-full border border-slate-700">Chủ đề</span>
-              <span id="fcNumber">1/70</span>
+              <span id="fcNumber">1/75</span>
             </div>
             <div class="text-center my-auto px-2">
               <div class="text-xs font-bold text-amber-400 uppercase tracking-widest mb-1">Tiếng Việt</div>
@@ -421,7 +421,7 @@
     // 2. LINK FILE GOOGLE SHEET GỐC (Giáo viên mở xem bảng điểm)
     const GOOGLE_SHEET_VIEW_LINK = "https://docs.google.com/spreadsheets/d/11qD0PBgEgXQAMYKytACQI5nHUAIBxz7x_Fksoh5wSUE/edit";
 
-    // TUẦN 7: 70 TỪ
+    // TUẦN 7: 75 TỪ
     const vocabData = [
       {"id":1,"vi":"yêu thích","en":"favourite","cat":"Buổi 13"},
       {"id":2,"vi":"sự khác nhau","en":"difference","cat":"Buổi 13"},
@@ -438,61 +438,66 @@
       {"id":13,"vi":"thư ký","en":"secretary","cat":"Buổi 13"},
       {"id":14,"vi":"địa chỉ","en":"address","cat":"Buổi 13"},
       {"id":15,"vi":"nhà báo","en":"journalist","cat":"Buổi 13"},
-      {"id":16,"vi":"cái, vật","en":"thing","cat":"Buổi 14"},
-      {"id":17,"vi":"hình tam giác","en":"triangle","cat":"Buổi 14"},
-      {"id":18,"vi":"máy móc","en":"machine","cat":"Buổi 14"},
-      {"id":19,"vi":"kho báu","en":"treasure","cat":"Buổi 14"},
-      {"id":20,"vi":"khổng lồ","en":"enormous","cat":"Buổi 14"},
-      {"id":21,"vi":"thế kỷ","en":"century","cat":"Buổi 14"},
-      {"id":22,"vi":"nhà hát","en":"theatre","cat":"Buổi 14"},
-      {"id":23,"vi":"lính cứu hỏa","en":"firefighter","cat":"Buổi 14"},
-      {"id":24,"vi":"ngũ cốc","en":"cereal","cat":"Buổi 14"},
-      {"id":25,"vi":"lâu đài","en":"castle","cat":"Buổi 14"},
-      {"id":26,"vi":"đau răng","en":"toothache","cat":"Buổi 14"},
-      {"id":27,"vi":"môn khoa học","en":"science","cat":"Buổi 14"},
-      {"id":28,"vi":"thời tiết","en":"weather","cat":"Buổi 14"},
-      {"id":29,"vi":"kỹ sư","en":"engineer","cat":"Buổi 14"},
-      {"id":30,"vi":"thường thường","en":"usually","cat":"Buổi 14"},
-      {"id":31,"vi":"gọn gàng","en":"tidy","cat":"Ôn tuần trước"},
-      {"id":32,"vi":"bừa bộn","en":"untidy","cat":"Ôn tuần trước"},
-      {"id":33,"vi":"ồn ào","en":"noisy","cat":"Ôn tuần trước"},
-      {"id":34,"vi":"yên tĩnh","en":"quiet","cat":"Ôn tuần trước"},
-      {"id":35,"vi":"to, ồn","en":"loud","cat":"Ôn tuần trước"},
-      {"id":36,"vi":"mềm","en":"soft","cat":"Ôn tuần trước"},
-      {"id":37,"vi":"ướt","en":"wet","cat":"Ôn tuần trước"},
-      {"id":38,"vi":"khô","en":"dry","cat":"Ôn tuần trước"},
-      {"id":39,"vi":"sớm","en":"early","cat":"Ôn tuần trước"},
-      {"id":40,"vi":"muộn, trễ","en":"late","cat":"Ôn tuần trước"},
-      {"id":41,"vi":"đau","en":"sore","cat":"Ôn tuần trước"},
-      {"id":42,"vi":"chắc chắn","en":"sure","cat":"Ôn tuần trước"},
-      {"id":43,"vi":"sẵn sàng","en":"ready","cat":"Ôn tuần trước"},
-      {"id":44,"vi":"giống nhau","en":"same","cat":"Ôn tuần trước"},
-      {"id":45,"vi":"một vài","en":"several","cat":"Ôn tuần trước"},
-      {"id":46,"vi":"đủ","en":"enough","cat":"Ôn tuần trước"},
-      {"id":47,"vi":"bị mất, còn thiếu","en":"missing","cat":"Ôn tuần trước"},
-      {"id":48,"vi":"kim loại","en":"metal","cat":"Ôn tuần trước"},
-      {"id":49,"vi":"tốt → tốt hơn → tốt nhất (good → ?)","en":"better","cat":"Ôn tuần trước"},
-      {"id":50,"vi":"tệ → tệ hơn → tệ nhất (bad → ?)","en":"worse","cat":"Ôn tuần trước"},
-      {"id":51,"vi":"xe cứu thương","en":"ambulance","cat":"Ôn tuần trước"},
-      {"id":52,"vi":"từ điển","en":"dictionary","cat":"Ôn tuần trước"},
-      {"id":53,"vi":"phong bì","en":"envelope","cat":"Ôn tuần trước"},
-      {"id":54,"vi":"cái kéo","en":"scissors","cat":"Ôn tuần trước"},
-      {"id":55,"vi":"con tem","en":"stamp","cat":"Ôn tuần trước"},
-      {"id":56,"vi":"đèn pin","en":"torch","cat":"Ôn tuần trước"},
-      {"id":57,"vi":"cái ô","en":"umbrella","cat":"Ôn tuần trước"},
-      {"id":58,"vi":"thuốc","en":"medicine","cat":"Ôn tuần trước"},
-      {"id":59,"vi":"bảo tàng","en":"museum","cat":"Ôn tuần trước"},
-      {"id":60,"vi":"nhà hàng","en":"restaurant","cat":"Ôn tuần trước"},
-      {"id":61,"vi":"nhà hát","en":"theatre","cat":"Ôn tuần trước"},
-      {"id":62,"vi":"trường đại học","en":"university","cat":"Ôn tuần trước"},
-      {"id":63,"vi":"tạp chí","en":"magazine","cat":"Ôn tuần trước"},
-      {"id":64,"vi":"keo dán","en":"glue","cat":"Ôn tuần trước"},
-      {"id":65,"vi":"len","en":"wool","cat":"Ôn tuần trước"},
-      {"id":66,"vi":"xe trượt tuyết","en":"sledge","cat":"Ôn tuần trước"},
-      {"id":67,"vi":"ngũ cốc","en":"cereal","cat":"Ôn tuần trước"},
-      {"id":68,"vi":"đồng phục","en":"uniform","cat":"Ôn tuần trước"},
-      {"id":69,"vi":"thế kỷ","en":"century","cat":"Ôn tuần trước"},
-      {"id":70,"vi":"hiệu thuốc / dược sĩ","en":"chemist","cat":"Ôn tuần trước"}
+      {"id":16,"vi":"cầu thủ bóng đá","en":"footballer","cat":"Buổi 14"},
+      {"id":17,"vi":"nhà báo","en":"journalist","cat":"Buổi 14"},
+      {"id":18,"vi":"quản lý","en":"manager","cat":"Buổi 14"},
+      {"id":19,"vi":"thợ cơ khí","en":"mechanic","cat":"Buổi 14"},
+      {"id":20,"vi":"y tá","en":"nurse","cat":"Buổi 14"},
+      {"id":21,"vi":"họa sĩ, thợ sơn","en":"painter","cat":"Buổi 14"},
+      {"id":22,"vi":"nhiếp ảnh gia","en":"photographer","cat":"Buổi 14"},
+      {"id":23,"vi":"phi công","en":"pilot","cat":"Buổi 14"},
+      {"id":24,"vi":"cướp biển","en":"pirate","cat":"Buổi 14"},
+      {"id":25,"vi":"cảnh sát","en":"police officer","cat":"Buổi 14"},
+      {"id":26,"vi":"ngôi sao điện ảnh","en":"film star","cat":"Buổi 14"},
+      {"id":27,"vi":"nữ hoàng","en":"queen","cat":"Buổi 14"},
+      {"id":28,"vi":"thư ký","en":"secretary","cat":"Buổi 14"},
+      {"id":29,"vi":"ca sĩ","en":"singer","cat":"Buổi 14"},
+      {"id":30,"vi":"nam phục vụ","en":"waiter","cat":"Buổi 14"},
+      {"id":31,"vi":"nữ phục vụ","en":"waitress","cat":"Buổi 14"},
+      {"id":32,"vi":"cuộc họp, gặp gỡ","en":"meeting","cat":"Buổi 14"},
+      {"id":33,"vi":"tin tức","en":"news","cat":"Buổi 14"},
+      {"id":34,"vi":"báo","en":"newspaper","cat":"Buổi 14"},
+      {"id":35,"vi":"văn phòng","en":"office","cat":"Buổi 14"},
+      {"id":36,"vi":"gọn gàng","en":"tidy","cat":"Ôn tuần trước"},
+      {"id":37,"vi":"bừa bộn","en":"untidy","cat":"Ôn tuần trước"},
+      {"id":38,"vi":"ồn ào","en":"noisy","cat":"Ôn tuần trước"},
+      {"id":39,"vi":"yên tĩnh","en":"quiet","cat":"Ôn tuần trước"},
+      {"id":40,"vi":"to, ồn","en":"loud","cat":"Ôn tuần trước"},
+      {"id":41,"vi":"mềm","en":"soft","cat":"Ôn tuần trước"},
+      {"id":42,"vi":"ướt","en":"wet","cat":"Ôn tuần trước"},
+      {"id":43,"vi":"khô","en":"dry","cat":"Ôn tuần trước"},
+      {"id":44,"vi":"sớm","en":"early","cat":"Ôn tuần trước"},
+      {"id":45,"vi":"muộn, trễ","en":"late","cat":"Ôn tuần trước"},
+      {"id":46,"vi":"đau","en":"sore","cat":"Ôn tuần trước"},
+      {"id":47,"vi":"chắc chắn","en":"sure","cat":"Ôn tuần trước"},
+      {"id":48,"vi":"sẵn sàng","en":"ready","cat":"Ôn tuần trước"},
+      {"id":49,"vi":"giống nhau","en":"same","cat":"Ôn tuần trước"},
+      {"id":50,"vi":"một vài","en":"several","cat":"Ôn tuần trước"},
+      {"id":51,"vi":"đủ","en":"enough","cat":"Ôn tuần trước"},
+      {"id":52,"vi":"bị mất, còn thiếu","en":"missing","cat":"Ôn tuần trước"},
+      {"id":53,"vi":"kim loại","en":"metal","cat":"Ôn tuần trước"},
+      {"id":54,"vi":"tốt → tốt hơn → tốt nhất (good → ?)","en":"better","cat":"Ôn tuần trước"},
+      {"id":55,"vi":"tệ → tệ hơn → tệ nhất (bad → ?)","en":"worse","cat":"Ôn tuần trước"},
+      {"id":56,"vi":"xe cứu thương","en":"ambulance","cat":"Ôn tuần trước"},
+      {"id":57,"vi":"từ điển","en":"dictionary","cat":"Ôn tuần trước"},
+      {"id":58,"vi":"phong bì","en":"envelope","cat":"Ôn tuần trước"},
+      {"id":59,"vi":"cái kéo","en":"scissors","cat":"Ôn tuần trước"},
+      {"id":60,"vi":"con tem","en":"stamp","cat":"Ôn tuần trước"},
+      {"id":61,"vi":"đèn pin","en":"torch","cat":"Ôn tuần trước"},
+      {"id":62,"vi":"cái ô","en":"umbrella","cat":"Ôn tuần trước"},
+      {"id":63,"vi":"thuốc","en":"medicine","cat":"Ôn tuần trước"},
+      {"id":64,"vi":"bảo tàng","en":"museum","cat":"Ôn tuần trước"},
+      {"id":65,"vi":"nhà hàng","en":"restaurant","cat":"Ôn tuần trước"},
+      {"id":66,"vi":"nhà hát","en":"theatre","cat":"Ôn tuần trước"},
+      {"id":67,"vi":"trường đại học","en":"university","cat":"Ôn tuần trước"},
+      {"id":68,"vi":"tạp chí","en":"magazine","cat":"Ôn tuần trước"},
+      {"id":69,"vi":"keo dán","en":"glue","cat":"Ôn tuần trước"},
+      {"id":70,"vi":"len","en":"wool","cat":"Ôn tuần trước"},
+      {"id":71,"vi":"xe trượt tuyết","en":"sledge","cat":"Ôn tuần trước"},
+      {"id":72,"vi":"ngũ cốc","en":"cereal","cat":"Ôn tuần trước"},
+      {"id":73,"vi":"đồng phục","en":"uniform","cat":"Ôn tuần trước"},
+      {"id":74,"vi":"thế kỷ","en":"century","cat":"Ôn tuần trước"},
+      {"id":75,"vi":"hiệu thuốc / dược sĩ","en":"chemist","cat":"Ôn tuần trước"}
     ];
 
     let currentStudent = null;
