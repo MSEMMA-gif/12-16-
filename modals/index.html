@@ -315,12 +315,8 @@ const TEST = [
     "q": "You {0} touch wires with wet hands. (cấm)",
     "a": [
      [
-      "mustn't"
-     ],
-     [
-      "must not"
-     ],
-     [
+      "mustn't",
+      "must not",
       "mustnt"
      ]
     ],
@@ -331,10 +327,11 @@ const TEST = [
     "q": "It’s Sunday. You don’t {0} to get up early.",
     "a": [
      [
-      "have"
+      "have",
+      "need"
      ]
     ],
-    "ex": "don’t <b>have</b> to = không cần."
+    "ex": "don’t <b>have</b> to (hoặc don’t need to) = không cần."
    },
    {
     "n": 13,
@@ -351,22 +348,18 @@ const TEST = [
     "q": "The man {0} lives next door is a doctor.",
     "a": [
      [
-      "who"
-     ],
-     [
+      "who",
       "that"
      ]
     ],
-    "ex": "Người → <b>who</b>."
+    "ex": "Người → <b>who</b> (that cũng đúng)."
    },
    {
     "n": 15,
     "q": "This is the phone {0} I bought yesterday.",
     "a": [
      [
-      "which"
-     ],
-     [
+      "which",
       "that"
      ]
     ],
@@ -428,12 +421,8 @@ const TEST = [
     "q": "You (should / not / eat) {0} too much candy.",
     "a": [
      [
-      "shouldn't eat"
-     ],
-     [
-      "should not eat"
-     ],
-     [
+      "shouldn't eat",
+      "should not eat",
       "shouldnt eat"
      ]
     ],
@@ -444,12 +433,8 @@ const TEST = [
     "q": "My grandma (not / can / use) {0} a computer when she was young.",
     "a": [
      [
-      "couldn't use"
-     ],
-     [
-      "could not use"
-     ],
-     [
+      "couldn't use",
+      "could not use",
       "couldnt use"
      ]
     ],
@@ -470,22 +455,19 @@ const TEST = [
     "q": "She (not / have to / go) {0} to school on Sunday.",
     "a": [
      [
-      "doesn't have to go"
-     ],
-     [
-      "does not have to go"
+      "doesn't have to go",
+      "does not have to go",
+      "doesnt have to go"
      ]
     ],
     "ex": "She → <b>doesn’t have to go</b>."
    },
    {
     "n": 24,
-    "q": "Doctor Who is a man {0} travels through time.",
+    "q": "Doctor Who is a man {0} travels through time. (who / which)",
     "a": [
      [
-      "who"
-     ],
-     [
+      "who",
       "that"
      ]
     ],
@@ -496,7 +478,7 @@ const TEST = [
  {
   "id": "IV",
   "title": "Mission 4: Name it",
-  "vi": "Câu này mang nghĩa gì? Ghi P (phải), C (cấm), KC (không cần) hoặc N (nên).",
+  "vi": "Câu này mang nghĩa gì? Ghi P (phải), C (cấm), KC (không cần) hoặc N (nên / không nên).",
   "pts": 0.25,
   "color": "#2dd4bf",
   "emoji": "🚦",
@@ -611,7 +593,7 @@ const TEST = [
  {
   "id": "V",
   "title": "Mission 5: Fix the formula",
-  "vi": "Bấm vào phần SAI (A, B, C hoặc D) rồi gõ cách sửa",
+  "vi": "Bấm vào phần SAI (A, B, C hoặc D) rồi gõ cách sửa. Nếu thừa từ, gõ: bỏ …",
   "pts": 0.5,
   "color": "#38bdf8",
   "emoji": "🛠️",
@@ -676,15 +658,16 @@ const TEST = [
     "a": "B",
     "fix": [
      "bỏ to",
-     "bo to",
-     "(bỏ to)",
-     "-",
+     "bỏ",
      "xoá to",
      "xóa to",
+     "bỏ chữ to",
      "delete",
-     "go"
+     "go",
+     "should go",
+     "should go to bed"
     ],
-    "ex": "B → bỏ <b>to</b>. should + V nguyên mẫu."
+    "ex": "B → bỏ <b>to</b>. should + V nguyên mẫu: You should go to bed early."
    },
    {
     "n": 35,
@@ -744,9 +727,10 @@ const TEST = [
     ],
     "a": "A",
     "fix": [
-     "who"
+     "who",
+     "that"
     ],
-    "ex": "A → <b>who</b>. Người dùng who."
+    "ex": "A → <b>who</b> (that cũng đúng). Người không dùng which."
    }
   ]
  }
@@ -760,7 +744,10 @@ const app=$('#app');
 new MutationObserver(()=>{app.style.animation='none';app.offsetHeight;app.style.animation=''}).observe(app,{childList:true});
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function norm(s){
-  return String(s||'').toLowerCase()
+  s=String(s||'').normalize('NFC');
+  if(/^\s*,\s*$/.test(s))s='phẩy';
+  if(/^\s*[-–—]\s*$/.test(s))s='bỏ';
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
    .replace(/[’‘`´]/g,"'")
    .replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not')
    .replace(/\bwon't\b/g,'will not')
@@ -822,7 +809,7 @@ function goTheory(){topbar(false);scrollTo(0,0);
   ${sec("1. can / could",'#818cf8',"<table><tr><th></th><th>C\u00f4ng th\u1ee9c</th><th>V\u00ed d\u1ee5</th></tr><tr><td>(+)</td><td><b>S + can / could + V (nguy\u00ean m\u1eabu)</b></td><td><i>I can swim. I could swim when I was six.</i></td></tr><tr><td>(\u2013)</td><td><b>S + can\u2019t / couldn\u2019t + V</b></td><td><i>He couldn\u2019t use a computer when he was three.</i></td></tr><tr><td>(?)</td><td><b>Can / Could + S + V?</b></td><td><i>Can I use your computer?</i></td></tr></table><p><b>D\u00f9ng khi n\u00e0o:</b></p><ol><li>Bi\u1ebft l\u00e0m, c\u00f3 kh\u1ea3 n\u0103ng (b\u00e2y gi\u1edd) \u2192 can: <i>I can type fast.</i> (Con g\u00f5 ph\u00edm nhanh.)</li><li>Bi\u1ebft l\u00e0m ng\u00e0y x\u01b0a \u2192 could: <i>I could read when I was five.</i> (H\u1ed3i 5 tu\u1ed5i con \u0111\u00e3 bi\u1ebft \u0111\u1ecdc.)</li><li>Xin ph\u00e9p, cho ph\u00e9p \u2192 can: <i>Can I go out? \u2013 Yes, you can.</i> (Con ra ngo\u00e0i \u0111\u01b0\u1ee3c kh\u00f4ng? \u2013 \u0110\u01b0\u1ee3c.)</li></ol><p><b>D\u1ea5u hi\u1ec7u:</b> when I was \u2026, \u2026 years ago, yesterday \u2192 could.</p><div class=\"tip\">\ud83d\udca1 Can \u2013 b\u00e2y gi\u1edd; could \u2013 ng\u00e0y x\u01b0a.<br><s>He cans swim.</s> \u2717 \u2192 <b>He can swim.</b> \u2713<br><s>I can to play the piano.</s> \u2717 \u2192 <b>I can play the piano.</b> \u2713</div>",true)}
   ${sec("2. must / have to \u00b7 mustn\u2019t \u00b7 don\u2019t have to",'#f472b6',"<table><tr><th></th><th>C\u00f4ng th\u1ee9c</th><th>V\u00ed d\u1ee5</th></tr><tr><td>Ph\u1ea3i</td><td><b>S + must + V  \u00b7  S + have / has to + V</b></td><td><i>You must wear a helmet.</i></td></tr><tr><td>C\u1ea5m</td><td><b>S + mustn\u2019t + V</b></td><td><i>You mustn\u2019t run in the classroom.</i></td></tr><tr><td>Kh\u00f4ng c\u1ea7n</td><td><b>S + don\u2019t / doesn\u2019t have to + V</b></td><td><i>You don\u2019t have to wear a uniform on Sunday.</i></td></tr></table><p><b>D\u00f9ng khi n\u00e0o:</b></p><ol><li>B\u1eaft bu\u1ed9c, lu\u1eadt l\u1ec7 \u2192 must / have to: <i>We have to go to school at 7 a.m.</i> (M\u00ecnh ph\u1ea3i \u0111\u1ebfn tr\u01b0\u1eddng l\u00fac 7 gi\u1edd.)</li><li>C\u1ea5m, kh\u00f4ng \u0111\u01b0\u1ee3c l\u00e0m \u2192 mustn\u2019t: <i>You mustn\u2019t tell anyone your password.</i> (Kh\u00f4ng \u0111\u01b0\u1ee3c n\u00f3i m\u1eadt kh\u1ea9u cho ai.)</li><li>Kh\u00f4ng c\u1ea7n, l\u00e0m hay kh\u00f4ng c\u0169ng \u0111\u01b0\u1ee3c \u2192 don\u2019t have to: <i>It\u2019s Sunday. I don\u2019t have to get up early.</i> (Ch\u1ee7 nh\u1eadt, con kh\u00f4ng c\u1ea7n d\u1eady s\u1edbm.)</li></ol><p><b>D\u1ea5u hi\u1ec7u:</b> n\u1ed9i quy, bi\u1ec3n b\u00e1o, lu\u1eadt \u2192 must / mustn\u2019t; \u201ckh\u00f4ng c\u1ea7n thi\u1ebft\u201d \u2192 don\u2019t have to.</p><div class=\"tip\">\ud83d\udca1 mustn\u2019t = C\u1ea4M! don\u2019t have to = KH\u00d4NG C\u1ea6N.<br><s>He musts go.</s> \u2717 \u2192 <b>He must go.</b> \u2713<br><s>She have to study.</s> \u2717 \u2192 <b>She has to study.</b> \u2713<br><s>It\u2019s Sunday. You mustn\u2019t go to school.</s> \u2717 \u2192 <b>It\u2019s Sunday. You don\u2019t have to go to school.</b> \u2713</div>",false)}
   ${sec("3. should / shouldn\u2019t \u00b7 should hay must?",'#fbbf24',"<table><tr><th></th><th>C\u00f4ng th\u1ee9c</th><th>V\u00ed d\u1ee5</th></tr><tr><td>N\u00ean</td><td><b>S + should + V</b></td><td><i>You should go to bed early.</i></td></tr><tr><td>Kh\u00f4ng n\u00ean</td><td><b>S + shouldn\u2019t + V</b></td><td><i>You shouldn\u2019t eat too much candy.</i></td></tr><tr><td>H\u1ecfi \u00fd ki\u1ebfn</td><td><b>What should I do?  \u00b7  Should I \u2026?</b></td><td><i>What should I do? \u2013 You should see a doctor.</i></td></tr></table><p><b>D\u00f9ng khi n\u00e0o:</b></p><ol><li>Khuy\u00ean b\u1ea1n, m\u1ed9t \u00fd hay \u2192 should: <i>You should recycle old phones.</i> (C\u1eadu n\u00ean t\u00e1i ch\u1ebf \u0111i\u1ec7n tho\u1ea1i c\u0169.)</li><li>Khuy\u00ean kh\u00f4ng n\u00ean \u2192 shouldn\u2019t: <i>You shouldn\u2019t play games for too long.</i> (C\u1eadu kh\u00f4ng n\u00ean ch\u01a1i game qu\u00e1 l\u00e2u.)</li><li>Lu\u1eadt l\u1ec7, nguy hi\u1ec3m \u2192 must / mustn\u2019t (m\u1ea1nh h\u01a1n should): <i>You mustn\u2019t touch wires with wet hands.</i> (Kh\u00f4ng \u0111\u01b0\u1ee3c ch\u1ea1m d\u00e2y \u0111i\u1ec7n khi tay \u01b0\u1edbt.)</li></ol><p><b>D\u1ea5u hi\u1ec7u:</b> b\u1ea1n k\u1ec3 1 v\u1ea5n \u0111\u1ec1 (I\u2019m tired. / My computer is slow.) \u2192 should; bi\u1ec3n b\u00e1o, nguy hi\u1ec3m \u2192 must / mustn\u2019t.</p><div class=\"tip\">\ud83d\udca1 Should l\u00e0 b\u1ea1n khuy\u00ean, must l\u00e0 lu\u1eadt b\u1eaft.<br><s>You should to go.</s> \u2717 \u2192 <b>You should go.</b> \u2713<br><s>He shoulds study.</s> \u2717 \u2192 <b>He should study.</b> \u2713</div>",false)}
-  ${sec("4. who \u00b7 which / that \u00b7 whose",'#2dd4bf',"<table><tr><th></th><th>C\u00f4ng th\u1ee9c</th><th>V\u00ed d\u1ee5</th></tr><tr><td>Ng\u01b0\u1eddi</td><td><b>N (ng\u01b0\u1eddi) + who + V \u2026</b></td><td><i>The Doctor is a man who travels through time.</i></td></tr><tr><td>V\u1eadt</td><td><b>N (v\u1eadt) + which / that + V \u2026</b></td><td><i>It\u2019s a ship which looks like a phone booth.</i></td></tr><tr><td>C\u1ee7a</td><td><b>N + whose + N + V \u2026</b></td><td><i>He\u2019s the boy whose sister is a singer.</i></td></tr></table><p><b>D\u00f9ng khi n\u00e0o:</b></p><ol><li>N\u00f3i th\u00eam v\u1ec1 1 ng\u01b0\u1eddi: <i>My teacher is a woman who loves music.</i> (C\u00f4 gi\u00e1o t\u1edb l\u00e0 ng\u01b0\u1eddi y\u00eau \u00e2m nh\u1ea1c.)</li><li>N\u00f3i th\u00eam v\u1ec1 1 v\u1eadt / con v\u1eadt: <i>This is the phone which I bought yesterday.</i> (\u0110\u00e2y l\u00e0 c\u00e1i \u0111i\u1ec7n tho\u1ea1i t\u1edb mua h\u00f4m qua.)</li><li>N\u00f3i c\u00e1i g\u00ec l\u00e0 C\u1ee6A ai: <i>That\u2019s the girl whose dog is very big.</i> (\u0110\u00f3 l\u00e0 c\u00f4 b\u00e9 c\u00f3 con ch\u00f3 r\u1ea5t to.)</li></ol><p><b>D\u1ea5u hi\u1ec7u:</b> tr\u01b0\u1edbc ch\u1ed7 tr\u1ed1ng l\u00e0 ng\u01b0\u1eddi \u2192 who; l\u00e0 v\u1eadt \u2192 which / that; sau ch\u1ed7 tr\u1ed1ng l\u00e0 danh t\u1eeb (sister, dog) \u2192 whose.</p><div class=\"tip\">\ud83d\udca1 Who \u2013 ng\u01b0\u1eddi, Which \u2013 v\u1eadt, Whose \u2013 c\u1ee7a.<br><s>The man which lives here \u2026</s> \u2717 \u2192 <b>The man who lives here \u2026</b> \u2713<br><s>the girl who her dog is big</s> \u2717 \u2192 <b>the girl whose dog is big</b> \u2713</div>",false)}
+  ${sec("4. who \u00b7 which / that \u00b7 whose",'#2dd4bf',"<table><tr><th></th><th>C\u00f4ng th\u1ee9c</th><th>V\u00ed d\u1ee5</th></tr><tr><td>Ng\u01b0\u1eddi</td><td><b>N (ng\u01b0\u1eddi) + who / that + V \u2026</b></td><td><i>The Doctor is a man who travels through time.</i></td></tr><tr><td>V\u1eadt</td><td><b>N (v\u1eadt) + which / that + V \u2026  \u00b7  N (v\u1eadt) + which / that + S + V \u2026</b></td><td><i>It\u2019s a ship which looks like a phone booth.</i></td></tr><tr><td>C\u1ee7a</td><td><b>N + whose + N + V \u2026</b></td><td><i>He\u2019s the boy whose sister is a singer.</i></td></tr></table><p><b>D\u00f9ng khi n\u00e0o:</b></p><ol><li>N\u00f3i th\u00eam v\u1ec1 1 ng\u01b0\u1eddi: <i>My teacher is a woman who loves music.</i> (C\u00f4 gi\u00e1o t\u1edb l\u00e0 ng\u01b0\u1eddi y\u00eau \u00e2m nh\u1ea1c.)</li><li>N\u00f3i th\u00eam v\u1ec1 1 v\u1eadt / con v\u1eadt: <i>This is the phone which I bought yesterday.</i> (\u0110\u00e2y l\u00e0 c\u00e1i \u0111i\u1ec7n tho\u1ea1i t\u1edb mua h\u00f4m qua.)</li><li>N\u00f3i c\u00e1i g\u00ec l\u00e0 C\u1ee6A ai: <i>That\u2019s the girl whose dog is very big.</i> (\u0110\u00f3 l\u00e0 c\u00f4 b\u00e9 c\u00f3 con ch\u00f3 r\u1ea5t to.)</li></ol><p><b>D\u1ea5u hi\u1ec7u:</b> tr\u01b0\u1edbc ch\u1ed7 tr\u1ed1ng l\u00e0 ng\u01b0\u1eddi \u2192 who / that; l\u00e0 v\u1eadt \u2192 which / that; sau ch\u1ed7 tr\u1ed1ng l\u00e0 danh t\u1eeb (sister, dog) \u2192 whose.</p><div class=\"tip\">\ud83d\udca1 Who \u2013 ng\u01b0\u1eddi, Which \u2013 v\u1eadt, Whose \u2013 c\u1ee7a. That thay \u0111\u01b0\u1ee3c who v\u00e0 which.<br><s>The man which lives here \u2026</s> \u2717 \u2192 <b>The man who lives here \u2026</b> \u2713<br><s>the girl who her dog is big</s> \u2717 \u2192 <b>the girl whose dog is big</b> \u2713</div>",false)}
   </div>
   <div class="nav"><button class="btn b-ghost" onclick="goHome()">← Home</button><button class="btn b-primary" onclick="startTest()">Formula Test →</button></div>`;
 }
@@ -911,7 +898,7 @@ function submitTest(){collect();const {out}=grade();const blank=out.filter(r=>r.
 function showResult(fresh){clearInterval(timerInt);const {out,total}=grade();scrollTo(0,0);topbar(true,'🏆 Kết quả',100);
   const secs=Math.floor(((S.end||Date.now())-(S.start||Date.now()))/1000);$('#timer').textContent='⏱ '+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
   const stars=total>=9?5:total>=8?4:total>=6.5?3:total>=5?2:1;
-  const badge=total>=9?['🏆','Formula Master!','Xuất sắc! Em nắm chắc mọi công thức!']:total>=8?['🥇','Great job!','Rất giỏi! Chỉ còn vài manh mối nhỏ.']:total>=6.5?['🥈','Good work!','Khá lắm! Xem lại các câu sai nhé.']:total>=5?['🥉','Keep going!','Cố lên! Ôn lại Notebook rồi làm lại nhé.']:['🔦','Practice more!','Đừng buồn! Ôn lại Notebook và thử lại nha.'];
+  const badge=total>=9?['🏆','Formula Master!','Xuất sắc! Em nắm chắc mọi công thức!']:total>=8?['🥇','Great job!','Rất giỏi! Chỉ còn vài lỗi nhỏ.']:total>=6.5?['🥈','Good work!','Khá lắm! Xem lại các câu sai nhé.']:total>=5?['🥉','Keep going!','Cố lên! Ôn lại Notebook rồi làm lại nhé.']:['🔦','Practice more!','Đừng buồn! Ôn lại Notebook và thử lại nha.'];
   let h=`<div class="card" style="text-align:center"><span class="badge">${badge[0]}</span>
    <h2 style="font-size:22px;margin-top:4px">${badge[1]}</h2><p class="muted" style="margin:4px 0 0;font-size:15px;color:var(--sub)">${esc(S.name)}</p>
    <div class="ring" id="ring"><div class="v"><b>${fmt(total)}</b><span>trên 10 điểm</span></div></div>

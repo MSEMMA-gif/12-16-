@@ -295,13 +295,9 @@ const TEST = [
     "q": "Bị động = BE + {0}",
     "a": [
      [
-      "V3"
-     ],
-     [
-      "v3"
-     ],
-     [
-      "V3/ed"
+      "V3",
+      "V3/ed",
+      "V3ed"
      ]
     ],
     "ex": "Bị động = be + <b>V3</b>."
@@ -381,7 +377,7 @@ const TEST = [
  {
   "id": "III",
   "title": "Mission 3: Verb power",
-  "vi": "Viết dạng đúng của từ trong ngoặc / chọn từ đúng",
+  "vi": "Viết dạng đúng của động từ trong ngoặc",
   "pts": 0.25,
   "color": "#fbbf24",
   "emoji": "⚡",
@@ -432,10 +428,9 @@ const TEST = [
     "q": "Look at those clouds! It (rain) {0}.",
     "a": [
      [
-      "is going to rain"
-     ],
-     [
-      "'s going to rain"
+      "is going to rain",
+      "'s going to rain",
+      "it's going to rain"
      ]
     ],
     "ex": "dấu hiệu → <b>is going to rain</b>."
@@ -445,23 +440,21 @@ const TEST = [
     "q": "I’m hungry. – I (make) {0} you a sandwich.",
     "a": [
      [
-      "will make"
-     ],
-     [
-      "'ll make"
+      "will make",
+      "'ll make",
+      "I'll make"
      ]
     ],
     "ex": "quyết định ngay → <b>’ll make</b>."
    },
    {
     "n": 23,
-    "q": "I’ve booked a ticket. I (fly) {0} to Da Nang tomorrow.",
+    "q": "I’ve booked a ticket. I (fly) {0} to Da Nang tomorrow. (lịch hẹn đã chốt)",
     "a": [
      [
-      "am flying"
-     ],
-     [
-      "'m flying"
+      "am flying",
+      "'m flying",
+      "I'm flying"
      ]
     ],
     "ex": "hẹn đã chốt → <b>am flying</b>."
@@ -471,10 +464,9 @@ const TEST = [
     "q": "We (visit) {0} Grandma next Sunday. (kế hoạch)",
     "a": [
      [
-      "are going to visit"
-     ],
-     [
-      "'re going to visit"
+      "are going to visit",
+      "'re going to visit",
+      "we're going to visit"
      ]
     ],
     "ex": "kế hoạch → <b>are going to visit</b>."
@@ -591,7 +583,7 @@ const TEST = [
  {
   "id": "V",
   "title": "Mission 5: Fix the formula",
-  "vi": "Bấm vào phần SAI (A, B, C hoặc D) rồi gõ cách sửa",
+  "vi": "Bấm vào phần SAI (A, B, C hoặc D) rồi gõ cách sửa. Nếu thừa từ, gõ: bỏ …",
   "pts": 0.5,
   "color": "#38bdf8",
   "emoji": "🛠️",
@@ -646,9 +638,9 @@ const TEST = [
       "my",
       "C"
      ],
-     " ",
+     " uncle ",
      [
-      "uncle",
+      "last year",
       "D"
      ],
      "."
@@ -657,7 +649,7 @@ const TEST = [
     "fix": [
      "was written"
     ],
-    "ex": "A → <b>was written</b>. Thiếu be."
+    "ex": "A → <b>was written</b>. Thiếu be; last year → was."
    },
    {
     "n": 35,
@@ -687,14 +679,15 @@ const TEST = [
     "a": "B",
     "fix": [
      "bỏ to",
-     "bo to",
-     "(bỏ to)",
-     "-",
+     "bỏ",
      "xoá to",
      "xóa to",
-     "go"
+     "bỏ chữ to",
+     "delete",
+     "go",
+     "will go"
     ],
-    "ex": "B → bỏ <b>to</b>. will + V nguyên mẫu."
+    "ex": "B → bỏ <b>to</b>. will + V nguyên mẫu: I will go."
    },
    {
     "n": 36,
@@ -723,7 +716,12 @@ const TEST = [
     ],
     "a": "B",
     "fix": [
-     "is going to"
+     "is going to",
+     "'s going to",
+     "is going to rain",
+     "'s going to rain",
+     "it's going to",
+     "it's going to rain"
     ],
     "ex": "B → <b>is going to</b>. Thấy dấu hiệu → be going to."
    }
@@ -739,7 +737,10 @@ const app=$('#app');
 new MutationObserver(()=>{app.style.animation='none';app.offsetHeight;app.style.animation=''}).observe(app,{childList:true});
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function norm(s){
-  return String(s||'').toLowerCase()
+  s=String(s||'').normalize('NFC');
+  if(/^\s*,\s*$/.test(s))s='phẩy';
+  if(/^\s*[-–—]\s*$/.test(s))s='bỏ';
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
    .replace(/[’‘`´]/g,"'")
    .replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not')
    .replace(/\bwon't\b/g,'will not')
@@ -798,7 +799,7 @@ function goTheory(){topbar(false);scrollTo(0,0);
   const sec=(t,c,body,open)=>`<details class="acc" ${open?'open':''} style="--c:${c}"><summary><span class="dot"></span>${t}</summary><div class="in">${body}</div></details>`;
   app.innerHTML=`<div class="hero"><div class="logo" style="background:linear-gradient(135deg,#2dd4bf,#818cf8)">📖</div><h1>Formula Notebook</h1><p>Module 10 · Entertainment</p></div>
   <div class="card" style="padding:12px">
-  ${sec("1. C\u00e2u b\u1ecb \u0111\u1ed9ng (hi\u1ec7n t\u1ea1i \u0111\u01a1n v\u00e0 qu\u00e1 kh\u1ee9 \u0111\u01a1n)",'#818cf8',"<table><tr><th></th><th>C\u00f4ng th\u1ee9c</th><th>V\u00ed d\u1ee5</th></tr><tr><td>Hi\u1ec7n t\u1ea1i</td><td><b>S + am / is / are + V3/ed (+ by \u2026)</b></td><td><i>Movies are made in Hollywood.</i></td></tr><tr><td>Qu\u00e1 kh\u1ee9</td><td><b>S + was / were + V3/ed (+ by \u2026)</b></td><td><i>Stardust was directed by Matthew Vaughn.</i></td></tr><tr><td>(\u2013)</td><td><b>S + isn\u2019t / wasn\u2019t + V3</b></td><td><i>English isn\u2019t spoken here.</i></td></tr><tr><td>(?)</td><td><b>Is / Was + S + V3?</b></td><td><i>Was the film made in the UK?</i></td></tr></table><p><b>D\u00f9ng khi n\u00e0o:</b></p><ol><li>Kh\u00f4ng bi\u1ebft ho\u1eb7c kh\u00f4ng c\u1ea7n n\u00f3i ai l\u00e0m: <i>My bike was stolen.</i> (Xe \u0111\u1ea1p c\u1ee7a t\u1edb b\u1ecb l\u1ea5y c\u1eafp.)</li><li>Vi\u1ec7c / \u0111\u1ed3 v\u1eadt quan tr\u1ecdng h\u01a1n ng\u01b0\u1eddi l\u00e0m: <i>Rice is grown in Vietnam.</i> (L\u00faa \u0111\u01b0\u1ee3c tr\u1ed3ng \u1edf Vi\u1ec7t Nam.)</li><li>Mu\u1ed1n n\u00f3i ng\u01b0\u1eddi l\u00e0m th\u00ec th\u00eam by: <i>This song was written by my uncle.</i> (B\u00e0i h\u00e1t n\u00e0y do ch\u00fa t\u1edb vi\u1ebft.)</li></ol><p><b>D\u1ea5u hi\u1ec7u:</b> ch\u1ee7 ng\u1eef l\u00e0 v\u1eadt kh\u00f4ng t\u1ef1 l\u00e0m \u0111\u01b0\u1ee3c (the film, rice, this song); c\u00f3 by + ng\u01b0\u1eddi; d\u1ecbch ra c\u00f3 \u201c\u0111\u01b0\u1ee3c / b\u1ecb\u201d.</p><div class=\"tip\">\ud83d\udca1 B\u1ecb \u0111\u1ed9ng = BE + V3. Be chia theo th\u00ec, V3 kh\u00f4ng bao gi\u1edd \u0111\u1ed5i.<br><s>Movies are make in Hollywood.</s> \u2717 \u2192 <b>Movies are made in Hollywood.</b> \u2713<br><s>The song written by him.</s> \u2717 \u2192 <b>The song was written by him.</b> \u2713<br><s>The film is directed in 2007.</s> \u2717 \u2192 <b>The film was directed in 2007.</b> \u2713</div>",true)}
+  ${sec("1. C\u00e2u b\u1ecb \u0111\u1ed9ng (hi\u1ec7n t\u1ea1i \u0111\u01a1n v\u00e0 qu\u00e1 kh\u1ee9 \u0111\u01a1n)",'#818cf8',"<table><tr><th></th><th>C\u00f4ng th\u1ee9c</th><th>V\u00ed d\u1ee5</th></tr><tr><td>Hi\u1ec7n t\u1ea1i</td><td><b>S + am / is / are + V3/ed (+ by \u2026)</b></td><td><i>Movies are made in Hollywood.</i></td></tr><tr><td>Qu\u00e1 kh\u1ee9</td><td><b>S + was / were + V3/ed (+ by \u2026)</b></td><td><i>Stardust was directed by Matthew Vaughn.</i></td></tr><tr><td>(\u2013)</td><td><b>S + isn\u2019t / aren\u2019t / wasn\u2019t / weren\u2019t + V3</b></td><td><i>English isn\u2019t spoken here.</i></td></tr><tr><td>(?)</td><td><b>Am / Is / Are / Was / Were + S + V3?</b></td><td><i>Was the film made in the UK?</i></td></tr></table><p><b>D\u00f9ng khi n\u00e0o:</b></p><ol><li>Kh\u00f4ng bi\u1ebft ho\u1eb7c kh\u00f4ng c\u1ea7n n\u00f3i ai l\u00e0m: <i>My bike was stolen.</i> (Xe \u0111\u1ea1p c\u1ee7a t\u1edb b\u1ecb l\u1ea5y c\u1eafp.)</li><li>Vi\u1ec7c / \u0111\u1ed3 v\u1eadt quan tr\u1ecdng h\u01a1n ng\u01b0\u1eddi l\u00e0m: <i>Rice is grown in Vietnam.</i> (L\u00faa \u0111\u01b0\u1ee3c tr\u1ed3ng \u1edf Vi\u1ec7t Nam.)</li><li>Mu\u1ed1n n\u00f3i ng\u01b0\u1eddi l\u00e0m th\u00ec th\u00eam by: <i>This song was written by my uncle.</i> (B\u00e0i h\u00e1t n\u00e0y do ch\u00fa t\u1edb vi\u1ebft.)</li></ol><p><b>D\u1ea5u hi\u1ec7u:</b> ch\u1ee7 ng\u1eef l\u00e0 v\u1eadt kh\u00f4ng t\u1ef1 l\u00e0m \u0111\u01b0\u1ee3c (the film, rice, this song); c\u00f3 by + ng\u01b0\u1eddi; d\u1ecbch ra c\u00f3 \u201c\u0111\u01b0\u1ee3c / b\u1ecb\u201d.</p><div class=\"tip\">\ud83d\udca1 B\u1ecb \u0111\u1ed9ng = BE + V3. Be chia theo th\u00ec, V3 kh\u00f4ng bao gi\u1edd \u0111\u1ed5i.<br><s>Movies are make in Hollywood.</s> \u2717 \u2192 <b>Movies are made in Hollywood.</b> \u2713<br><s>The song written by him.</s> \u2717 \u2192 <b>The song was written by him.</b> \u2713<br><s>The film is directed in 2007.</s> \u2717 \u2192 <b>The film was directed in 2007.</b> \u2713</div>",true)}
   ${sec("2. will \u00b7 be going to \u00b7 hi\u1ec7n t\u1ea1i ti\u1ebfp di\u1ec5n (t\u01b0\u01a1ng lai)",'#f472b6',"<table><tr><th></th><th>C\u00f4ng th\u1ee9c</th><th>V\u00ed d\u1ee5</th></tr><tr><td>will</td><td><b>S + will / won\u2019t + V</b></td><td><i>I think it will rain tomorrow.</i></td></tr><tr><td>going to</td><td><b>S + am / is / are + going to + V</b></td><td><i>I\u2019m going to watch TV tonight.</i></td></tr><tr><td>V-ing</td><td><b>S + am / is / are + V-ing + th\u1eddi gian</b></td><td><i>I\u2019m meeting Lan at 7 tonight.</i></td></tr></table><p><b>D\u00f9ng khi n\u00e0o:</b></p><ol><li>Quy\u1ebft \u0111\u1ecbnh ngay l\u00fac n\u00f3i, ho\u1eb7c \u0111o\u00e1n theo suy ngh\u0129 \u2192 will: <i>It\u2019s cold. I\u2019ll close the window.</i> (L\u1ea1nh qu\u00e1, \u0111\u1ec3 t\u1edb \u0111\u00f3ng c\u1eeda s\u1ed5.)</li><li>K\u1ebf ho\u1ea1ch \u0111\u00e3 \u0111\u1ecbnh, ho\u1eb7c \u0111o\u00e1n v\u00ec nh\u00ecn th\u1ea5y d\u1ea5u hi\u1ec7u \u2192 going to: <i>Look at those clouds! It\u2019s going to rain.</i> (Nh\u00ecn m\u00e2y k\u00eca! S\u1eafp m\u01b0a r\u1ed3i.)</li><li>L\u1ecbch h\u1eb9n \u0111\u00e3 ch\u1ed1t (\u0111\u00e3 mua v\u00e9, \u0111\u00e3 h\u1eb9n gi\u1edd) \u2192 V-ing: <i>I\u2019m flying to Da Nang tomorrow.</i> (Mai t\u1edb bay ra \u0110\u00e0 N\u1eb5ng (\u0111\u00e3 c\u00f3 v\u00e9).)</li></ol><p><b>D\u1ea5u hi\u1ec7u:</b> I think / I\u2019m sure / probably / quy\u1ebft \u0111\u1ecbnh ngay \u2192 will; Look! / plan \u2192 going to; \u0111\u00e3 c\u00f3 v\u00e9, h\u1eb9n gi\u1edd \u2192 V-ing.</p><div class=\"tip\">\ud83d\udca1 Will \u2013 ngh\u0129 ra li\u1ec1n; Going to \u2013 k\u1ebf ho\u1ea1ch, m\u00e2y \u0111en tr\u01b0\u1edbc m\u1eaft; V-ing \u2013 v\u00e9 \u0111\u00e3 mua, h\u1eb9n \u0111\u00e3 ch\u1ed1t.<br><s>I will to go.</s> \u2717 \u2192 <b>I will go.</b> \u2713<br><s>I going to watch TV.</s> \u2717 \u2192 <b>I\u2019m going to watch TV.</b> \u2713<br><s>Look at the clouds! It will rain.</s> \u2717 \u2192 <b>Look at the clouds! It\u2019s going to rain.</b> \u2713</div>",false)}
   </div>
   <div class="nav"><button class="btn b-ghost" onclick="goHome()">← Home</button><button class="btn b-primary" onclick="startTest()">Formula Test →</button></div>`;
@@ -888,7 +889,7 @@ function submitTest(){collect();const {out}=grade();const blank=out.filter(r=>r.
 function showResult(fresh){clearInterval(timerInt);const {out,total}=grade();scrollTo(0,0);topbar(true,'🏆 Kết quả',100);
   const secs=Math.floor(((S.end||Date.now())-(S.start||Date.now()))/1000);$('#timer').textContent='⏱ '+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
   const stars=total>=9?5:total>=8?4:total>=6.5?3:total>=5?2:1;
-  const badge=total>=9?['🏆','Formula Master!','Xuất sắc! Em nắm chắc mọi công thức!']:total>=8?['🥇','Great job!','Rất giỏi! Chỉ còn vài manh mối nhỏ.']:total>=6.5?['🥈','Good work!','Khá lắm! Xem lại các câu sai nhé.']:total>=5?['🥉','Keep going!','Cố lên! Ôn lại Notebook rồi làm lại nhé.']:['🔦','Practice more!','Đừng buồn! Ôn lại Notebook và thử lại nha.'];
+  const badge=total>=9?['🏆','Formula Master!','Xuất sắc! Em nắm chắc mọi công thức!']:total>=8?['🥇','Great job!','Rất giỏi! Chỉ còn vài lỗi nhỏ.']:total>=6.5?['🥈','Good work!','Khá lắm! Xem lại các câu sai nhé.']:total>=5?['🥉','Keep going!','Cố lên! Ôn lại Notebook rồi làm lại nhé.']:['🔦','Practice more!','Đừng buồn! Ôn lại Notebook và thử lại nha.'];
   let h=`<div class="card" style="text-align:center"><span class="badge">${badge[0]}</span>
    <h2 style="font-size:22px;margin-top:4px">${badge[1]}</h2><p class="muted" style="margin:4px 0 0;font-size:15px;color:var(--sub)">${esc(S.name)}</p>
    <div class="ring" id="ring"><div class="v"><b>${fmt(total)}</b><span>trên 10 điểm</span></div></div>

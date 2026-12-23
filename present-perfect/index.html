@@ -245,7 +245,7 @@ const TEST = [
    },
    {
     "n": 6,
-    "q": "Dùng HTHT khi:",
+    "q": "Dùng hiện tại hoàn thành (HTHT) khi:",
     "o": [
      "có thời gian cụ thể đã qua (yesterday)",
      "kể trải nghiệm, không nói khi nào",
@@ -253,7 +253,7 @@ const TEST = [
      "có in 2010"
     ],
     "a": 1,
-    "ex": "HTHT: trải nghiệm / còn kéo dài đến nay, <b>không có ngày giờ</b>."
+    "ex": "HTHT: trải nghiệm / còn kéo dài đến nay, <b>không nói thời gian đã kết thúc</b>."
    },
    {
     "n": 7,
@@ -306,9 +306,6 @@ const TEST = [
     "a": [
      [
       "mốc"
-     ],
-     [
-      "moc"
      ]
     ],
     "ex": "since + <b>mốc</b> thời gian."
@@ -369,9 +366,6 @@ const TEST = [
     "a": [
      [
       "đơn"
-     ],
-     [
-      "don"
      ]
     ],
     "ex": "When? → <b>quá khứ đơn</b>."
@@ -381,7 +375,7 @@ const TEST = [
  {
   "id": "III",
   "title": "Mission 3: Verb power",
-  "vi": "Viết dạng đúng của từ trong ngoặc / chọn từ đúng",
+  "vi": "Viết dạng đúng của động từ trong ngoặc",
   "pts": 0.25,
   "color": "#fbbf24",
   "emoji": "⚡",
@@ -389,26 +383,26 @@ const TEST = [
   "qs": [
    {
     "n": 17,
-    "q": "I (play) {0} tennis for two years.",
+    "q": "I (play) {0} tennis for two years, and I still play it now.",
     "a": [
      [
-      "have played"
-     ],
-     [
-      "'ve played"
+      "have played",
+      "'ve played",
+      "I have played",
+      "I've played"
      ]
     ],
-    "ex": "for two years → HTHT: <b>have played</b>."
+    "ex": "for two years, bây giờ vẫn chơi → HTHT: <b>have played</b>."
    },
    {
     "n": 18,
     "q": "She (win) {0} three medals so far.",
     "a": [
      [
-      "has won"
-     ],
-     [
-      "'s won"
+      "has won",
+      "'s won",
+      "she has won",
+      "she's won"
      ]
     ],
     "ex": "so far → HTHT: <b>has won</b>."
@@ -428,10 +422,10 @@ const TEST = [
     "q": "He (never / be) {0} to London.",
     "a": [
      [
-      "has never been"
-     ],
-     [
-      "'s never been"
+      "has never been",
+      "'s never been",
+      "he has never been",
+      "he's never been"
      ]
     ],
     "ex": "never → <b>has never been</b>."
@@ -464,13 +458,11 @@ const TEST = [
     "q": "They (not / finish) {0} their homework yet.",
     "a": [
      [
-      "haven't finished"
-     ],
-     [
-      "have not finished"
-     ],
-     [
-      "havent finished"
+      "haven't finished",
+      "have not finished",
+      "havent finished",
+      "'ve not finished",
+      "they haven't finished"
      ]
     ],
     "ex": "yet → <b>haven’t finished</b>."
@@ -598,33 +590,33 @@ const TEST = [
    {
     "n": 33,
     "s": [
-     "I ",
+     "",
      [
-      "have",
+      "Have",
       "A"
      ],
-     " ",
+     " you ",
      [
-      "went",
+      "ever",
       "B"
      ],
      " ",
      [
-      "to",
+      "ate",
       "C"
      ],
-     " Hanoi ",
+     " ",
      [
-      "many times",
+      "sushi",
       "D"
      ],
-     "."
+     "?"
     ],
-    "a": "B",
+    "a": "C",
     "fix": [
-     "been"
+     "eaten"
     ],
-    "ex": "B → <b>been</b>. have + V3: go → gone / been (đã từng đến)."
+    "ex": "C → <b>eaten</b>. Have + S + ever + V3: eat – ate – eaten."
    },
    {
     "n": 34,
@@ -665,22 +657,22 @@ const TEST = [
       "have seen",
       "A"
      ],
-     " him ",
+     " ",
      [
-      "at",
+      "him",
       "B"
      ],
-     " the park ",
+     " ",
      [
-      "yesterday",
+      "at",
       "C"
      ],
      " ",
      [
-      "morning",
+      "the park",
       "D"
      ],
-     "."
+     " yesterday morning."
     ],
     "a": "A",
     "fix": [
@@ -701,23 +693,23 @@ const TEST = [
       "lived",
       "B"
      ],
-     " here ",
+     " ",
      [
-      "since",
+      "here",
       "C"
      ],
      " ",
      [
-      "three years",
+      "since",
       "D"
      ],
-     "."
+     " three years."
     ],
-    "a": "C",
+    "a": "D",
     "fix": [
      "for"
     ],
-    "ex": "C → <b>for</b>. three years là khoảng thời gian → for."
+    "ex": "D → <b>for</b>. three years là khoảng thời gian → for."
    }
   ]
  }
@@ -731,7 +723,10 @@ const app=$('#app');
 new MutationObserver(()=>{app.style.animation='none';app.offsetHeight;app.style.animation=''}).observe(app,{childList:true});
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function norm(s){
-  return String(s||'').toLowerCase()
+  s=String(s||'').normalize('NFC');
+  if(/^\s*,\s*$/.test(s))s='phẩy';
+  if(/^\s*[-–—]\s*$/.test(s))s='bỏ';
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
    .replace(/[’‘`´]/g,"'")
    .replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not')
    .replace(/\bwon't\b/g,'will not')
@@ -790,8 +785,8 @@ function goTheory(){topbar(false);scrollTo(0,0);
   const sec=(t,c,body,open)=>`<details class="acc" ${open?'open':''} style="--c:${c}"><summary><span class="dot"></span>${t}</summary><div class="in">${body}</div></details>`;
   app.innerHTML=`<div class="hero"><div class="logo" style="background:linear-gradient(135deg,#2dd4bf,#818cf8)">📖</div><h1>Formula Notebook</h1><p>Module 7 · Health &amp; Fitness</p></div>
   <div class="card" style="padding:12px">
-  ${sec("1. Th\u00ec hi\u1ec7n t\u1ea1i ho\u00e0n th\u00e0nh",'#818cf8',"<table><tr><th></th><th>C\u00f4ng th\u1ee9c</th><th>V\u00ed d\u1ee5</th></tr><tr><td>(+)</td><td><b>I/You/We/They + have + V3  \u00b7  He/She/It + has + V3</b></td><td><i>She has won three medals.</i></td></tr><tr><td>(\u2013)</td><td><b>S + haven\u2019t / hasn\u2019t + V3</b></td><td><i>I haven\u2019t tried surfing.</i></td></tr><tr><td>(?)</td><td><b>Have / Has + S + V3?  \u2013 Yes, I have. / No, she hasn\u2019t.</b></td><td><i>Have you ever been climbing?</i></td></tr><tr><td>for / since</td><td><b>for + kho\u1ea3ng th\u1eddi gian \u00b7 since + m\u1ed1c th\u1eddi gian</b></td><td><i>for two years \u00b7 since 2020</i></td></tr></table><p><b>D\u00f9ng khi n\u00e0o:</b></p><ol><li>\u0110\u00e3 t\u1eebng / ch\u01b0a t\u1eebng (k\u1ec3 tr\u1ea3i nghi\u1ec7m, kh\u00f4ng n\u00f3i l\u00fac n\u00e0o): <i>I have been to Da Nang.</i> (T\u1edb \u0111\u00e3 t\u1eebng \u0111\u1ebfn \u0110\u00e0 N\u1eb5ng.)</li><li>B\u1eaft \u0111\u1ea7u trong qu\u00e1 kh\u1ee9, b\u00e2y gi\u1edd v\u1eabn c\u00f2n: <i>I have played the piano for three years.</i> (T\u1edb ch\u01a1i piano 3 n\u0103m r\u1ed3i (gi\u1edd v\u1eabn ch\u01a1i).)</li><li>V\u1eeba m\u1edbi xong / \u0111\u00e3 xong / ch\u01b0a xong: <i>I have just finished my homework.</i> (Con v\u1eeba l\u00e0m xong b\u00e0i t\u1eadp.)</li></ol><p><b>D\u1ea5u hi\u1ec7u:</b> ever, never, already, yet, just, for, since, so far, recently, this week.</p><div class=\"tip\">\ud83d\udca1 \u201cHave + c\u1ed9t 3, kh\u00f4ng c\u00f3 ng\u00e0y gi\u1edd.\u201d For l\u00e0 bao l\u00e2u, since l\u00e0 t\u1eeb khi.<br><s>I have went to Hanoi.</s> \u2717 \u2192 <b>I have been to Hanoi.</b> \u2713<br><s>She have won a medal.</s> \u2717 \u2192 <b>She has won a medal.</b> \u2713<br><s>I have lived here since 3 years.</s> \u2717 \u2192 <b>I have lived here for 3 years.</b> \u2713</div>",true)}
-  ${sec("2. Hi\u1ec7n t\u1ea1i ho\u00e0n th\u00e0nh hay qu\u00e1 kh\u1ee9 \u0111\u01a1n?",'#f472b6',"<table><tr><th></th><th>C\u00f4ng th\u1ee9c</th><th>V\u00ed d\u1ee5</th></tr><tr><td>Qu\u00e1 kh\u1ee9 \u0111\u01a1n</td><td><b>S + V2/V-ed  \u00b7  did not + V  \u00b7  Did + S + V?</b></td><td><i>He won the race last Sunday.</i></td></tr><tr><td>HT ho\u00e0n th\u00e0nh</td><td><b>S + have / has + V3</b></td><td><i>He has won three races so far.</i></td></tr></table><p><b>D\u00f9ng khi n\u00e0o:</b></p><ol><li>C\u00f3 th\u1eddi gian \u0111\u00e3 qua c\u1ee5 th\u1ec3 \u2192 qu\u00e1 kh\u1ee9 \u0111\u01a1n: <i>I visited Hue last summer.</i> (T\u1edb \u0111i Hu\u1ebf h\u00e8 n\u0103m ngo\u00e1i.)</li><li>Kh\u00f4ng n\u00f3i khi n\u00e0o, k\u1ec3 tr\u1ea3i nghi\u1ec7m \u2192 HT ho\u00e0n th\u00e0nh: <i>I have visited Hue.</i> (T\u1edb \u0111\u00e3 t\u1eebng \u0111i Hu\u1ebf.)</li><li>H\u1ecfi When? \u2192 lu\u00f4n tr\u1ea3 l\u1eddi b\u1eb1ng qu\u00e1 kh\u1ee9 \u0111\u01a1n: <i>When did you go? \u2013 I went in July.</i> (\u0110i khi n\u00e0o? \u2013 Th\u00e1ng 7.)</li></ol><p><b>D\u1ea5u hi\u1ec7u:</b> qu\u00e1 kh\u1ee9 \u0111\u01a1n: yesterday, last \u2026, \u2026 ago, in 2019, When \u2026?; HT ho\u00e0n th\u00e0nh: ever, never, already, yet, for, since, so far.</p><div class=\"tip\">\ud83d\udca1 C\u00f3 ng\u00e0y gi\u1edd \u2192 qu\u00e1 kh\u1ee9 \u0111\u01a1n; kh\u00f4ng ng\u00e0y gi\u1edd \u2192 hi\u1ec7n t\u1ea1i ho\u00e0n th\u00e0nh.<br><s>I have seen him yesterday.</s> \u2717 \u2192 <b>I saw him yesterday.</b> \u2713<br><s>When have you gone there?</s> \u2717 \u2192 <b>When did you go there?</b> \u2713</div>",false)}
+  ${sec("1. Th\u00ec hi\u1ec7n t\u1ea1i ho\u00e0n th\u00e0nh",'#818cf8',"<table><tr><th></th><th>C\u00f4ng th\u1ee9c</th><th>V\u00ed d\u1ee5</th></tr><tr><td>(+)</td><td><b>I/You/We/They + have + V3  \u00b7  He/She/It + has + V3</b></td><td><i>She has won three medals.</i></td></tr><tr><td>(\u2013)</td><td><b>S + haven\u2019t / hasn\u2019t + V3</b></td><td><i>I haven\u2019t tried surfing.</i></td></tr><tr><td>(?)</td><td><b>Have / Has + S + V3?  \u2013 Yes, I have. / No, she hasn\u2019t.</b></td><td><i>Have you ever been climbing?</i></td></tr><tr><td>for / since</td><td><b>for + kho\u1ea3ng th\u1eddi gian \u00b7 since + m\u1ed1c th\u1eddi gian</b></td><td><i>for two years \u00b7 since 2020</i></td></tr></table><p><b>D\u00f9ng khi n\u00e0o:</b></p><ol><li>\u0110\u00e3 t\u1eebng / ch\u01b0a t\u1eebng (k\u1ec3 tr\u1ea3i nghi\u1ec7m, kh\u00f4ng n\u00f3i l\u00fac n\u00e0o): <i>I have been to Da Nang.</i> (T\u1edb \u0111\u00e3 t\u1eebng \u0111\u1ebfn \u0110\u00e0 N\u1eb5ng.)</li><li>B\u1eaft \u0111\u1ea7u trong qu\u00e1 kh\u1ee9, b\u00e2y gi\u1edd v\u1eabn c\u00f2n: <i>I have played the piano for three years.</i> (T\u1edb ch\u01a1i piano 3 n\u0103m r\u1ed3i (gi\u1edd v\u1eabn ch\u01a1i).)</li><li>V\u1eeba m\u1edbi xong / \u0111\u00e3 xong / ch\u01b0a xong: <i>I have just finished my homework.</i> (Con v\u1eeba l\u00e0m xong b\u00e0i t\u1eadp.)</li></ol><p><b>D\u1ea5u hi\u1ec7u:</b> ever, never, already, yet, just, for, since, so far, recently, this week.</p><div class=\"tip\">\ud83d\udca1 \u201cHave + c\u1ed9t 3, kh\u00f4ng n\u00f3i th\u1eddi gian \u0111\u00e3 k\u1ebft th\u00fac.\u201d For l\u00e0 bao l\u00e2u, since l\u00e0 t\u1eeb khi.<br><s>I have went to Hanoi.</s> \u2717 \u2192 <b>I have been to Hanoi.</b> \u2713 (been to = \u0111\u00e3 t\u1eebng \u0111\u1ebfn r\u1ed3i v\u1ec1; gone to = \u0111\u00e3 \u0111i, ch\u01b0a v\u1ec1)<br><s>She have won a medal.</s> \u2717 \u2192 <b>She has won a medal.</b> \u2713<br><s>I have lived here since 3 years.</s> \u2717 \u2192 <b>I have lived here for 3 years.</b> \u2713</div>",true)}
+  ${sec("2. Hi\u1ec7n t\u1ea1i ho\u00e0n th\u00e0nh hay qu\u00e1 kh\u1ee9 \u0111\u01a1n?",'#f472b6',"<table><tr><th></th><th>C\u00f4ng th\u1ee9c</th><th>V\u00ed d\u1ee5</th></tr><tr><td>Qu\u00e1 kh\u1ee9 \u0111\u01a1n</td><td><b>S + V2/V-ed  \u00b7  did not + V  \u00b7  Did + S + V?</b></td><td><i>He won the race last Sunday.</i></td></tr><tr><td>HT ho\u00e0n th\u00e0nh</td><td><b>S + have / has + V3</b></td><td><i>He has won three races so far.</i></td></tr></table><p><b>D\u00f9ng khi n\u00e0o:</b></p><ol><li>C\u00f3 th\u1eddi gian \u0111\u00e3 qua c\u1ee5 th\u1ec3 \u2192 qu\u00e1 kh\u1ee9 \u0111\u01a1n: <i>I visited Hue last summer.</i> (T\u1edb \u0111i Hu\u1ebf h\u00e8 n\u0103m ngo\u00e1i.)</li><li>Kh\u00f4ng n\u00f3i khi n\u00e0o, k\u1ec3 tr\u1ea3i nghi\u1ec7m \u2192 HT ho\u00e0n th\u00e0nh: <i>I have visited Hue.</i> (T\u1edb \u0111\u00e3 t\u1eebng \u0111i Hu\u1ebf.)</li><li>H\u1ecfi When? \u2192 lu\u00f4n tr\u1ea3 l\u1eddi b\u1eb1ng qu\u00e1 kh\u1ee9 \u0111\u01a1n: <i>When did you go? \u2013 I went in July.</i> (\u0110i khi n\u00e0o? \u2013 Th\u00e1ng 7.)</li></ol><p><b>D\u1ea5u hi\u1ec7u:</b> qu\u00e1 kh\u1ee9 \u0111\u01a1n: yesterday, last \u2026, \u2026 ago, in 2019, When \u2026?; HT ho\u00e0n th\u00e0nh: ever, never, already, yet, for, since, so far.</p><div class=\"tip\">\ud83d\udca1 Th\u1eddi gian \u0111\u00e3 k\u1ebft th\u00fac (yesterday, last \u2026, ago, in 2019) \u2192 qu\u00e1 kh\u1ee9 \u0111\u01a1n; since / for ho\u1eb7c kh\u00f4ng n\u00f3i khi n\u00e0o \u2192 hi\u1ec7n t\u1ea1i ho\u00e0n th\u00e0nh.<br><s>I have seen him yesterday.</s> \u2717 \u2192 <b>I saw him yesterday.</b> \u2713<br><s>When have you gone there?</s> \u2717 \u2192 <b>When did you go there?</b> \u2713</div>",false)}
   </div>
   <div class="nav"><button class="btn b-ghost" onclick="goHome()">← Home</button><button class="btn b-primary" onclick="startTest()">Formula Test →</button></div>`;
 }
@@ -880,7 +875,7 @@ function submitTest(){collect();const {out}=grade();const blank=out.filter(r=>r.
 function showResult(fresh){clearInterval(timerInt);const {out,total}=grade();scrollTo(0,0);topbar(true,'🏆 Kết quả',100);
   const secs=Math.floor(((S.end||Date.now())-(S.start||Date.now()))/1000);$('#timer').textContent='⏱ '+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
   const stars=total>=9?5:total>=8?4:total>=6.5?3:total>=5?2:1;
-  const badge=total>=9?['🏆','Formula Master!','Xuất sắc! Em nắm chắc mọi công thức!']:total>=8?['🥇','Great job!','Rất giỏi! Chỉ còn vài manh mối nhỏ.']:total>=6.5?['🥈','Good work!','Khá lắm! Xem lại các câu sai nhé.']:total>=5?['🥉','Keep going!','Cố lên! Ôn lại Notebook rồi làm lại nhé.']:['🔦','Practice more!','Đừng buồn! Ôn lại Notebook và thử lại nha.'];
+  const badge=total>=9?['🏆','Formula Master!','Xuất sắc! Em nắm chắc mọi công thức!']:total>=8?['🥇','Great job!','Rất giỏi! Chỉ còn vài lỗi nhỏ.']:total>=6.5?['🥈','Good work!','Khá lắm! Xem lại các câu sai nhé.']:total>=5?['🥉','Keep going!','Cố lên! Ôn lại Notebook rồi làm lại nhé.']:['🔦','Practice more!','Đừng buồn! Ôn lại Notebook và thử lại nha.'];
   let h=`<div class="card" style="text-align:center"><span class="badge">${badge[0]}</span>
    <h2 style="font-size:22px;margin-top:4px">${badge[1]}</h2><p class="muted" style="margin:4px 0 0;font-size:15px;color:var(--sub)">${esc(S.name)}</p>
    <div class="ring" id="ring"><div class="v"><b>${fmt(total)}</b><span>trên 10 điểm</span></div></div>

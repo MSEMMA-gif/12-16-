@@ -550,13 +550,13 @@ const TEST = [
    },
    {
     "n": 32,
-    "q": "all night yesterday",
+    "q": "all day yesterday",
     "o": [
      "Quá khứ đơn",
      "Quá khứ tiếp diễn"
     ],
     "a": 1,
-    "ex": "<b>all night / all day yesterday</b> → kéo dài suốt → QKTD."
+    "ex": "<b>all day yesterday / all last night</b> → kéo dài suốt → QKTD."
    }
   ]
  },
@@ -665,12 +665,12 @@ const TEST = [
    {
     "n": 36,
     "s": [
-     "",
+     "Were ",
      [
-      "Were",
+      "you",
       "A"
      ],
-     " you ",
+     " ",
      [
       "sleep",
       "B"
@@ -700,7 +700,7 @@ const TEST = [
 const PRACTICE = [
  {title:'Bài 1. Viết dạng quá khứ (V2)',color:'#818cf8',emoji:'🔤',type:'v2',qs:[
   ['see','saw'],['hear','heard'],['go','went'],['run','ran'],['find','found'],['take','took'],['break','broke'],['feel','felt'],['have','had'],['study','studied','phụ âm + y → ied']]},
- {title:'Bài 2. Chọn WHEN hoặc WHILE',color:'#f472b6',emoji:'⏳',type:'ww',qs:[
+ {title:'Bài 2. Chọn WHEN (+ việc ngắn) hoặc WHILE (+ việc dài)',color:'#f472b6',emoji:'⏳',type:'ww',qs:[
   {q:'{0} I was sleeping, the dog started barking.',a:'While',ex:'Sau while là việc dài “was sleeping”.'},
   {q:'I was reading {0} the lights went out.',a:'when',ex:'Đèn tắt là việc ngắn → when.'},
   {q:'{0} the phone rang, I was having a bath.',a:'When',ex:'Điện thoại reo là việc ngắn → When.'},
@@ -720,7 +720,10 @@ const app=$('#app');
 new MutationObserver(()=>{app.style.animation='none';app.offsetHeight;app.style.animation=''}).observe(app,{childList:true});
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function norm(s){
-  return String(s||'').toLowerCase()
+  s=String(s||'').normalize('NFC');
+  if(/^\s*,\s*$/.test(s))s='phẩy';
+  if(/^\s*[-–—]\s*$/.test(s))s='bỏ';
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
    .replace(/[’‘`´]/g,"'")
    .replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not')
    .replace(/\bwon't\b/g,'will not')
@@ -806,7 +809,7 @@ function goTheory(){topbar(false);scrollTo(0,0);
    <li>Tả khung cảnh mở đầu truyện. <i>It was a dark night. The wind was blowing.</i></li></ol>`)}
   ${sec('3. Dấu hiệu nhận biết','#14b8a6',`
    <p><b>Quá khứ đơn:</b> yesterday, last night / week / summer, 3 days ago, in 2020, when I was young, then, suddenly, first … then …</p>
-   <p><b>Quá khứ tiếp diễn:</b> at 8 p.m. yesterday, at this time yesterday / last week, while, all day / all night yesterday, when + một hành động ngắn</p>`)}
+   <p><b>Quá khứ tiếp diễn:</b> at 8 p.m. yesterday, at this time yesterday / last week, while, all day yesterday / all last night, when + một hành động ngắn</p>`)}
   ${sec('4. Phân biệt hai thì','#38bdf8',`
    <table><tr><th>Mẫu câu</th><th>Ví dụ</th></tr>
    <tr><td>When + QKĐ, QKTD</td><td>When the phone rang, I was watching TV.</td></tr>
@@ -911,7 +914,7 @@ function submitTest(){collect();const {out}=grade();const blank=out.filter(r=>r.
 function showResult(fresh){clearInterval(timerInt);const {out,total}=grade();scrollTo(0,0);topbar(true,'🏆 Kết quả',100);
   const secs=Math.floor(((S.end||Date.now())-(S.start||Date.now()))/1000);$('#timer').textContent='⏱ '+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
   const stars=total>=9?5:total>=8?4:total>=6.5?3:total>=5?2:1;
-  const badge=total>=9?['🏆','Super Detective!','Xuất sắc! Em đã phá được mọi bí ẩn!']:total>=8?['🥇','Great Detective!','Rất giỏi! Chỉ còn vài manh mối nhỏ.']:total>=6.5?['🥈','Good Detective!','Khá lắm! Xem lại các câu sai nhé.']:total>=5?['🥉','Junior Detective','Cố lên! Ôn lại Notebook rồi làm lại nhé.']:['🔦','Detective in Training','Đừng buồn! Ôn lại Notebook và thử lại nha.'];
+  const badge=total>=9?['🏆','Super Detective!','Xuất sắc! Em đã phá được mọi bí ẩn!']:total>=8?['🥇','Great Detective!','Rất giỏi! Chỉ còn vài lỗi nhỏ.']:total>=6.5?['🥈','Good Detective!','Khá lắm! Xem lại các câu sai nhé.']:total>=5?['🥉','Junior Detective','Cố lên! Ôn lại Notebook rồi làm lại nhé.']:['🔦','Detective in Training','Đừng buồn! Ôn lại Notebook và thử lại nha.'];
   let h=`<div class="card" style="text-align:center"><span class="badge">${badge[0]}</span>
    <h2 style="font-size:22px;margin-top:4px">${badge[1]}</h2><p class="muted" style="margin:4px 0 0;font-size:15px;color:var(--sub)">${esc(S.name)}</p>
    <div class="ring" id="ring"><div class="v"><b>${fmt(total)}</b><span>trên 10 điểm</span></div></div>

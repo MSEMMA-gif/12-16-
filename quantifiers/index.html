@@ -188,12 +188,12 @@ const TEST = [
     "q": "some dùng trong:",
     "o": [
      "câu phủ định",
-     "câu hỏi",
-     "câu khẳng định và lời mời",
+     "câu nói về một thứ đếm được",
+     "câu khẳng định, lời mời và lời xin",
      "mọi loại câu"
     ],
     "a": 2,
-    "ex": "some: câu (+) và lời mời Would you like some …?"
+    "ex": "some: câu (+), lời mời Would you like some …? và lời xin Can I have some …?"
    },
    {
     "n": 2,
@@ -205,7 +205,7 @@ const TEST = [
      "chỉ câu hỏi"
     ],
     "a": 1,
-    "ex": "any: câu (–) và câu (?)."
+    "ex": "any: câu (–) và câu hỏi thông thường (?)."
    },
    {
     "n": 3,
@@ -302,7 +302,7 @@ const TEST = [
    },
    {
     "n": 10,
-    "q": "There isn’t {0} bread left.",
+    "q": "There isn’t {0} bread left. (some / any)",
     "a": [
      [
       "any"
@@ -342,7 +342,7 @@ const TEST = [
    },
    {
     "n": 14,
-    "q": "I need {0} apple for the cake. (1 quả)",
+    "q": "I need {0} apple for the cake. (a / an)",
     "a": [
      [
       "an"
@@ -355,9 +355,7 @@ const TEST = [
     "q": "There’s {0} at the door. (ai đó)",
     "a": [
      [
-      "someone"
-     ],
-     [
+      "someone",
       "somebody"
      ]
     ],
@@ -377,8 +375,8 @@ const TEST = [
  },
  {
   "id": "III",
-  "title": "Mission 3: Verb power",
-  "vi": "Viết dạng đúng của từ trong ngoặc / chọn từ đúng",
+  "title": "Mission 3: Word power",
+  "vi": "Chọn hoặc viết đúng từ theo gợi ý trong ngoặc",
   "pts": 0.25,
   "color": "#fbbf24",
   "emoji": "⚡",
@@ -396,7 +394,7 @@ const TEST = [
    },
    {
     "n": 18,
-    "q": "Are there ___ apples? → {0}",
+    "q": "Are there ___ apples? → {0} (some / any)",
     "a": [
      [
       "any"
@@ -426,7 +424,7 @@ const TEST = [
    },
    {
     "n": 21,
-    "q": "Can I have ___ glass of water? → {0}",
+    "q": "Can I have ___ glass of water? → {0} (a / some)",
     "a": [
      [
       "a"
@@ -439,9 +437,7 @@ const TEST = [
     "q": "We drink ___ water every day. → {0} (a lot of / many)",
     "a": [
      [
-      "a lot of"
-     ],
-     [
+      "a lot of",
       "lots of"
      ]
     ],
@@ -472,7 +468,7 @@ const TEST = [
  {
   "id": "IV",
   "title": "Mission 4: Name it",
-  "vi": "Danh từ in đậm là loại nào? Ghi ĐĐ (đếm được) hoặc KĐĐ (không đếm được).",
+  "vi": "Danh từ VIẾT HOA là loại nào? Ghi ĐĐ (đếm được) hoặc KĐĐ (không đếm được).",
   "pts": 0.25,
   "color": "#2dd4bf",
   "emoji": "🚦",
@@ -611,12 +607,12 @@ const TEST = [
    {
     "n": 34,
     "s": [
-     "There ",
+     "",
      [
-      "aren’t",
+      "There",
       "A"
      ],
-     " ",
+     " aren’t ",
      [
       "some",
       "B"
@@ -713,7 +709,10 @@ const app=$('#app');
 new MutationObserver(()=>{app.style.animation='none';app.offsetHeight;app.style.animation=''}).observe(app,{childList:true});
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function norm(s){
-  return String(s||'').toLowerCase()
+  s=String(s||'').normalize('NFC');
+  if(/^\s*,\s*$/.test(s))s='phẩy';
+  if(/^\s*[-–—]\s*$/.test(s))s='bỏ';
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
    .replace(/[’‘`´]/g,"'")
    .replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not')
    .replace(/\bwon't\b/g,'will not')
@@ -772,7 +771,7 @@ function goTheory(){topbar(false);scrollTo(0,0);
   const sec=(t,c,body,open)=>`<details class="acc" ${open?'open':''} style="--c:${c}"><summary><span class="dot"></span>${t}</summary><div class="in">${body}</div></details>`;
   app.innerHTML=`<div class="hero"><div class="logo" style="background:linear-gradient(135deg,#2dd4bf,#818cf8)">📖</div><h1>Formula Notebook</h1><p>Module 8 · Food &amp; Fashion</p></div>
   <div class="card" style="padding:12px">
-  ${sec("1. a/an \u2013 some/any/every; someone/anything \u2026",'#818cf8',"<table><tr><th></th><th>C\u00f4ng th\u1ee9c</th><th>V\u00ed d\u1ee5</th></tr><tr><td>a / an</td><td><b>a/an + N \u0111\u1ebfm \u0111\u01b0\u1ee3c s\u1ed1 \u00edt</b></td><td><i>an apple \u00b7 a glass of water</i></td></tr><tr><td>some (+)</td><td><b>some + N s\u1ed1 nhi\u1ec1u / kh\u00f4ng \u0111\u1ebfm \u0111\u01b0\u1ee3c</b></td><td><i>There\u2019s some milk in the fridge.</i></td></tr><tr><td>any (\u2013 / ?)</td><td><b>any + N s\u1ed1 nhi\u1ec1u / kh\u00f4ng \u0111\u1ebfm \u0111\u01b0\u1ee3c</b></td><td><i>There isn\u2019t any butter. Are there any eggs?</i></td></tr><tr><td>every</td><td><b>every + N s\u1ed1 \u00edt + V s\u1ed1 \u00edt</b></td><td><i>Everyone is here.</i></td></tr></table><p><b>D\u00f9ng khi n\u00e0o:</b></p><ol><li>C\u00e2u kh\u1eb3ng \u0111\u1ecbnh, l\u1eddi m\u1eddi \u2192 some: <i>Would you like some juice?</i> (Con u\u1ed1ng ch\u00fat n\u01b0\u1edbc \u00e9p kh\u00f4ng?)</li><li>C\u00e2u ph\u1ee7 \u0111\u1ecbnh, c\u00e2u h\u1ecfi \u2192 any: <i>We don\u2019t have any bread.</i> (Nh\u00e0 m\u00ecnh h\u1ebft b\u00e1nh m\u00ec r\u1ed3i.)</li><li>Ng\u01b0\u1eddi / v\u1eadt kh\u00f4ng r\u00f5 l\u00e0 ai, c\u00e1i g\u00ec: <i>There\u2019s someone at the door. / I can\u2019t see anything.</i> (C\u00f3 ai \u0111\u00f3 \u1edf c\u1eeda. / T\u1edb ch\u1eb3ng th\u1ea5y g\u00ec.)</li></ol><p><b>D\u1ea5u hi\u1ec7u:</b> c\u00f3 not ho\u1eb7c d\u1ea5u ? \u2192 any; c\u00e2u kh\u1eb3ng \u0111\u1ecbnh ho\u1eb7c Would you like \u2026? \u2192 some; \u201cm\u1ecdi, t\u1ea5t c\u1ea3\u201d \u2192 every.</p><div class=\"tip\">\ud83d\udca1 Some cho c\u00e2u c\u00f3, any cho c\u00e2u kh\u00f4ng v\u00e0 c\u00e2u h\u1ecfi.<br><s>Can I have a milk?</s> \u2717 \u2192 <b>Can I have some milk?</b> \u2713<br><s>There aren\u2019t some eggs.</s> \u2717 \u2192 <b>There aren\u2019t any eggs.</b> \u2713<br><s>Everyone are happy.</s> \u2717 \u2192 <b>Everyone is happy.</b> \u2713</div>",true)}
+  ${sec("1. a/an \u2013 some/any/every; someone/anything \u2026",'#818cf8',"<table><tr><th></th><th>C\u00f4ng th\u1ee9c</th><th>V\u00ed d\u1ee5</th></tr><tr><td>a / an</td><td><b>a/an + N \u0111\u1ebfm \u0111\u01b0\u1ee3c s\u1ed1 \u00edt</b></td><td><i>an apple \u00b7 a glass of water</i></td></tr><tr><td>some (+)</td><td><b>some + N s\u1ed1 nhi\u1ec1u / kh\u00f4ng \u0111\u1ebfm \u0111\u01b0\u1ee3c</b></td><td><i>There\u2019s some milk in the fridge.</i></td></tr><tr><td>any (\u2013 / ?)</td><td><b>any + N s\u1ed1 nhi\u1ec1u / kh\u00f4ng \u0111\u1ebfm \u0111\u01b0\u1ee3c</b></td><td><i>There isn\u2019t any butter. Are there any eggs?</i></td></tr><tr><td>every</td><td><b>every + N s\u1ed1 \u00edt + V s\u1ed1 \u00edt</b></td><td><i>Everyone is here.</i></td></tr></table><p><b>D\u00f9ng khi n\u00e0o:</b></p><ol><li>C\u00e2u kh\u1eb3ng \u0111\u1ecbnh, l\u1eddi m\u1eddi, l\u1eddi xin \u2192 some: <i>Would you like some juice?</i> (Con u\u1ed1ng ch\u00fat n\u01b0\u1edbc \u00e9p kh\u00f4ng?)</li><li>C\u00e2u ph\u1ee7 \u0111\u1ecbnh, c\u00e2u h\u1ecfi th\u00f4ng th\u01b0\u1eddng \u2192 any: <i>We don\u2019t have any bread.</i> (Nh\u00e0 m\u00ecnh h\u1ebft b\u00e1nh m\u00ec r\u1ed3i.)</li><li>Ng\u01b0\u1eddi / v\u1eadt kh\u00f4ng r\u00f5 l\u00e0 ai, c\u00e1i g\u00ec: <i>There\u2019s someone at the door. / I can\u2019t see anything.</i> (C\u00f3 ai \u0111\u00f3 \u1edf c\u1eeda. / T\u1edb ch\u1eb3ng th\u1ea5y g\u00ec.)</li></ol><p><b>D\u1ea5u hi\u1ec7u:</b> c\u00f3 not ho\u1eb7c c\u00e2u h\u1ecfi th\u00f4ng th\u01b0\u1eddng \u2192 any; c\u00e2u kh\u1eb3ng \u0111\u1ecbnh, l\u1eddi m\u1eddi Would you like \u2026? ho\u1eb7c l\u1eddi xin Can I have \u2026? \u2192 some; \u201cm\u1ecdi, t\u1ea5t c\u1ea3\u201d \u2192 every.</p><div class=\"tip\">\ud83d\udca1 Some cho c\u00e2u c\u00f3, l\u1eddi m\u1eddi, l\u1eddi xin; any cho c\u00e2u kh\u00f4ng v\u00e0 c\u00e2u h\u1ecfi.<br><s>Can I have a milk?</s> \u2717 \u2192 <b>Can I have some milk?</b> \u2713<br><s>There aren\u2019t some eggs.</s> \u2717 \u2192 <b>There aren\u2019t any eggs.</b> \u2713<br><s>Everyone are happy.</s> \u2717 \u2192 <b>Everyone is happy.</b> \u2713</div>",true)}
   ${sec("2. a lot of \u2013 much/many \u2013 a few/a little",'#f472b6',"<table><tr><th></th><th>C\u00f4ng th\u1ee9c</th><th>V\u00ed d\u1ee5</th></tr><tr><td>Nhi\u1ec1u (+)</td><td><b>a lot of + N \u0111\u1ebfm \u0111\u01b0\u1ee3c / kh\u00f4ng \u0111\u1ebfm \u0111\u01b0\u1ee3c</b></td><td><i>a lot of eggs \u00b7 a lot of milk</i></td></tr><tr><td>Nhi\u1ec1u (\u2013 / ?)</td><td><b>many + N \u0111\u1ebfm \u0111\u01b0\u1ee3c \u00b7 much + N kh\u00f4ng \u0111\u1ebfm \u0111\u01b0\u1ee3c</b></td><td><i>not many eggs \u00b7 not much milk</i></td></tr><tr><td>M\u1ed9t \u00edt</td><td><b>a few + N \u0111\u1ebfm \u0111\u01b0\u1ee3c \u00b7 a little + N kh\u00f4ng \u0111\u1ebfm \u0111\u01b0\u1ee3c</b></td><td><i>a few eggs \u00b7 a little milk</i></td></tr><tr><td>H\u1ecfi</td><td><b>How many + N s\u1ed1 nhi\u1ec1u? \u00b7 How much + N kh\u00f4ng \u0111\u1ebfm \u0111\u01b0\u1ee3c?</b></td><td><i>How much water do you drink?</i></td></tr></table><p><b>D\u00f9ng khi n\u00e0o:</b></p><ol><li>C\u00e2u kh\u1eb3ng \u0111\u1ecbnh n\u00f3i \u201cnhi\u1ec1u\u201d \u2192 a lot of cho c\u1ea3 2 lo\u1ea1i: <i>I drink a lot of water.</i> (Con u\u1ed1ng nhi\u1ec1u n\u01b0\u1edbc.)</li><li>C\u00e2u ph\u1ee7 \u0111\u1ecbnh / h\u1ecfi \u2192 many (\u0111\u1ebfm \u0111\u01b0\u1ee3c), much (kh\u00f4ng \u0111\u1ebfm \u0111\u01b0\u1ee3c): <i>I don\u2019t have much money.</i> (Con kh\u00f4ng c\u00f3 nhi\u1ec1u ti\u1ec1n.)</li><li>\u201cM\u1ed9t \u00edt, \u0111\u1ee7 d\u00f9ng\u201d \u2192 a few / a little: <i>I have a few friends in my street.</i> (Con c\u00f3 v\u00e0i ng\u01b0\u1eddi b\u1ea1n trong ph\u1ed1.)</li></ol><p><b>D\u1ea5u hi\u1ec7u:</b> danh t\u1eeb c\u00f3 -s (eggs, apples) \u2192 many / a few / How many; milk, bread, money, water \u2192 much / a little / How much.</p><div class=\"tip\">\ud83d\udca1 Many \u2013 Few \u0111i v\u1edbi \u0111\u1ed3 \u0111\u1ebfm \u0111\u01b0\u1ee3c; Much \u2013 Little \u0111i v\u1edbi \u0111\u1ed3 kh\u00f4ng \u0111\u1ebfm \u0111\u01b0\u1ee3c.<br><s>How many milk do you want?</s> \u2717 \u2192 <b>How much milk do you want?</b> \u2713<br><s>I have a little friends.</s> \u2717 \u2192 <b>I have a few friends.</b> \u2713</div>",false)}
   </div>
   <div class="nav"><button class="btn b-ghost" onclick="goHome()">← Home</button><button class="btn b-primary" onclick="startTest()">Formula Test →</button></div>`;
@@ -862,7 +861,7 @@ function submitTest(){collect();const {out}=grade();const blank=out.filter(r=>r.
 function showResult(fresh){clearInterval(timerInt);const {out,total}=grade();scrollTo(0,0);topbar(true,'🏆 Kết quả',100);
   const secs=Math.floor(((S.end||Date.now())-(S.start||Date.now()))/1000);$('#timer').textContent='⏱ '+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
   const stars=total>=9?5:total>=8?4:total>=6.5?3:total>=5?2:1;
-  const badge=total>=9?['🏆','Formula Master!','Xuất sắc! Em nắm chắc mọi công thức!']:total>=8?['🥇','Great job!','Rất giỏi! Chỉ còn vài manh mối nhỏ.']:total>=6.5?['🥈','Good work!','Khá lắm! Xem lại các câu sai nhé.']:total>=5?['🥉','Keep going!','Cố lên! Ôn lại Notebook rồi làm lại nhé.']:['🔦','Practice more!','Đừng buồn! Ôn lại Notebook và thử lại nha.'];
+  const badge=total>=9?['🏆','Formula Master!','Xuất sắc! Em nắm chắc mọi công thức!']:total>=8?['🥇','Great job!','Rất giỏi! Chỉ còn vài lỗi nhỏ.']:total>=6.5?['🥈','Good work!','Khá lắm! Xem lại các câu sai nhé.']:total>=5?['🥉','Keep going!','Cố lên! Ôn lại Notebook rồi làm lại nhé.']:['🔦','Practice more!','Đừng buồn! Ôn lại Notebook và thử lại nha.'];
   let h=`<div class="card" style="text-align:center"><span class="badge">${badge[0]}</span>
    <h2 style="font-size:22px;margin-top:4px">${badge[1]}</h2><p class="muted" style="margin:4px 0 0;font-size:15px;color:var(--sub)">${esc(S.name)}</p>
    <div class="ring" id="ring"><div class="v"><b>${fmt(total)}</b><span>trên 10 điểm</span></div></div>

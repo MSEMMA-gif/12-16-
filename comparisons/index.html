@@ -342,10 +342,12 @@ const TEST = [
    },
    {
     "n": 14,
-    "q": "Muốn nói “hơn nhiều”: {0} + so sánh hơn (much bigger).",
+    "q": "Muốn nói “hơn nhiều”: {0} + so sánh hơn (to hơn nhiều = ___ bigger).",
     "a": [
      [
-      "much"
+      "much",
+      "far",
+      "a lot"
      ]
     ],
     "ex": "<b>much</b> + so sánh hơn: much bigger."
@@ -365,9 +367,7 @@ const TEST = [
     "q": "Thứ tự tính từ: Size → Age → {0} → Material.",
     "a": [
      [
-      "colour"
-     ],
-     [
+      "colour",
       "color"
      ]
     ],
@@ -377,8 +377,8 @@ const TEST = [
  },
  {
   "id": "III",
-  "title": "Mission 3: Verb power",
-  "vi": "Viết dạng đúng của từ trong ngoặc / chọn từ đúng",
+  "title": "Mission 3: Adjective power",
+  "vi": "Viết dạng đúng của tính từ trong ngoặc",
   "pts": 0.25,
   "color": "#fbbf24",
   "emoji": "⚡",
@@ -648,21 +648,22 @@ const TEST = [
     ],
     "a": "B",
     "fix": [
-     "highest"
+     "highest",
+     "the highest"
     ],
     "ex": "B → <b>highest</b>. Tính từ ngắn: the + adj-est."
    },
    {
     "n": 35,
     "s": [
-     "He is ",
+     "He ",
      [
-      "enough",
+      "is",
       "A"
      ],
      " ",
      [
-      "old",
+      "enough old",
       "B"
      ],
      " ",
@@ -677,11 +678,11 @@ const TEST = [
      ],
      " a car."
     ],
-    "a": "A",
+    "a": "B",
     "fix": [
      "old enough"
     ],
-    "ex": "A → <b>old enough</b>. enough đứng SAU tính từ."
+    "ex": "B → <b>old enough</b>. enough đứng SAU tính từ."
    },
    {
     "n": 36,
@@ -726,7 +727,10 @@ const app=$('#app');
 new MutationObserver(()=>{app.style.animation='none';app.offsetHeight;app.style.animation=''}).observe(app,{childList:true});
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function norm(s){
-  return String(s||'').toLowerCase()
+  s=String(s||'').normalize('NFC');
+  if(/^\s*,\s*$/.test(s))s='phẩy';
+  if(/^\s*[-–—]\s*$/.test(s))s='bỏ';
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
    .replace(/[’‘`´]/g,"'")
    .replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not')
    .replace(/\bwon't\b/g,'will not')
@@ -876,7 +880,7 @@ function submitTest(){collect();const {out}=grade();const blank=out.filter(r=>r.
 function showResult(fresh){clearInterval(timerInt);const {out,total}=grade();scrollTo(0,0);topbar(true,'🏆 Kết quả',100);
   const secs=Math.floor(((S.end||Date.now())-(S.start||Date.now()))/1000);$('#timer').textContent='⏱ '+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
   const stars=total>=9?5:total>=8?4:total>=6.5?3:total>=5?2:1;
-  const badge=total>=9?['🏆','Formula Master!','Xuất sắc! Em nắm chắc mọi công thức!']:total>=8?['🥇','Great job!','Rất giỏi! Chỉ còn vài manh mối nhỏ.']:total>=6.5?['🥈','Good work!','Khá lắm! Xem lại các câu sai nhé.']:total>=5?['🥉','Keep going!','Cố lên! Ôn lại Notebook rồi làm lại nhé.']:['🔦','Practice more!','Đừng buồn! Ôn lại Notebook và thử lại nha.'];
+  const badge=total>=9?['🏆','Formula Master!','Xuất sắc! Em nắm chắc mọi công thức!']:total>=8?['🥇','Great job!','Rất giỏi! Chỉ còn vài lỗi nhỏ.']:total>=6.5?['🥈','Good work!','Khá lắm! Xem lại các câu sai nhé.']:total>=5?['🥉','Keep going!','Cố lên! Ôn lại Notebook rồi làm lại nhé.']:['🔦','Practice more!','Đừng buồn! Ôn lại Notebook và thử lại nha.'];
   let h=`<div class="card" style="text-align:center"><span class="badge">${badge[0]}</span>
    <h2 style="font-size:22px;margin-top:4px">${badge[1]}</h2><p class="muted" style="margin:4px 0 0;font-size:15px;color:var(--sub)">${esc(S.name)}</p>
    <div class="ring" id="ring"><div class="v"><b>${fmt(total)}</b><span>trên 10 điểm</span></div></div>

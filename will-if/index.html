@@ -325,7 +325,8 @@ const TEST = [
     "q": "Loại 1: If + hiện tại đơn, S + {0} + V",
     "a": [
      [
-      "will"
+      "will",
+      "won't"
      ]
     ],
     "ex": "Loại 1: vế kia dùng <b>will</b> / won’t + V."
@@ -335,7 +336,8 @@ const TEST = [
     "q": "Loại 2: If + quá khứ đơn, S + {0} + V",
     "a": [
      [
-      "would"
+      "would",
+      "wouldn't"
      ]
     ],
     "ex": "Loại 2: vế kia dùng <b>would</b> / wouldn’t + V."
@@ -368,7 +370,7 @@ const TEST = [
     "a": [
      [
       "phẩy",
-      "phay",
+      "dấu phẩy",
       "comma"
      ]
     ],
@@ -401,7 +403,9 @@ const TEST = [
     "a": [
      [
       "will have",
-      "'ll have"
+      "'ll have",
+      "we'll have",
+      "we will have"
      ]
     ],
     "ex": "Loại 1: vế kia <b>will have</b>."
@@ -412,7 +416,8 @@ const TEST = [
     "a": [
      [
       "won't live",
-      "will not live"
+      "will not live",
+      "wont live"
      ]
     ],
     "ex": "Dự đoán tương lai, phủ định: <b>won’t live</b>."
@@ -433,7 +438,9 @@ const TEST = [
     "a": [
      [
       "would put",
-      "'d put"
+      "'d put",
+      "I'd put",
+      "I would put"
      ]
     ],
     "ex": "If I were … → loại 2 → <b>would put</b>."
@@ -444,7 +451,9 @@ const TEST = [
     "a": [
      [
       "will close",
-      "'ll close"
+      "'ll close",
+      "I'll close",
+      "I will close"
      ]
     ],
     "ex": "Quyết định ngay lúc nói → <b>will close</b> (I’ll close)."
@@ -608,7 +617,8 @@ const TEST = [
     ],
     "a": "A",
     "fix": [
-     "rains"
+     "rains",
+     "it rains"
     ],
     "ex": "A → <b>rains</b>. Sau If không dùng will."
    },
@@ -666,11 +676,16 @@ const TEST = [
       "buy",
       "D"
      ],
-     " an electric car."
+     " an electric car. (câu điều kiện loại 2)"
     ],
     "a": "C",
     "fix": [
-     "would"
+     "would",
+     "'d",
+     "would buy",
+     "'d buy",
+     "I would",
+     "I'd"
     ],
     "ex": "C → <b>would</b>. If I were … là loại 2 → would + V."
    },
@@ -712,7 +727,7 @@ const TEST = [
 const PRACTICE = [
  {title:'Bài 1. Viết dạng quá khứ (V2)',color:'#818cf8',emoji:'🔤',type:'v2',qs:[
   ['see','saw'],['hear','heard'],['go','went'],['run','ran'],['find','found'],['take','took'],['break','broke'],['feel','felt'],['have','had'],['study','studied','phụ âm + y → ied']]},
- {title:'Bài 2. Chọn WHEN hoặc WHILE',color:'#f472b6',emoji:'⏳',type:'ww',qs:[
+ {title:'Bài 2. Chọn WHEN (+ việc ngắn) hoặc WHILE (+ việc dài)',color:'#f472b6',emoji:'⏳',type:'ww',qs:[
   {q:'{0} I was sleeping, the dog started barking.',a:'While',ex:'Sau while là việc dài “was sleeping”.'},
   {q:'I was reading {0} the lights went out.',a:'when',ex:'Đèn tắt là việc ngắn → when.'},
   {q:'{0} the phone rang, I was having a bath.',a:'When',ex:'Điện thoại reo là việc ngắn → When.'},
@@ -732,7 +747,10 @@ const app=$('#app');
 new MutationObserver(()=>{app.style.animation='none';app.offsetHeight;app.style.animation=''}).observe(app,{childList:true});
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function norm(s){
-  return String(s||'').toLowerCase()
+  s=String(s||'').normalize('NFC');
+  if(/^\s*,\s*$/.test(s))s='phẩy';
+  if(/^\s*[-–—]\s*$/.test(s))s='bỏ';
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
    .replace(/[’‘`´]/g,"'")
    .replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not')
    .replace(/\bwon't\b/g,'will not')
@@ -904,7 +922,7 @@ function submitTest(){collect();const {out}=grade();const blank=out.filter(r=>r.
 function showResult(fresh){clearInterval(timerInt);const {out,total}=grade();scrollTo(0,0);topbar(true,'🏆 Kết quả',100);
   const secs=Math.floor(((S.end||Date.now())-(S.start||Date.now()))/1000);$('#timer').textContent='⏱ '+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
   const stars=total>=9?5:total>=8?4:total>=6.5?3:total>=5?2:1;
-  const badge=total>=9?['🏆','Formula Master!','Xuất sắc! Em nắm chắc mọi công thức!']:total>=8?['🥇','Great job!','Rất giỏi! Chỉ còn vài manh mối nhỏ.']:total>=6.5?['🥈','Good work!','Khá lắm! Xem lại các câu sai nhé.']:total>=5?['🥉','Keep going!','Cố lên! Ôn lại Notebook rồi làm lại nhé.']:['🔦','Practice more!','Đừng buồn! Ôn lại Notebook và thử lại nha.'];
+  const badge=total>=9?['🏆','Formula Master!','Xuất sắc! Em nắm chắc mọi công thức!']:total>=8?['🥇','Great job!','Rất giỏi! Chỉ còn vài lỗi nhỏ.']:total>=6.5?['🥈','Good work!','Khá lắm! Xem lại các câu sai nhé.']:total>=5?['🥉','Keep going!','Cố lên! Ôn lại Notebook rồi làm lại nhé.']:['🔦','Practice more!','Đừng buồn! Ôn lại Notebook và thử lại nha.'];
   let h=`<div class="card" style="text-align:center"><span class="badge">${badge[0]}</span>
    <h2 style="font-size:22px;margin-top:4px">${badge[1]}</h2><p class="muted" style="margin:4px 0 0;font-size:15px;color:var(--sub)">${esc(S.name)}</p>
    <div class="ring" id="ring"><div class="v"><b>${fmt(total)}</b><span>trên 10 điểm</span></div></div>

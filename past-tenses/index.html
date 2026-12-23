@@ -176,13 +176,13 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 const TEST = [
  {id:'I',title:'Mission 1: Choose the answer',vi:'Chọn đáp án đúng A, B, C hoặc D',pts:0.25,color:'#818cf8',emoji:'🔍',type:'mcq',qs:[
   {n:1,q:'The light suddenly went out while I ______ dinner with my family.',o:['had','was having','am having','have had'],a:1,ex:'“while” + việc đang xảy ra (dài) → <b>was having</b>; “went out” là việc ngắn chen ngang.'},
-  {n:2,q:'Tonny ______ his favorite program on TV when the lights went out.',o:['watched','watches','was watching','is watching'],a:2,ex:'Đang xem TV thì đèn tắt (went out) → QKTD <b>was watching</b>.'},
+  {n:2,q:'Tonny ______ his favourite programme on TV when the lights went out.',o:['watched','watches','was watching','is watching'],a:2,ex:'Đang xem TV thì đèn tắt (went out) → QKTD <b>was watching</b>.'},
   {n:3,q:'I ______ some of my friends to my birthday party yesterday.',o:['invite','invited','was inviting','have invited'],a:1,ex:'“yesterday” → QKĐ <b>invited</b>.'},
   {n:4,q:'Minh: “Have you ever been to Hanoi?” – Hoang: “Yes, I ______ there last year with my family.”',o:['go','am going','went','have gone'],a:2,ex:'“last year” → QKĐ <b>went</b>.'},
   {n:5,q:'______ you see the strange lights in the sky last night?',o:['Do','Did','Were','Was'],a:1,ex:'Câu hỏi QKĐ với động từ thường: <b>Did</b> + S + V nguyên mẫu (see).'},
   {n:6,q:'What ______ you doing at 9 o’clock yesterday evening?',o:['did','was','were','are'],a:2,ex:'“you” + <b>were</b> + V-ing; “at 9 o’clock yesterday evening” → QKTD.'},
-  {n:7,q:'While Tom was reading a scary story, the door suddenly ______ open.',o:['opened','was opening','opens','is opening'],a:0,ex:'“suddenly” – việc ngắn chen ngang → QKĐ <b>opened</b>.'},
-  {n:8,q:'Choose the correct sentence: we / watching / favourite / cartoon / power / went / out.',o:['While we were watching our favorite cartoon when the power went out.','We were watching our favourite cartoon when the power went out.','We are watching our favourite cartoon although the power went out.','We are watching our favourite cartoon when the power went out.'],a:1,one:true,ex:'QKTD (dài) + when + QKĐ (ngắn). A sai vì dùng cả while và when; C, D sai thì.'}
+  {n:7,q:'While Tom was reading a scary story, the door suddenly ______.',o:['opened','was opening','opens','is opening'],a:0,ex:'“suddenly” – việc ngắn chen ngang → QKĐ <b>opened</b>.'},
+  {n:8,q:'Choose the correct sentence: we / watching / favourite / cartoon / power / went / out.',o:['While we were watching our favourite cartoon when the power went out.','We were watching our favourite cartoon when the power went out.','We are watching our favourite cartoon although the power went out.','We are watching our favourite cartoon when the power went out.'],a:1,one:true,ex:'QKTD (dài) + when + QKĐ (ngắn). A sai vì dùng cả while và when; C, D sai thì.'}
  ]},
  {id:'II',title:'Mission 2: Verb power',vi:'Chia động từ trong ngoặc',pts:0.25,color:'#f472b6',emoji:'⚡',type:'fill',qs:[
   {n:9,q:'They (cook) {0} dinner when the light went out.',a:[['were cooking']],ex:'Đang nấu thì đèn tắt; They → <b>were cooking</b>.'},
@@ -196,13 +196,13 @@ const TEST = [
  ]},
  {id:'III',title:'Mission 3: Find the mistake',vi:'Bấm vào phần SAI (A, B, C hoặc D) rồi gõ cách sửa',pts:0.5,color:'#fbbf24',emoji:'🕵️',type:'err',qs:[
   {n:17,s:['Last summer my cousin ',['has stayed','A'],' ',['on','B'],' my ',['parents’','C'],' farm ',['for','D'],' a month.'],a:'A',fix:['stayed'],ex:'A → <b>stayed</b>. “Last summer” → QKĐ, không dùng hiện tại hoàn thành.'},
-  {n:18,s:['I ',['was doing','A'],' my ',['homework','B'],' ',['when','C'],' my mom ',['was calling','D'],' me.'],a:'D',fix:['called'],ex:'D → <b>called</b>. Mẹ gọi là việc ngắn chen ngang → QKĐ.'},
+  {n:18,s:['I ',['was doing','A'],' ',['my','B'],' ',['homework','C'],' when my mom ',['was calling','D'],' me.'],a:'D',fix:['called'],ex:'D → <b>called</b>. Mẹ gọi là việc ngắn chen ngang → QKĐ.'},
   {n:19,s:['',['Did','A'],' you ',['saw','B'],' the ',['strange','C'],' lights in the sky ',['last night','D'],'?'],a:'B',fix:['see'],ex:'B → <b>see</b>. Sau Did dùng V nguyên mẫu.'},
-  {n:20,s:['They ',['were sleep','A'],' ',['when','B'],' ',['the','C'],' earthquake ',['happened','D'],'.'],a:'A',fix:['were sleeping'],ex:'A → <b>were sleeping</b>. QKTD = were + V-ing.'}
+  {n:20,s:['They ',['were sleep','A'],' ',['when','B'],' ',['the','C'],' earthquake ',['happened','D'],'.'],a:'A',fix:['were sleeping','sleeping'],ex:'A → <b>were sleeping</b>. QKTD = were + V-ing.'}
  ]},
  {id:'IV',title:'Mission 4: Rewrite it',vi:'Viết lại câu sao cho nghĩa không đổi',pts:0.5,color:'#2dd4bf',emoji:'✏️',type:'rw',qs:[
   {n:21,q:'My mother was cooking dinner when my father came home from work.',pre:'While my mother',a:['While my mother was cooking dinner, my father came home from work.'],ex:'While + QKTD, QKĐ: <b>While my mother was cooking dinner, my father came home from work.</b>'},
-  {n:22,q:'I met her three months ago.',pre:'The last time',a:['The last time I met her was three months ago.','The last time I saw her was three months ago.'],ex:'The last time + S + V2 + was + thời gian + ago: <b>The last time I met her was three months ago.</b>'},
+  {n:22,q:'I met her three months ago.',pre:'The last time',a:['The last time I met her was three months ago.','The last time I saw her was three months ago.','The last time I met her was 3 months ago.','The last time I saw her was 3 months ago.'],ex:'The last time + S + V2 + was + thời gian + ago: <b>The last time I met her was three months ago.</b>'},
   {n:23,q:'I was walking home. A black cat ran in front of me. (when)',pre:'I was',a:['I was walking home when a black cat ran in front of me.'],ex:'QKTD (dài) + when + QKĐ (ngắn): <b>I was walking home when a black cat ran in front of me.</b>'},
   {n:24,q:'The children were sleeping. Their parents were watching TV. (while)',pre:'While',a:['While the children were sleeping, their parents were watching TV.','While their parents were watching TV, the children were sleeping.'],ex:'Hai việc song song → While + QKTD, QKTD: <b>While the children were sleeping, their parents were watching TV.</b> (Đảo hai vế cũng đúng.)'}
  ]},
@@ -212,18 +212,18 @@ const TEST = [
   {n:25,a:['were'],ex:'my family and I → <b>were</b> + V-ing.'},
   {n:26,a:['was'],ex:'everyone đi với động từ số ít → <b>was</b> sleeping.'},
   {n:27,a:['heard','noticed'],ex:'Việc ngắn, “Suddenly” → QKĐ <b>heard</b>. (Chấp nhận: noticed.)'},
-  {n:28,a:['was'],ex:'Something → <b>was</b> knocking (đang gõ).'},
+  {n:28,a:['was','started','kept','began'],ex:'Something → <b>was</b> knocking (đang gõ). (Chấp nhận: started, kept.)'},
   {n:29,a:['did','could'],ex:'<b>did</b> not move / <b>could</b> not move đều đúng.'},
   {n:30,a:['saw','noticed'],ex:'QKĐ của see → <b>saw</b>. (Chấp nhận: noticed.)'},
-  {n:31,a:['ran','went'],ex:'Chuỗi hành động: <b>ran</b> … and woke them up. (Chấp nhận: went.)'},
-  {n:32,a:['was'],ex:'he → <b>was</b> laughing.'}
+  {n:31,a:['ran','went','walked','rushed','hurried'],ex:'Chuỗi hành động: <b>ran</b> … and woke them up. (Chấp nhận: went, walked, rushed.)'},
+  {n:32,a:['was','started','began','kept'],ex:'he → <b>was</b> laughing. (Chấp nhận: started.)'}
  ]}
 ];
 
 const PRACTICE = [
  {title:'Bài 1. Viết dạng quá khứ (V2)',color:'#818cf8',emoji:'🔤',type:'v2',qs:[
   ['see','saw'],['hear','heard'],['go','went'],['run','ran'],['find','found'],['take','took'],['break','broke'],['feel','felt'],['have','had'],['study','studied','phụ âm + y → ied']]},
- {title:'Bài 2. Chọn WHEN hoặc WHILE',color:'#f472b6',emoji:'⏳',type:'ww',qs:[
+ {title:'Bài 2. Chọn WHEN (+ việc ngắn) hoặc WHILE (+ việc dài)',color:'#f472b6',emoji:'⏳',type:'ww',qs:[
   {q:'{0} I was sleeping, the dog started barking.',a:'While',ex:'Sau while là việc dài “was sleeping”.'},
   {q:'I was reading {0} the lights went out.',a:'when',ex:'Đèn tắt là việc ngắn → when.'},
   {q:'{0} the phone rang, I was having a bath.',a:'When',ex:'Điện thoại reo là việc ngắn → When.'},
@@ -243,7 +243,10 @@ const app=$('#app');
 new MutationObserver(()=>{app.style.animation='none';app.offsetHeight;app.style.animation=''}).observe(app,{childList:true});
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function norm(s){
-  return String(s||'').toLowerCase()
+  s=String(s||'').normalize('NFC');
+  if(/^\s*,\s*$/.test(s))s='phẩy';
+  if(/^\s*[-–—]\s*$/.test(s))s='bỏ';
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
    .replace(/[’‘`´]/g,"'")
    .replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not')
    .replace(/\bwon't\b/g,'will not')
@@ -329,7 +332,7 @@ function goTheory(){topbar(false);scrollTo(0,0);
    <li>Tả khung cảnh mở đầu truyện. <i>It was a dark night. The wind was blowing.</i></li></ol>`)}
   ${sec('3. Dấu hiệu nhận biết','#14b8a6',`
    <p><b>Quá khứ đơn:</b> yesterday, last night / week / summer, 3 days ago, in 2020, when I was young, then, suddenly, first … then …</p>
-   <p><b>Quá khứ tiếp diễn:</b> at 8 p.m. yesterday, at this time yesterday / last week, while, all day / all night yesterday, when + một hành động ngắn</p>`)}
+   <p><b>Quá khứ tiếp diễn:</b> at 8 p.m. yesterday, at this time yesterday / last week, while, all day yesterday / all last night, when + một hành động ngắn</p>`)}
   ${sec('4. Phân biệt hai thì','#38bdf8',`
    <table><tr><th>Mẫu câu</th><th>Ví dụ</th></tr>
    <tr><td>When + QKĐ, QKTD</td><td>When the phone rang, I was watching TV.</td></tr>
